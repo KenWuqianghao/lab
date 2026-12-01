@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 17-instruction Tierra genome fills the soup, but only by social replication</title>
+<meta name="description" content="The 17-instruction genome r17a fills the Tierra 6.02 soup on 13 of 13 seeds, but under 5 of about 18,500 births per run come from its own cell.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A 17-instruction Tierra genome fills the soup, but only by social replication">
+<meta property="og:description" content="The 17-instruction genome r17a fills the Tierra 6.02 soup on 13 of 13 seeds, but under 5 of about 18,500 births per run come from its own cell.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/tierra-small-replicators/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">短</i>Note</span><span class="a-cat">NOTES — 15 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A 17-instruction Tierra genome fills the soup, but only by social replication</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 17, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=code-golf">Code golf</a>&nbsp;· <a href="../?topic=optimization">Optimization</a>&nbsp;· <a href="../?topic=software">Software</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Tierra is an artificial-life system by Tom Ray. Small programs copy
+themselves in a shared memory called the soup. A common question is the
+size of the smallest program that can copy itself. Nehaniv (2002)
+designed <code>0018cln</code>, with 18 instructions, and called it the
+smallest known independently self-replicating Tierran. Askenazi’s
+<code>0021aaa</code> has 21 instructions.</p>
+<p>We built stock Tierra 6.02, turned mutations off and froze a test
+before any search. A genome passes if three generations of byte-exact
+copies occur within 3 million instructions on three seeds. We also wrote
+a fast simulator that matches stock Tierra birth for birth, and we
+searched near known genomes.</p>
+<p>We found three small genomes. <code>r17a</code> has 17 instructions
+and fills the soup with about 1,900 cells on 13 of 13 seeds. But the
+mother’s CPU finishes each birth by running the daughter’s code. Only 0
+to 4 of about 18,500 births per run come from a CPU in its own cell.
+This is social replication, as in <code>0021aaa</code>, and Nehaniv
+excludes it for <code>0018cln</code>. <code>c16a</code> has 16
+instructions, but each cell makes only one daughter. Its lineage died
+out in 14 of 20 runs of 10 million instructions. <code>b20a</code> has
+20 instructions and uses only its own templates, but it is also
+one-shot.</p>
+<p>An independent audit rebuilt Tierra 6.02 from the same source archive
+and reproduced these numbers. It confirmed that the trace patch only
+prints and that the test cannot pass a non-replicator. It also gave the
+framing above. None of the three genomes is a like-for-like smaller
+replicator than <code>0018cln</code>.</p>
+<p>We then added a stricter test that matches Nehaniv’s claim,
+non-social and persistent. <code>0018cln</code> passes it. A search of
+1,590,329,415 candidates at 16 and 17 instructions (6.9 CPU hours) found
+none that passed.</p>
+<p>The searches cover only neighbourhoods of known genomes, in our
+simulator, with a short time budget. A slow replicator can be missed. So
+this is not a proof that no independent 17-instruction replicator
+exists. The stricter search came after the audit and has no independent
+check.</p>
+<p><em>Code and data: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../mnist-on-padauk-pms150c/">← A 2-bit network on a Padauk PMS150C classifies 94.68 % of MNIST digits in simulation</a><a class="older" href="../two-kilobyte-chess-engine/">A 1,949-byte chess engine lost to micro-Max 4.8 by 73.7 Elo →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

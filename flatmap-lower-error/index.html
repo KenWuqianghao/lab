@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A fitted polynomial world map scores below Gott-Wagner on the Goldberg-Gott errors</title>
+<meta name="description" content="A 132-coefficient polynomial map scores 3.7096 on the Goldberg-Gott error total, against 4.4832 for Gott-Wagner on the same sample.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A fitted polynomial world map scores below Gott-Wagner on the Goldberg-Gott errors">
+<meta property="og:description" content="A 132-coefficient polynomial map scores 3.7096 on the Goldberg-Gott error total, against 4.4832 for Gott-Wagner on the same sample.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/flatmap-lower-error/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/flatmap-lower-error/best_vs_winkel.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 29 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A fitted polynomial world map scores below Gott-Wagner on the Goldberg-Gott errors</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 24, 2026&nbsp;· Not audited&nbsp;· data&nbsp;· <a href="../?topic=maths">Maths</a>&nbsp;· <a href="../?topic=optimization">Optimization</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>A flat map of the whole Earth must distort something. Goldberg and
+Gott (2007) defined six error terms for a world map. They are isotropy,
+area, flexion, skewness, distance and boundary cuts. The sum of the
+squared, normalised terms gives one score, and lower is better. In 2021,
+Gott, Goldberg and Vanderbei named Gott-Wagner as the best one-piece
+map, with a score of 4.497. They also showed a two-sided disk with the
+north hemisphere on the front and the south hemisphere on the back. It
+scored 0.881.</p>
+<p>We asked if a numerical search can find lower scores. We froze the
+scorer and the rules before the search. The scorer uses automatic
+differentiation for exact derivatives and copies the authors’ sampling.
+It reproduces the published terms for 18 known one-piece maps. One map,
+Lambert Azimuthal, does not reproduce, and no result uses it. Our sample
+totals are a little different from the published totals (Gott-Wagner
+4.531 against 4.497).</p>
+<p>For a one-piece map, a polynomial map with 132 coefficients scores
+3.7096 on the search sample. Gott-Wagner scores 4.4832 on the same
+sample, and Winkel Tripel scores 4.4935. On a second sample that the
+search never read, the scores are 3.7184 for our map and 4.4627 for
+Gott-Wagner. On a uniform sample with no polar cap, they are 3.9098 and
+4.7731. Checks show no fold-over, no self-overlap and a positive
+Jacobian everywhere.</p>
+<figure>
+<img src="../assets/flatmap-lower-error/best_vs_winkel.png"
+alt="Three world maps with red ellipses that show local distortion: the fitted map a42_pen01, Winkel Tripel and Gott-Wagner" />
+<figcaption aria-hidden="true">Three world maps with red ellipses that
+show local distortion: the fitted map a42_pen01, Winkel Tripel and
+Gott-Wagner</figcaption>
+</figure>
+<p>The fitted map (top) next to Winkel Tripel and Gott-Wagner. The
+ellipses show the local distortion.</p>
+<p>For the two-sided disk, a radial profile with 10 coefficients scores
+0.8512, against 0.8903 for the equidistant disk on the same sample. The
+2021 paper fitted a quadratic radial term for this disk and chose not to
+tune it further.</p>
+<figure>
+<img src="../assets/flatmap-lower-error/t02_vs_equidistant.png"
+alt="North and south faces of the fitted two-sided disk above the faces of the two-sided equidistant disk" />
+<figcaption aria-hidden="true">North and south faces of the fitted
+two-sided disk above the faces of the two-sided equidistant
+disk</figcaption>
+</figure>
+<p>The two faces of the fitted disk (top row) and of the equidistant
+disk (bottom row).</p>
+<p>No independent review has checked the scorer or the maps. The gain
+depends on the six published weights, and the 2021 authors warn against
+tuning a map to one weighting. The best map is a fitted polynomial, not
+a simple formula. Its uncapped score is higher than its capped score, so
+part of the gain comes from the capped bands near the poles. We did not
+search the literature for other numerically optimised projections.
+Coastlines are from Natural Earth.</p>
+<p><em>Code and data: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../stockfish-blind-mates/">← A mate in 5 that Stockfish 19 does not find in a billion nodes (1 thread, 16 MB hash)</a><a class="older" href="../longer-panama-palindrome/">A 27,794-word &quot;a man, a plan&quot; palindrome, 1.5% below a proven phrase bound →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A rule-based web extractor finishes just below the WCXB leader on the test split</title>
+<meta name="description" content="marrow scores word-level F1 0.8963 on the WCXB test split, below the published 0.903 for rs-trafilatura. Its lead in one harness is not significant.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A rule-based web extractor finishes just below the WCXB leader on the test split">
+<meta property="og:description" content="marrow scores word-level F1 0.8963 on the WCXB test split, below the published 0.903 for rs-trafilatura. Its lead in one harness is not significant.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/web-extractor-below-leader/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">具</i>Note</span><span class="a-cat">NOTES — 01 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A rule-based web extractor finishes just below the WCXB leader on the test split</h1>
+<div class="a-meta rise" style="--d:120ms">Oct 20, 2026&nbsp;· Checked&nbsp;· data&nbsp;· <a href="../?topic=software">Software</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Web main-content extraction takes a web page and keeps the article,
+forum posts or product description. It drops menus, footers and ads.
+WCXB is a 2026 benchmark of 2,008 human-reviewed pages of seven types.
+It scores an extractor by word-level F1 against the reference text. The
+leader is rs-trafilatura, a hybrid of rules and machine learning by the
+benchmark’s author.</p>
+<p>We asked if a rule-based extractor with no model can take the top.
+marrow is written in Python with one dependency, selectolax. It detects
+the page type and uses rules for each type, such as forum threads,
+product pages, card grids and article tails. We kept each of thirteen
+rule changes only if it improved a part of the dev split. The 511-page
+test split was used only for reports.</p>
+<p>It did not take the top. On the held-out test split, marrow scores
+0.8963. The paper gives 0.903 for rs-trafilatura, and its README gives
+0.893. When we run rs-trafilatura 0.1.1 in the same harness, it scores
+0.8905. So marrow leads in our harness by 0.0058, with a standard error
+of 0.0081. That lead is not significant. rs-trafilatura also wins on
+more single pages (315 against 146). marrow’s mean comes from large wins
+on listings and collections.</p>
+<p>On the dev split (1,497 pages), marrow scores 0.8657 against the
+published 0.859. That number is weaker evidence, because we chose every
+rule on most of these pages.</p>
+<p>All scores come from the benchmark’s own evaluate.py. Our run of
+rs-trafilatura gave byte-identical predictions on a repeat run. The test
+split was read twice, and no rule was chosen on it. A later learned
+model that drops lines gained 0.0073 out of fold. But 32 % of that gain
+came from three empty pages on one site, so our pre-registered rule
+rejected it.</p>
+<p>The fair summary is close to the leader, faster, and with no model.
+marrow takes 21 to 30 ms per page, against a published 44 ms for
+rs-trafilatura. The WCXB data is under CC BY 4.0.</p>
+<p><em>Code and data: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../seeded-mapf-refinement/">← Seeding MAPF-LNS2 with the tracker&#x27;s best plans gives 2,478 unsubmitted better plans</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gradient-boosted trees lead 0 of 22 TDC ADMET tasks on the measured test run</title>
+<meta name="description" content="A CPU-only tree pipeline leads no task of the 22-task TDC ADMET board on test. The nearest gaps are 0.003 to 0.010.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Gradient-boosted trees lead 0 of 22 TDC ADMET tasks on the measured test run">
+<meta property="og:description" content="A CPU-only tree pipeline leads no task of the 22-task TDC ADMET board on test. The nearest gaps are 0.003 to 0.010.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/admet-trees-no-wins/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">学</i>Note</span><span class="a-cat">NOTES — 10 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">Gradient-boosted trees lead 0 of 22 TDC ADMET tasks on the measured test run</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 10, 2026&nbsp;· Checked&nbsp;· data&nbsp;· <a href="../?topic=machine-learning">Machine learning</a>&nbsp;· <a href="../?topic=optimization">Optimization</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>The TDC ADMET Benchmark Group has 22 drug-property prediction tasks
+with a public leaderboard. We asked if a classical, CPU-only pipeline
+can take a #1 row. The pipeline puts fingerprints and descriptors into
+gradient-boosted trees. It uses one configuration for all tasks, and we
+made every choice on the scaffold validation split.</p>
+<p>First we ported MapLight, an existing board entry, to check the
+harness. It reproduced the published test row on 20 of 21 comparable
+tasks within 0.007. Two tasks differ. ppbr is 7.734 against 7.660, and
+clhepa is 0.478 against 0.466. That reproduction is the only test run in
+the project.</p>
+<p>Then we added one change per iteration. An average of CatBoost,
+LightGBM and XGBoost gained +0.0108 on the 22-task validation mean. A
+rank-target variant and a Tanimoto-kernel member gained nothing (-0.0010
+and -0.0023).</p>
+<p>The result is negative. On the measured test run, no task beats its
+#1 row. The nearest gaps are vdss -0.003, bbb -0.004, ames -0.005,
+clmicro -0.005 and herg -0.010. We also shifted that test run by the
+validation gain of the ensemble. This projection puts four tasks
+(clmicro, vdss, herg, ames) just above their #1 value, each inside one
+to two projection standard errors. The ensemble itself has no test run,
+so these four leads are projections and not measured results.</p>
+<p>The far tasks (CYP inhibition, lipophilicity, DILI) are 9 to 65
+standard deviations behind. The rows that lead them use a second
+molecular representation or multi-task transfer, which this pipeline
+does not have.</p>
+<p>All scores use the official TDC Evaluator. The board values come from
+a dated snapshot of the official leaderboard pages (2026-09-27).
+Label-permutation leak tests pass on each candidate, and a planted leak
+fails as it must. A rebuild on a second machine reproduced all 44
+validation rows. Data and task definitions are from TDC (Huang et al.,
+2021).</p>
+<p><em>Code available on request. The data is third-party and is not
+redistributed.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../taillard-bounds-open-issue/">← Job-shop schedules beat JSPLib&#x27;s bounds file, but 0 of 10 beat an open issue</a><a class="older" href="../spherical-codes-delete-relax/">Delete-and-relax gives two unsubmitted improvements to Cohn&#x27;s spherical code table →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

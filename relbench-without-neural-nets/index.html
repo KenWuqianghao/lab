@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A CPU-only LightGBM model scores 0.7742 on RelBench, above the reference GNN</title>
+<meta name="description" content="Time-cut relational features plus LightGBM score a 12-task mean test AUROC of 0.7742 on RelBench, against 0.7283 for the reference GNN.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A CPU-only LightGBM model scores 0.7742 on RelBench, above the reference GNN">
+<meta property="og:description" content="Time-cut relational features plus LightGBM score a 12-task mean test AUROC of 0.7742 on RelBench, against 0.7283 for the reference GNN.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/relbench-without-neural-nets/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">学</i>Note</span><span class="a-cat">NOTES — 05 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A CPU-only LightGBM model scores 0.7742 on RelBench, above the reference GNN</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 10, 2026&nbsp;· Checked&nbsp;· data&nbsp;· <a href="../?topic=machine-learning">Machine learning</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>RelBench is a benchmark for prediction on relational databases. One
+example task asks if a driver finishes a Formula 1 race. Another asks if
+a user churns on an e-commerce site. Its public leaderboard ranks
+systems by the mean test AUROC over 12 classification tasks. The
+reference model is a graph neural network (GNN) at 0.7283. All rows
+above it use neural networks or language models.</p>
+<p>We asked if a model with no neural part can pass the GNN. Our system,
+reldfs, builds features automatically from the database schema. For each
+label row, it aggregates over foreign-key paths. It uses only rows dated
+strictly before the prediction time of that row. Then LightGBM fits the
+features on a CPU.</p>
+<p>A leak check rebuilds the features from a database truncated at each
+prediction time and requires identical values. A deliberately planted
+leak fails this check.</p>
+<p>All choices were made on the validation split. The filed version
+scores 0.7742 on test. The maintainers’ CI gave the same number on
+RelBench issue #406. That is 0.046 above the GNN and 0.035 above the
+GNN+LightGBM row (0.7389). The official LightGBM row is 0.631. On the
+board of 2026-11-10, our row is 10th of the listed systems. The top row
+is 0.8119.</p>
+<p>A later version scored 0.7785 on one local test run with the official
+evaluation code. It is not filed. That version, and the later rounds,
+were built after we saw the test scores of the filed version. So they
+are weaker evidence than the 0.7742.</p>
+<p>We did not search the literature beyond the leaderboard. The board is
+well above us at the top, and every row above us uses a neural part.</p>
+<p><em>Code available on request. The data is third-party and is not
+redistributed.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../tgbseq-non-neural-ranker/">← A non-neural ranker scores above the TGB-Seq board on two datasets, not yet submitted</a><a class="older" href="../tournament-travel-schedules/">64 unsubmitted schedules improve or add upper bounds for RobinX travel instances →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job-shop schedules beat JSPLib&#x27;s bounds file, but 0 of 10 beat an open issue</title>
+<meta name="description" content="Eleven tabu-search schedules beat JSPLib&#x27;s bounds file by up to 640, but an open issue already held better values for all ten tai_100_100 instances.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Job-shop schedules beat JSPLib&#x27;s bounds file, but 0 of 10 beat an open issue">
+<meta property="og:description" content="Eleven tabu-search schedules beat JSPLib&#x27;s bounds file by up to 640, but an open issue already held better values for all ten tai_100_100 instances.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/taillard-bounds-open-issue/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">最</i>Note</span><span class="a-cat">NOTES — 11 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">Job-shop schedules beat JSPLib&#x27;s bounds file, but 0 of 10 beat an open issue</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 10, 2026&nbsp;· Checked&nbsp;· data&nbsp;· <a href="../?topic=optimization">Optimization</a>&nbsp;· <a href="../?topic=software">Software</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>The Taillard tai_100_100 job-shop instances have 100 jobs and 100
+machines, so 10,000 operations each. JSPLib (ScheduleOpt/benchmarks)
+keeps a file of best known upper bounds, <code>bks.json</code>. For
+these instances the holder is the commercial solver OptalCP. We asked if
+a tabu search plus exact CP-SAT searches on time windows can lower these
+bounds on one CPU core. The tabu search follows published papers
+(Nowicki and Smutnicki 1996; Zhang, Li, Guan and Rao 2007; Balas and
+Vazacopoulos 1998; Giffler and Thompson 1960).</p>
+<p>It can lower the file. Eleven schedules are below the bounds file of
+2026-11-12, with gains of 17 to 640 units (0.02 to 0.83 %). An earlier
+batch of seven bounds was accepted by the maintainer into the repository
+history. The maintainer then ran OptalCP warm-started from those seven
+schedules and lowered all seven.</p>
+<p>The rest of the result is negative, for three reasons.</p>
+<p>First, the maintainer now asks submitters to run a CP engine check
+first. We built that check with the OptalCP preview edition (900 s, 4
+workers). It lowered every one of our ten tai_100_100 schedules, by 6 to
+273 units. None pass.</p>
+<p>Second, our CP window search stalls. Windows of 500 to 900 operations
+solve to proven optimality in a fraction of a second. But several
+critical paths cross each window, so a shorter path does not move the
+makespan. Larger windows do not solve. At 1,600 operations with four
+workers we got no proof at all. On the same schedules, OptalCP runs 110
+large-neighbourhood steps per second, against 0.3 for CP-SAT.</p>
+<p>Third, we missed prior work. Every round compared only with the
+bounds file. An open issue on the same repository, from 2026-11-06,
+already held better values for all ten instances. They came from an N7
+tabu search on a consumer GPU. We validated those ten schedules with our
+checker. All are valid, and all are 81 to 1,041 units below ours.
+Against the best public values, we are 0 for 10.</p>
+<p>Every staged schedule passes three checks, one of them JSPLib’s own
+<code>validate_solution</code> from a pinned commit. The eleven
+schedules are not yet submitted to the maintainers, and they do not pass
+the requested CP check.</p>
+<p><em>Code available on request. The data is third-party and is not
+redistributed.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../constant-weight-code-bounds/">← Lengthening plus clique search gives 26 unsubmitted bounds for constant weight codes</a><a class="older" href="../admet-trees-no-wins/">Gradient-boosted trees lead 0 of 22 TDC ADMET tasks on the measured test run →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

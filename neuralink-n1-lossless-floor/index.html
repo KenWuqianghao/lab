@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lossless compression of Neuralink N1 recordings reaches 3.563, near an estimated floor</title>
+<meta name="description" content="A one-file C codec gets ratio 3.563077 under the unmodified eval.sh, against 3.548790 for the m0at codec. Lossless 200x is not possible.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Lossless compression of Neuralink N1 recordings reaches 3.563, near an estimated floor">
+<meta property="og:description" content="A one-file C codec gets ratio 3.563077 under the unmodified eval.sh, against 3.548790 for the m0at codec. Lossless 200x is not possible.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/neuralink-n1-lossless-floor/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">縮</i>Note</span><span class="a-cat">NOTES — 13 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">Lossless compression of Neuralink N1 recordings reaches 3.563, near an estimated floor</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 16, 2026&nbsp;· Not audited&nbsp;· data&nbsp;· <a href="../?topic=compression">Compression</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Neuralink posted a compression challenge with 743 short recordings
+from its N1 implant (146,800,526 bytes). The target is 200x lossless
+compression. The score is raw bytes divided by the compressed bytes plus
+the size of the encoder and decoder programs. Public entries that we
+found reached about 3.35 to 3.55, among them phoboslab’s
+neuralink_brainwire (3.35) and a codec by m0at.</p>
+<p>We wrote a new codec in one C file. The first finding is about the
+hardware. Each 16-bit sample is a fixed function of a 10-bit ADC code,
+and the ADC steps have very unequal widths, from 0 to about 4 nominal
+steps. The widths are the same in every file. A model that knows the
+step widths codes about 2% smaller. We did not check if others reported
+this before. The rest of the codec uses standard parts. These are an
+order-16 adaptive linear predictor, a noise scale from three running
+variances, a trained kernel shape and a range coder.</p>
+<p>With the unmodified <code>eval.sh</code> in a Linux container, our
+codec gets a ratio of 3.563077 (41,200,487 bytes with both programs) on
+all 743 files, all lossless. The strongest public codec that we found
+and ran, by m0at, gets 3.548790. <code>eval.sh</code> prints the two
+ratios cut to two decimals, as 3.56 and 3.54. All trained tables used
+only half of the files. On the other 371 files our codec gets 3.54788
+and m0at 3.53456, a margin of 0.375%.</p>
+<p>We also estimated how much is left. A Gaussian-process entropy
+estimate from the spectrum gives 4.585 to 4.589 bits per sample without
+the ADC model. With the ADC table and the other parts, we estimate a
+floor near 4.47 to 4.48 bits per sample. Our coded streams use 4.4899. A
+ratio of 200x would need about 0.08 bits per sample. The noise alone
+carries about 4.4, so lossless 200x is not possible on this data.</p>
+<p>The margin is small. The tables describe this one ADC, and a
+different device would lose that gain. Decoding on a different platform
+from the encoder was checked on 3 files only. No independent review was
+done. The entropy floor is our own estimate. The “strongest public
+codec” label rests only on the entries we found.</p>
+<p><em>Code available on request. The data is third-party and is not
+redistributed.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../two-kilobyte-chess-engine/">← A 1,949-byte chess engine lost to micro-Max 4.8 by 73.7 Elo</a><a class="older" href="../constant-weight-code-bounds/">Lengthening plus clique search gives 26 unsubmitted bounds for constant weight codes →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

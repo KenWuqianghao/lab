@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divisor sums over N − k² modulo 4 for N ≡ 6 (mod 8): a proof of a conjecture of Jirattikansakul, Kittipassorn, Kongsiri, Moonwichit and Sriamorn</title>
+<meta name="description" content="The sum of σ0(N − k²) over 1 ≤ k &lt; √N is divisible by 4 for every N ≡ 6 (mod 8); this proves Conjecture 7 of Jirattikansakul et al. (N = 16n + 6) with an elementary proof by involutions, and Lean checks it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Divisor sums over N − k² modulo 4 for N ≡ 6 (mod 8): a proof of a conjecture of Jirattikansakul, Kittipassorn, Kongsiri, Moonwichit and Sriamorn">
+<meta property="og:description" content="The sum of σ0(N − k²) over 1 ≤ k &lt; √N is divisible by 4 for every N ≡ 6 (mod 8); this proves Conjecture 7 of Jirattikansakul et al. (N = 16n + 6) with an elementary proof by involutions, and Lean checks it.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/square-plus-product-divisors/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">証</i>Paper</span><span class="a-cat">PAPERS — 12 / 24</span></div>
+<h1 class="a-title rise" style="--d:60ms">Divisor sums over N − k² modulo 4 for N ≡ 6 (mod 8): a proof of a conjecture of Jirattikansakul, Kittipassorn, Kongsiri, Moonwichit and Sriamorn</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 27, 2026&nbsp;· Published&nbsp;· Proved in Lean&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24580854">DOI 10.5281/zenodo.24580854</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Write a number N as a square plus a product: N = k² + ab, with k, a,
+b positive integers. For each k, the number of pairs (a, b) is the
+number of divisors of N − k², so the number of these representations
+is</p>
+<blockquote>
+<p>S(N) = ∑_{1≤k&lt;√N} σ0(N − k²),</p>
+</blockquote>
+<p>where σ0(m) is the number of positive divisors of m. Hooley studied
+this sum in 1958. In 2026, Jirattikansakul, Kittipassorn, Kongsiri,
+Moonwichit and Sriamorn (<a
+href="https://arxiv.org/abs/2604.25394">arXiv:2604.25394</a>) connected
+it with partitions of N into exactly two part sizes. They proved that 4
+divides S(N) when N is in one of five arithmetic progressions, among
+them N = 16n + 14. Their computations suggested that 4 divides S(N) for
+all N ≡ 6 (mod 8), and they stated the open half as Conjecture 7:</p>
+<blockquote>
+<p>Let N = 16n + 6 for some nonnegative integer n. Then ∑_{1≤k&lt;√N}
+σ0(N − k²) ≡ 0 (mod 4).</p>
+</blockquote>
+<p><strong>Result.</strong> S(N) ≡ 0 (mod 4) for every N ≡ 6 (mod 8).
+This proves Conjecture 7. For N ≡ 14 (mod 16) the result was already
+known, and this is a new proof.</p>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>6</th>
+<th>14</th>
+<th>22</th>
+<th>30</th>
+<th>38</th>
+<th>46</th>
+<th>54</th>
+<th>62</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S(N)</td>
+<td>4</td>
+<td>8</td>
+<td>16</td>
+<td>16</td>
+<td>16</td>
+<td>32</td>
+<td>28</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>The proof is elementary. It counts the triples (k, a, b) with k² + ab
+= N, and it pairs them off with involutions. For odd k it uses the
+involution from Zagier’s one-sentence proof of Fermat’s two-squares
+theorem. Both halves (k odd and k even) reduce, modulo 2, to the same
+number F of solutions of 2k² + 4y² = N, so S(N) ≡ 2F + 2F ≡ 0 (mod
+4).</p>
+<p>Proved in Lean; not yet reviewed by experts.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/square-plus-product-divisors/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Let S(N) = ∑_{1≤k&lt;√N} σ0(N − k²), where σ0(m) is the number of
+positive divisors of m. Jirattikansakul, Kittipassorn, Kongsiri,
+Moonwichit and Sriamorn proved that S(N) ≡ 0 (mod 4) for N = An + B with
+(A, B) ∈ {(16, 14), (36, 30), (72, 42), (196, 70), (252, 114)}, and they
+conjectured that S(N) ≡ 0 (mod 4) for all N = 16n + 6 (their Conjecture
+7). We prove this conjecture. More generally, we prove that S(N) ≡ 0
+(mod 4) for every N ≡ 6 (mod 8), as their computations suggest. The
+class N ≡ 14 (mod 16) is their case (16, 14), so for that class our
+proof is a new proof of a known result. Their proof uses a congruence of
+Keith for partitions into exactly two part sizes, which was proved with
+modular forms. Our proof is elementary. It counts the solutions of k² +
+ab = N with involutions, one of which is Zagier’s involution from his
+one-sentence proof of Fermat’s two-squares theorem. Lean 4 with Mathlib
+checks the theorem and Conjecture 7 from the definitions, with only the
+standard axioms. With Theorem 4 of the source, the result gives ν2(N) ≡
+−σ1(N)/2 (mod 4) for all N ≡ 6 (mod 8), where ν2(N) is the number of
+partitions of N with exactly two part sizes. This consequence is not
+checked in Lean. This work has not yet been reviewed by experts. The
+computations, the proofs and the text were produced by AI models (from
+Anthropic and OpenAI), working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>The Lean proof, with <a
+href="https://github.com/leanprover/elan">elan</a> and a Lean project on
+Mathlib tag v4.36.0 (Lean v4.36.0). Run it from the root of the Lean
+project, with the path to the file:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> env lean lean/Solution.lean</span></code></pre></div>
+<p>It takes about 1 minute after Mathlib is built (41 s measured). It
+prints
+<code>'sum_card_divisors_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]</code>
+and the same for <code>conjecture_7</code>. <code>lake comparator</code>
+with <code>lean/Challenge.lean</code> and
+<code>lean/comparator.json</code> checks that the proof proves exactly
+the stated theorems.</p>
+<p>The numerical checks, from this folder, with Python 3.10 or later
+(the sieve needs numpy, pinned in
+<code>checks/requirements.txt</code>):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check_statement.py 3000    <span class="co"># about 10 s: the statement from the definitions, N &lt;= 3000</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check_lean_route.py 4000   <span class="co"># about 9 s: each step of the proof, N &lt;= 4000</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh                            <span class="co"># about 1 min: all checks, and the numbers in the paper</span></span></code></pre></div>
+<p>Times are for one core of a Steam Deck (AMD Zen 2). The <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/square-plus-product-divisors/checks/README.md">checking guide</a> explains each check. The Lean
+result does not depend on the Python checks.</p>
+<h2 id="credits">Credits</h2>
+<p>S. Jirattikansakul, T. Kittipassorn, K. Kongsiri, N. Moonwichit and
+K. Sriamorn stated the conjecture and proved the case N ≡ 14 (mod 16)
+(<a href="https://arxiv.org/abs/2604.25394">arXiv:2604.25394</a>). W. J.
+Keith proved the congruences for partitions into two part sizes that
+their proof uses (<a
+href="https://doi.org/10.1142/S1793042117500130">doi:10.1142/S1793042117500130</a>);
+E. R. DeWitt and W. J. Keith gave a combinatorial proof of the case 16n
++ 14 (<a href="https://arxiv.org/abs/2507.13566">arXiv:2507.13566</a>).
+The main involution is from D. Zagier’s one-sentence proof (<a
+href="https://doi.org/10.2307/2323918">doi:10.2307/2323918</a>). C.
+Hooley studied the sum S(N) (<a
+href="https://doi.org/10.1007/BF01187402">doi:10.1007/BF01187402</a>).
+The Lean proof uses <a
+href="https://github.com/leanprover/lean4">Lean</a> and <a
+href="https://github.com/leanprover-community/mathlib4">Mathlib</a>.
+Apache-2.0 (see the repository’s LICENSE); <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/square-plus-product-divisors/THIRD_PARTY.md">THIRD_PARTY.md</a> lists the third-party
+material.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuSquarePlusProduct2026</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{Divisor sums over $N-k^2$ modulo 4 for $N <span class="ch">\equiv</span> 6 <span class="ch">\pmod</span> 8$: a proof of a conjecture of Jirattikansakul, Kittipassorn, Kongsiri, Moonwichit and Sriamorn}},</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/square-plus-product-divisors}}</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24580854">doi:10.5281/zenodo.24580854</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/matching-number-minimal-spectral/">← No spectrally minimal graph of order 2k with matching number k lies in Hou and Tan&#x27;s family T&#x27;_{2k,k}</a><a class="older" href="../../papers/ganymed-1898-harvard-plates/">(1036) Ganymed on Harvard plates of 1898, 26 years before its discovery, and a candidate image of (624) Hektor from 1901 →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

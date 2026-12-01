@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An LLM-free log parser ranks second to PIPLUP on all 14 Loghub-2.0 datasets</title>
+<meta name="description" content="tally gets FGA 0.851 on all 14 Loghub-2.0 datasets against PIPLUP&#x27;s 0.904. On the 9 datasets it was tuned on, it leads on FTA by 0.063.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="An LLM-free log parser ranks second to PIPLUP on all 14 Loghub-2.0 datasets">
+<meta property="og:description" content="tally gets FGA 0.851 on all 14 Loghub-2.0 datasets against PIPLUP&#x27;s 0.904. On the 9 datasets it was tuned on, it leads on FTA by 0.063.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/llm-free-log-parser/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">具</i>Note</span><span class="a-cat">NOTES — 08 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">An LLM-free log parser ranks second to PIPLUP on all 14 Loghub-2.0 datasets</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 10, 2026&nbsp;· Checked&nbsp;· data&nbsp;· <a href="../?topic=machine-learning">Machine learning</a>&nbsp;· <a href="../?topic=software">Software</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Log parsing turns raw log lines into templates, for example
+“Connection from &lt;*&gt; closed”. The Loghub-2.0 benchmark scores
+parsers on 14 systems. The strongest published parsers call a large
+language model (LLM) for each new template group. The best published
+LLM-free online parser is PIPLUP. We asked if a pure-Python parser with
+no LLM can match it.</p>
+<p>We built <code>tally</code>. It is a Drain-style prefix tree with 22
+generic token-shape masks and several merge rules. It uses the Python
+standard library only and one configuration for all datasets. It runs at
+0.96 to 3.04 times the speed of Drain.</p>
+<p>On all 14 datasets, <code>tally</code> gets FGA 0.851 and FTA 0.690.
+PIPLUP gets 0.904 and 0.697. That puts <code>tally</code> second on the
+published LLM-free table, and far below the LLM parsers (AdaParser with
+GPT-3.5 gets 0.965). These all-14 figures come from a second read of the
+held-out data. We label that read “not independent”, because the last
+two rules were designed after the first read showed over-splitting.</p>
+<p>On the 9 datasets where we chose every rule, <code>tally</code> gets
+FGA 0.903 and FTA 0.785, against PIPLUP’s 0.899 and 0.722. The FTA lead
+of 0.063 holds on 8 of the 9 datasets. The FGA lead of 0.003 is
+small.</p>
+<p>The gap on all 14 is not spread out. It is almost entirely Proxifier
+(0.323 against 1.000) and Apache (0.857 against 1.000), where our parser
+over-splits. Proxifier alone is 0.68 of the 0.74 summed FGA gap. Late
+candidates gave large gains on single datasets, but a pre-registered
+rule rejected each change that helped only one or two of nine
+datasets.</p>
+<p>On Android and Windows, two systems that nobody here tuned on,
+<code>tally</code> gets FGA 0.941 and FTA 0.774. A tuned Drain gets
+0.878 and 0.552.</p>
+<p>All scores use the benchmark’s own evaluation functions. Our Drain
+run matches the Loghub-2.0 paper within 0.001 on every dataset. The
+baseline numbers for PIPLUP and the LLM parsers come from their
+published tables.</p>
+<p><em>Code available on request. The data is third-party and is not
+redistributed.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../spherical-codes-delete-relax/">← Delete-and-relax gives two unsubmitted improvements to Cohn&#x27;s spherical code table</a><a class="older" href="../qplib-3347-better-point/">A swap tabu search finds an unsubmitted better feasible point for QPLIB_3347 →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

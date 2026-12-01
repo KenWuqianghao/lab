@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The longest accidental Pilish passage in the C4 web corpus has 11 digits</title>
+<meta name="description" content="A full scan of the C4 web corpus found an 11-digit accidental Pilish passage. The longest published example we found has 10 digits.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The longest accidental Pilish passage in the C4 web corpus has 11 digits">
+<meta property="og:description" content="A full scan of the C4 web corpus found an 11-digit accidental Pilish passage. The longest published example we found has 10 digits.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/accidental-pilish-in-c4/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">録</i>Note</span><span class="a-cat">NOTES — 17 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">The longest accidental Pilish passage in the C4 web corpus has 11 digits</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 17, 2026&nbsp;· Checked&nbsp;· data&nbsp;· <a href="../?topic=maths">Maths</a>&nbsp;· <a href="../?topic=software">Software</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Pilish is writing in which the length of each word gives the next
+digit of pi (3, 1, 4, 1, 5, 9 and so on). People write Pilish on
+purpose. Mnemonics such as “How I want a drink, alcoholic of course…”
+are examples. We asked a different question. How long a passage of
+Pilish occurs by accident in ordinary text? The longest accidental
+example that we found published has 10 digits (cadaeic.net, August
+2023).</p>
+<p>We froze the rules before the search. They define words, line breaks
+and Mike Keith’s “Standard Pilish” digit map. They also exclude
+deliberate Pilish. A passage does not count if it matches a known
+mnemonic, if the text near it mentions pi, digits or circles, or if the
+document mentions Pilish.</p>
+<p>We used two methods. A C scanner read all 1024 shards of the C4 web
+corpus, which hold 364,868,892 documents and 128,548,864,485 words. An
+API walker searched the infini-gram indexes for word sequences of the
+correct lengths.</p>
+<p>Both methods found the same best passage, 11 digits long:</p>
+<blockquote>
+<p>“and I have a large selection of custom props. For these”</p>
+</blockquote>
+<p>The word lengths are 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5. The passage is
+on a photographer’s web page in C4 (shard 895, record 161306). Our
+checker scores it 11 digits under both Standard and Basic Pilish, and
+the exclusion rules do not remove it. The full scan found five more
+passages with 10 digits and 29 with 9 digits that pass the rules.</p>
+<p>The C scanner and the Python reference agree on 2,392,394 passage
+starts and 20,000 random test documents. The checker reproduces both
+known 10-digit examples. The full-scan results were scored again from
+the saved files.</p>
+<p>No independent audit has checked this result. The prior-art check
+uses one source. The exclusion rules are not perfect. They let through a
+15-digit passage that is a known mnemonic in a letter cipher, so we do
+not count it. Some 9-digit passages that pass the rules may be
+deliberate. The live page is now gone, so the C4 record is the public
+source.</p>
+<p><em>Code available on request. The data is third-party and is not
+redistributed.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../pentium-66-chess-2700/">← An emulated Pentium 66 reaches 2700 on Carlini&#x27;s chess scale, as a point estimate</a><a class="older" href="../mnist-on-padauk-pms150c/">A 2-bit network on a Padauk PMS150C classifies 94.68 % of MNIST digits in simulation →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

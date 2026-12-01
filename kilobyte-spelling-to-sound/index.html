@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 1,024-byte C program converts English spelling to phonemes at 15.3 % error</title>
+<meta name="description" content="A 1 KB C program gets 15.260 % phoneme error on validation words, against 21.020 % for the 1976 NRL rules scored with a Python port.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A 1,024-byte C program converts English spelling to phonemes at 15.3 % error">
+<meta property="og:description" content="A 1 KB C program gets 15.260 % phoneme error on validation words, against 21.020 % for the 1976 NRL rules scored with a Python port.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/kilobyte-spelling-to-sound/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">短</i>Note</span><span class="a-cat">NOTES — 27 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A 1,024-byte C program converts English spelling to phonemes at 15.3 % error</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 24, 2026&nbsp;· Checked&nbsp;· data&nbsp;· <a href="../?topic=code-golf">Code golf</a>&nbsp;· <a href="../?topic=machine-learning">Machine learning</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>English spelling is a poor guide to sound. We asked how much of it a
+very small program can learn. Each program is one C file of at most 512,
+1,024, 2,048 or 4,096 bytes. It reads a word and prints its phonemes in
+the code of the CMU Pronouncing Dictionary (CMUdict).</p>
+<p>The 1 KB program is a 507-byte interpreter and a 517-byte string of
+about 190 rules. Each rule matches some letters with a left and right
+context and gives the sound. A greedy search wrote the rules. At each
+step it proposed rules from the remaining errors, ranked them by errors
+fixed minus errors caused per byte, and kept the best one.</p>
+<p>On a sealed test of 11,663 words that the search never saw, the 1 KB
+program has a phoneme error rate (PER) of 15.338 %. It gets 41.224 % of
+words exactly right. On the validation split it gets 15.260 %. The 1976
+Navy (NRL) rules of Elovitz et al., with about 2,288 bytes of rule data,
+get 21.020 % on the same validation split. More bytes help less and
+less. Sealed PER is 22.876 % at 512 bytes, 12.941 % at 2 KB and 11.582 %
+at 4 KB. Large learned models reach about 5 % with megabytes of
+parameters, on other splits.</p>
+<figure>
+<img src="../assets/kilobyte-spelling-to-sound/frontier.svg"
+alt="Line chart of validation phoneme error rate against program size from 512 to 4,096 bytes, with the NRL rules and a one-letter-one-phoneme baseline marked" />
+<figcaption aria-hidden="true">Line chart of validation phoneme error
+rate against program size from 512 to 4,096 bytes, with the NRL rules
+and a one-letter-one-phoneme baseline marked</figcaption>
+</figure>
+<p>Validation error rate for each size limit, with two baselines for
+scale.</p>
+<p>The most useful rules per byte are consonant pairs (<code>ng</code>,
+<code>sh</code>, <code>ch</code>, <code>th</code>), double letters, and
+final <code>s</code> as Z. The search made <code>e</code> and
+<code>h</code> silent by default and added rules to say them. Common
+words are harder than rare ones. Weighted by word frequency, the error
+rate is 29.195 % on validation. Words such as “one”, “two” and “the”
+keep old spellings that no short rule covers.</p>
+<p>The test set was read once per size, after the last kept change. We
+re-ran the evaluator on the validation split and got the same 15.260
+%.</p>
+<p>The NRL baseline was scored with a Python port, not a built C
+program, and its byte count is an estimate. We did not search for
+earlier size-limited programs of this kind. The dictionary is CMUdict
+(BSD licence, Carnegie Mellon University).</p>
+<p><em>Code and data: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../longer-panama-palindrome/">← A 27,794-word &quot;a man, a plan&quot; palindrome, 1.5% below a proven phrase bound</a><a class="older" href="../bad-apple-bit-exact/">All 6573 Bad Apple!! frames, bit for bit at 64x48, in 91,047 bytes →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

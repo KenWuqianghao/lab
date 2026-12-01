@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No spectrally minimal graph of order 2k with matching number k lies in Hou and Tan&#x27;s family T&#x27;_{2k,k}</title>
+<meta name="description" content="Hou and Tan&#x27;s Construction 9 gives no tree of order 2k for k ≥ 3, so their question whether every spectrally minimal graph with matching number k lies in T&#x27;_{n,k} has a negative answer at the boundary n = 2k; Lean checks the degree count, and the range n ≥ 2k+1 stays open.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="No spectrally minimal graph of order 2k with matching number k lies in Hou and Tan&#x27;s family T&#x27;_{2k,k}">
+<meta property="og:description" content="Hou and Tan&#x27;s Construction 9 gives no tree of order 2k for k ≥ 3, so their question whether every spectrally minimal graph with matching number k lies in T&#x27;_{n,k} has a negative answer at the boundary n = 2k; Lean checks the degree count, and the range n ≥ 2k+1 stays open.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/matching-number-minimal-spectral/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 13 / 24</span></div>
+<h1 class="a-title rise" style="--d:60ms">No spectrally minimal graph of order 2k with matching number k lies in Hou and Tan&#x27;s family T&#x27;_{2k,k}</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 27, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24580879">DOI 10.5281/zenodo.24580879</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>A <a
+href="https://en.wikipedia.org/wiki/Matching_(graph_theory)">matching</a>
+in a graph is a set of edges with no shared vertex. The matching number
+is the size of the largest matching. The <a
+href="https://en.wikipedia.org/wiki/Spectral_radius">spectral radius</a>
+ρ(G) of a graph is the largest eigenvalue of its adjacency matrix. Let
+G_{n,k} be the family of connected graphs with n vertices and matching
+number k. Which graphs in G_{n,k} have the smallest spectral radius?
+These graphs are called <em>spectrally minimal</em>. Liu, Lou and
+Trevisan (<a
+href="https://arxiv.org/abs/2601.18223">arXiv:2601.18223</a>) asked this
+question, showed that the answers are trees, and solved it for k = 2, 3
+and 4. Hou and Tan (<a
+href="https://arxiv.org/abs/2607.11061">arXiv:2607.11061</a>) proved a
+sharp lower bound for ρ on G_{n,k}. For general n ≥ 2k they also defined
+a family T’_{n,k} of trees (their Construction 9): take a tree T1 on k
+vertices, put a new vertex on each edge, and add f_i leaves at the i-th
+vertex, where 2·deg(i) + f_i must be c or c + 1 with c = ⌊(n + 2k −
+3)/k⌋. They asked:</p>
+<blockquote>
+<p>for arbitrary n and k, must every spectrally minimal graph in G_{n,k}
+belongs to T’_{n,k}.</p>
+</blockquote>
+<p><strong>Result.</strong> The answer to the question, as written in
+arXiv v2, is no. For every k ≥ 3 and n = 2k, Construction 9 gives no
+tree with 2k vertices: each tree that it builds has at least 2k + 1
+vertices. But G_{2k,k} is not empty: it contains the path P_{2k}. So the
+spectrally minimal graphs of G_{2k,k} are not in T’_{2k,k}.</p>
+<p><img src="data/figure.svg" width="650" alt="Top: Construction 9 for k = 3 and n = 6. The tree T1 is a path x1 x2 x3 with new vertices y1 and y2 on its edges; the end vertices x1 and x3 need at least one leaf each, so the result has at least 7 vertices. Bottom: the path P6 with three disjoint edges marked; it has 6 vertices and matching number 3."></p>
+<p>The proof is a degree count. For n = 2k and k ≥ 3, c = 3. Each vertex
+of T1 then has deg + f_i ≥ 2. The degrees of a tree on k vertices add up
+to 2k − 2, so the leaves add up to at least 2. The built tree has k + (k
+− 1) + Σ f_i ≥ 2k + 1 vertices.</p>
+<p>The result is at the boundary n = 2k of the range of Construction 9.
+It does not touch n ≥ 2k + 1, which is the main part of the question.
+There, a search over all trees with at most 20 vertices finds every
+spectrally minimal graph in T’_{n,k}, so the question for n ≥ 2k + 1
+stays open. We did not read the journal version of Hou and Tan’s paper
+(<a href="https://doi.org/10.1016/j.laa.2026.10.032">Linear Algebra
+Appl. 755 (2027)</a>). It is not confirmed that it keeps the range n ≥
+2k.</p>
+<p>Computer-assisted; not yet reviewed by experts. Lean checks the
+degree count for all k ≥ 3. The facts about the path are proved by hand
+in the paper and checked by computer for small k.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/matching-number-minimal-spectral/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Let G_{n,k} be the family of connected graphs of order n with
+matching number k. Hou and Tan (arXiv:2607.11061v2) proved a sharp lower
+bound for the spectral radius on G_{n,k}. For general n ≥ 2k they
+defined a family T’<em>{n,k} of trees (Construction 9) and asked: for
+arbitrary n and k, must every spectrally minimal graph in G</em>{n,k}
+belong to T’<em>{n,k}? We show that the answer to this question, as
+written in arXiv v2, is no. The failure is at the boundary n = 2k of the
+range of the construction. For every k ≥ 3, Construction 9 with n = 2k
+gives no tree of order 2k: each tree that it builds has at least 2k+1
+vertices. The path P</em>{2k} is in G_{2k,k}, so G_{2k,k} has spectrally
+minimal graphs, and none of them is in T’<em>{2k,k}. The proof is a
+short degree count. Lean 4 with Mathlib checks the counting step for all
+k ≥ 3, with only the standard axioms; the facts about P</em>{2k} are
+elementary and are checked by hand and by computer for small k. The
+result does not touch the range n ≥ 2k+1. There, a floating-point search
+over all trees of order at most 20 finds every spectrally minimal graph
+in T’_{n,k} (90 pairs (n,k)), so the question restricted to n ≥ 2k+1
+stays open. We did not read the journal version of the source paper
+(Linear Algebra Appl. 755 (2027)), so we do not know if its text has the
+same range. This work has not yet been reviewed by experts. The
+computations, the proofs and the text were produced by AI models (from
+Anthropic and OpenAI), working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.10 or later:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/verify.py 8        <span class="co"># &lt; 1 s, standard library only: no tree of order 2k for k = 3..8</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh                    <span class="co"># about 3 min: installs NetworkX and NumPy, runs all checks</span></span></code></pre></div>
+<p><code>ci.sh</code> runs the exact checker, an independent checker
+that builds the trees explicitly, the search over all trees with at most
+20 vertices, and a check of the numbers in the paper. The Lean proof,
+with <a href="https://github.com/leanprover/elan">elan</a> and a Lean
+project on Mathlib tag v4.36.0 (Lean v4.36.0):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> env lean lean/Solution.lean</span></code></pre></div>
+<p>Run it from the root of the Lean project, with the path to this file.
+It takes about 15 seconds after Mathlib is built (12 s measured). It
+prints
+<code>'construction9_no_tree_of_order_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]</code>.
+Times are for one core of a Steam Deck. The <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/matching-number-minimal-spectral/checks/README.md">checking guide</a> explains each check.</p>
+<h2 id="credits">Credits</h2>
+<p>Xinmin Hou and Li Tan defined T’<em>{n,k} and asked the question (<a
+href="https://arxiv.org/abs/2607.11061">arXiv:2607.11061</a>; Linear
+Algebra Appl. 755 (2027) 151–163, <a
+href="https://doi.org/10.1016/j.laa.2026.10.032">doi:10.1016/j.laa.2026.10.032</a>).
+Jiaqi Liu, Zhenzhen Lou and Vilmar Trevisan posed the problem of the
+spectrally minimal graphs in G</em>{n,k} and showed that they are trees
+(<a href="https://arxiv.org/abs/2601.18223">arXiv:2601.18223</a>; Linear
+Algebra Appl. 746 (2026) 88–110, <a
+href="https://doi.org/10.1016/j.laa.2026.05.011">doi:10.1016/j.laa.2026.05.011</a>).
+The Lean proof uses <a
+href="https://github.com/leanprover/lean4">Lean</a> and <a
+href="https://github.com/leanprover-community/mathlib4">Mathlib</a>. The
+checks use <a href="https://networkx.org">NetworkX</a> and <a
+href="https://numpy.org">NumPy</a>. Apache-2.0 (see the repository’s
+LICENSE); <a href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/matching-number-minimal-spectral/THIRD_PARTY.md">THIRD_PARTY.md</a> lists the
+third-party material.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuMatchingNumberMinimalSpectral2026</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{No spectrally minimal graph of order 2k with matching number k lies in Hou and Tan&#39;s family T&#39;_{2k,k}}},</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/matching-number-minimal-spectral}}</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24580879">doi:10.5281/zenodo.24580879</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/applause-site-time-errors/">← Swapped site coordinates and a sidereal-time error in the APPLAUSE DR4 plate metadata</a><a class="older" href="../../papers/square-plus-product-divisors/">Divisor sums over N − k² modulo 4 for N ≡ 6 (mod 8): a proof of a conjecture of Jirattikansakul, Kittipassorn, Kongsiri, Moonwichit and Sriamorn →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

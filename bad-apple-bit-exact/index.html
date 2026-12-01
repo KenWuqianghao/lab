@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All 6573 Bad Apple!! frames, bit for bit at 64x48, in 91,047 bytes</title>
+<meta name="description" content="A compressed C decoder plus its payload reproduce our 1-bit 64x48 frames exactly in 91,047 bytes (audited); a newer version needs 90,227.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="All 6573 Bad Apple!! frames, bit for bit at 64x48, in 91,047 bytes">
+<meta property="og:description" content="A compressed C decoder plus its payload reproduce our 1-bit 64x48 frames exactly in 91,047 bytes (audited); a newer version needs 90,227.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/bad-apple-bit-exact/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">縮</i>Note</span><span class="a-cat">NOTES — 26 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">All 6573 Bad Apple!! frames, bit for bit at 64x48, in 91,047 bytes</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 23, 2026&nbsp;· Audited&nbsp;· data&nbsp;· <a href="../?topic=code-golf">Code golf</a>&nbsp;· <a href="../?topic=compression">Compression</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>“Bad Apple!!” is a shadow-art video that people port to almost every
+small device. We asked how few bytes it takes to reproduce every frame
+exactly.</p>
+<h2 id="target-and-score">Target and score</h2>
+<p>We decoded the Niconico original (sm8628149) and took the luma plane.
+We averaged it down to 64x48 pixels and set each pixel to white at a
+mean of 128 or more. That gives 6573 frames of 2,524,032 bytes. The
+score is the payload plus the <code>xz -9e</code> size of the C decoder
+source, so data cannot hide in the decoder for free. For scale,
+<code>xz -9e</code> of the frames alone gives 234,952 bytes.</p>
+<h2 id="what-we-found">What we found</h2>
+<p>The decoder is a context-mixing coder in the style of paq. It
+predicts each pixel from nearby pixels, from motion, and from a small
+neural network that learns while it decodes.</p>
+<p>The audited version totals 91,047 bytes. That is 87,663 bytes of
+payload and 3,384 bytes of compressed C. It decodes in about 85 s on one
+Apple M1 core with about 200 MB of RAM.</p>
+<p>A newer version totals 90,227 bytes (86,899 payload, 3,328 compressed
+C). It needs about 200 s of CPU and 216 MB, and it is not audited.</p>
+<h2 id="how-it-was-checked">How it was checked</h2>
+<p>An independent audit decoded the video again with its own script and
+got the same reference hash. It confirmed the total. It also found three
+ways to bypass the evaluator sandbox. The decoders do not use them, but
+only a reading of the code shows this. A fixed evaluator has not yet run
+on the final submission. The audit also found two sites of undefined
+behaviour in the decoder. They did not change the output in the part of
+the run that the audit tested.</p>
+<h2 id="limits">Limits</h2>
+<p>This is a lossless result for one 1-bit conversion, so it does not
+compare with lossy ports. cnlohr’s badderapple fits a lossy, 3-level,
+perceptually tuned 64x48 version with sound and player into 64.5 kB of
+flash on a microcontroller with 8 KB of RAM. Our decoder needs 200 MB of
+RAM on a desktop. A random search on this video tuned the contexts, so
+this is not a general codec. On 23 November 2026 we found no smaller
+published bit-exact result, but the search did not cover pouet.net.</p>
+<p>Music by ZUN, arranged by Alstroemeria Records (nomico). Shadow-art
+video by Anira.</p>
+<p><em>Code available on request. The data is third-party and is not
+redistributed.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../kilobyte-spelling-to-sound/">← A 1,024-byte C program converts English spelling to phonemes at 15.3 % error</a><a class="older" href="../sperm-whale-coda-compression/">A sperm whale coda table rebuilt byte for byte from 62,717 bytes →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

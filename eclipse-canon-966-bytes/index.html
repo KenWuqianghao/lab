@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 966-byte C program reproduces all 11,898 eclipses of NASA&#x27;s five-millennium canon</title>
+<meta name="description" content="A 966-byte C program prints all 11,898 canon eclipses with correct date and type. Textbook Meeus alone already gets 11,891 dates.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A 966-byte C program reproduces all 11,898 eclipses of NASA&#x27;s five-millennium canon">
+<meta property="og:description" content="A 966-byte C program prints all 11,898 canon eclipses with correct date and type. Textbook Meeus alone already gets 11,891 dates.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/eclipse-canon-966-bytes/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">星</i>Note</span><span class="a-cat">NOTES — 23 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A 966-byte C program reproduces all 11,898 eclipses of NASA&#x27;s five-millennium canon</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 23, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=astronomy">Astronomy</a>&nbsp;· <a href="../?topic=code-golf">Code golf</a>&nbsp;· <a href="../?topic=optimization">Optimization</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>NASA’s Five Millennium Canon of Solar Eclipses, by Fred Espenak and
+Jean Meeus, lists 11,898 solar eclipses from 2000 BCE to 3000 CE. We
+asked how small a C program can be and still reproduce the full list.
+Each line must have the date, the type (partial, annular, total or
+hybrid) and the time of greatest eclipse.</p>
+<p>The method is not new. Jean Meeus published an eclipse algorithm in
+Astronomical Algorithms (1998, chapter 54). Run as printed, with no
+tuning, it already gets 11,891 of the 11,898 dates and 11,847 of the
+types. Our work was to compress that algorithm and refit its constants
+against the canon.</p>
+<p>The result is a 966-byte C program. It prints all 11,898 eclipses
+with the correct date and type, and no extra lines. All times are within
+30 minutes. The median time error is 45 seconds and the maximum is 272
+seconds. The program holds a list of 4 hard-coded exceptions. Without
+that list, the program is 921 bytes and gets 4 types wrong. Three of the
+four are hybrid eclipses with one annular end, and their type depends on
+conventions such as the lunar radius.</p>
+<p>To test for overfit, we fitted a copy on the years up to 2000 only.
+On 2001 to 3000 it got 2,386 of 2,388 dates right and printed 1 extra
+line. Unfitted Meeus does as well on those years. So the fit does not
+reproduce unseen years better than the textbook does. It only removes
+the last 7 date errors and about 50 type errors.</p>
+<p>An independent audit downloaded the catalogue again (same SHA-256),
+re-ran the evaluator and found it sound. It confirmed the 966 bytes and
+the full score, and it measured the time errors given above.</p>
+<p>The dates are in Terrestrial Dynamical Time. For 1,676 eclipses (14
+%), the civil (UT) date is different. The program reproduces one NASA
+computation and is not an independent prediction. We found no other
+size-limited eclipse program with a byte count, but that search was
+short.</p>
+<p>Eclipse predictions courtesy of Fred Espenak, NASA/Goddard Space
+Flight Center, from eclipse.gsfc.nasa.gov.</p>
+<p><em>Code and data: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../longest-simple-subway-ride/">← A New York subway ride can stop at 239 stations with no repeat, equal to a proven bound</a><a class="older" href="../tweet-length-nba-rating/">A 184-character NBA player rating beats PER and ties BPM on a retrodiction test →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

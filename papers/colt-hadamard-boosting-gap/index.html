@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sylvester–Hadamard game matrix does not have the largest boosting gap: a counterexample to Conjecture 2 of Nie, Warmuth, Vishwanathan and Zhang</title>
+<meta name="description" content="Conjecture 2 of Nie, Warmuth, Vishwanathan and Zhang (COLT 2013) is false for the Sylvester Hadamard matrix of order 16: at t = 6 a ±1 matrix of value 0 has best value −3/7 &lt; −1/3; Lean checks the disproof from the definitions.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The Sylvester–Hadamard game matrix does not have the largest boosting gap: a counterexample to Conjecture 2 of Nie, Warmuth, Vishwanathan and Zhang">
+<meta property="og:description" content="Conjecture 2 of Nie, Warmuth, Vishwanathan and Zhang (COLT 2013) is false for the Sylvester Hadamard matrix of order 16: at t = 6 a ±1 matrix of value 0 has best value −3/7 &lt; −1/3; Lean checks the disproof from the definitions.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/colt-hadamard-boosting-gap/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">証</i>Paper</span><span class="a-cat">PAPERS — 15 / 24</span></div>
+<h1 class="a-title rise" style="--d:60ms">The Sylvester–Hadamard game matrix does not have the largest boosting gap: a counterexample to Conjecture 2 of Nie, Warmuth, Vishwanathan and Zhang</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 27, 2026&nbsp;· Published&nbsp;· Proved in Lean&nbsp;· <a href="../../?topic=machine-learning">Machine learning</a>&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24613532">DOI 10.5281/zenodo.24613532</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p><a
+href="https://en.wikipedia.org/wiki/Boosting_(machine_learning)">Boosting</a>
+combines many weak classifiers into a strong one. One way to study it is
+as a game: the rows of a ±1 matrix are the training examples, the
+columns are the classifiers, and after <em>t</em> rounds the algorithm
+has seen <em>t</em> columns. The value of those <em>t</em> columns is
+the best margin that a weighted vote of them can reach. A matrix whose
+<em>t</em>-column values stay low for a long time proves that boosting
+cannot be fast.</p>
+<p>Nie, Warmuth, Vishwanathan and Zhang (<a
+href="https://proceedings.mlr.press/v30/Nie13.html">COLT 2013</a>) built
+such matrices from <a
+href="https://en.wikipedia.org/wiki/Hadamard_matrix">Hadamard
+matrices</a>: take the <em>n</em> × <em>n</em> Hadamard matrix, delete
+its first row, and call the result Ĥ. Their Conjecture 2 says that Ĥ is
+the worst case: no other (<em>n</em>−1) × <em>n</em> matrix of ±1
+entries with game value 0 has a lower best value at any number
+<em>t</em> of columns.</p>
+<p>We show that the conjecture is false for the Sylvester Hadamard
+matrix of order 16. At <em>t</em> = 6, the best 6 columns of Ĥ reach a
+value of at least −1/3. The matrix <em>U</em> below, which is another
+Hadamard matrix (Had.16.3 in <a
+href="http://neilsloane.com/hadamard/">Sloane’s library</a>) with its
+all-ones row deleted, reaches only −3/7 with its best 6 columns.</p>
+<p><img src="data/matrices.svg" width="560" alt="Two 15 by 16 grids of dark (+1) and light (−1) cells. Left: Ĥ from the Sylvester matrix, with columns 0, 1, 2, 4, 8 and 15 shaded. Right: the counterexample U, with columns 0, 1, 2, 3, 4 and 12 shaded."></p>
+<p>Proved in Lean; not yet reviewed by experts.</p>
+<p>The proofs, the code and the text were produced by AI models (from
+Anthropic and OpenAI), working under the author’s direction.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/colt-hadamard-boosting-gap/paper/paper.tex">LaTeX source</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/colt-hadamard-boosting-gap/lean/Solution.lean">Lean proof</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/colt-hadamard-boosting-gap/lean/Challenge.lean">Lean statement</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Nie, Warmuth, Vishwanathan and Zhang (COLT 2013) view boosting as a
+zero-sum game and build game matrices from Hadamard matrices. Let Ĥ be
+the <em>n</em> × <em>n</em> Hadamard matrix with its first row removed.
+Their Conjecture 2 states that Ĥ gives the largest gaps among all
+(<em>n</em>−1) × <em>n</em> matrices with entries ±1 and game value 0:
+for every such matrix <em>U</em> and every 1 ≤ <em>t</em> ≤ <em>n</em>,
+the best <em>t</em>-column sub-matrix of Ĥ has a game value at most that
+of the best <em>t</em>-column sub-matrix of <em>U</em>. We show that the
+conjecture is false when <em>H</em> is the Sylvester Hadamard matrix of
+order <em>n</em> = 16. For <em>t</em> = 6, the matrix <em>U</em>
+obtained from the Hadamard matrix Had.16.3 of Sloane’s library by
+deleting its all-ones row satisfies max val_D(<em>U</em>₆) = −3/7, while
+max val_D(Ĥ₆) ≥ −1/3. The upper bound for <em>U</em> comes from 8008
+exact dual certificates, one for each set of 6 columns. Lean 4 with
+Mathlib checks the full statement from the definitions, with kernel
+evaluation of the certificates and only the standard axioms. Two exact
+checkers in Python also accept the certificates. The counterexample does
+not refute the weaker reading in which Ĥ can come from any Hadamard
+matrix of order <em>n</em>. This work has not yet been reviewed by
+experts. The computations, the proofs and the text were produced by AI
+models (from Anthropic and OpenAI), working under the author’s
+direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.10 or later:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check.py checks/certificate.json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check_extra.py checks/certificate.json checks/had.16.3.txt</span></code></pre></div>
+<p>Both scripts use only the standard library and exact rational
+arithmetic. The first checks the 8008 certificates and the Sylvester
+witness in about 3 seconds. The second checks that <em>U</em> is
+Had.16.3 without row 0, the equality case 3/7, and the hand formula for
+the Sylvester row sums, in less than a second.</p>
+<p>The full check, as CI runs it (installs NumPy and SciPy, about 1
+minute):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh</span></code></pre></div>
+<p>The Lean proof compiles against Mathlib v4.36.0 (Lean v4.36.0):</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> env lean lean/Solution.lean</span></code></pre></div>
+<p>The kernel evaluation of the certificates takes about 20 minutes on
+one core of a Steam Deck and needs up to about 6 GB of memory. <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/colt-hadamard-boosting-gap/checks/README.md">checks/README.md</a> describes each step.</p>
+<h2 id="credits">Credits</h2>
+<p>Jiazhong Nie, Manfred K. Warmuth, S. V. N. Vishwanathan and Xinhua
+Zhang posed the conjecture in <a
+href="https://proceedings.mlr.press/v30/Nie13.html">Open Problem: Lower
+bounds for Boosting with Hadamard Matrices</a>, COLT 2013, PMLR
+30:1076–1079. Allan Grønlund, Kasper Green Larsen and Alexander
+Mathiasen refuted their Conjecture 1 in <a
+href="https://arxiv.org/abs/1901.10789">Optimal Minimal Margin
+Maximization with Boosting</a>. The matrix <em>U</em> comes from N. J.
+A. Sloane’s <a href="http://neilsloane.com/hadamard/">Library of
+Hadamard Matrices</a> (see <a href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/colt-hadamard-boosting-gap/THIRD_PARTY.md">THIRD_PARTY.md</a>).
+The dual vectors were found with <a href="https://highs.dev/">HiGHS</a>
+through <a href="https://scipy.org/">SciPy</a>. The formal proof uses <a
+href="https://lean-lang.org/">Lean 4</a> and <a
+href="https://github.com/leanprover-community/mathlib4">Mathlib</a>.
+Apache-2.0 (see the repository’s LICENSE).</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuColtHadamardBoostingGap2026</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Wu, Qianghao},</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {{The Sylvester--Hadamard game matrix does not have the largest boosting gap: a counterexample to Conjecture 2 of Nie, Warmuth, Vishwanathan and Zhang}},</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {2026},</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/colt-hadamard-boosting-gap}}</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24613532">doi:10.5281/zenodo.24613532</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/half-integral-configuration-lp/">← The configuration LP of restricted assignment need not have a half-integral point at the LP makespan</a><a class="older" href="../../papers/applause-site-time-errors/">Swapped site coordinates and a sidereal-time error in the APPLAUSE DR4 plate metadata →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

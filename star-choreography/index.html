@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A numerically found 10-body choreography that traces a five-pointed star</title>
+<meta name="description" content="Ten equal masses on one Newtonian orbit near a star shape (score 0.0272 against 0.0645 for a circle), closing to 2.47e-23 in an independent integrator.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A numerically found 10-body choreography that traces a five-pointed star">
+<meta property="og:description" content="Ten equal masses on one Newtonian orbit near a star shape (score 0.0272 against 0.0645 for a circle), closing to 2.47e-23 in an independent integrator.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/star-choreography/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/star-choreography/newton-star.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 31 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A numerically found 10-body choreography that traces a five-pointed star</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 24, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=earth-physics">Earth &amp; physics</a>&nbsp;· <a href="../?topic=maths">Maths</a>&nbsp;· <a href="../?topic=optimization">Optimization</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>A choreography is a periodic motion of N equal masses in which all
+bodies follow one closed curve, one behind the other. The best-known
+example is the three-body figure eight. We asked a simple question.
+Which choreographies under Newtonian gravity come nearest to a given
+picture, such as a star, a square or a trefoil?</p>
+<p>The search wrote the curve as a Fourier series with the choreography
+symmetry built in. It solved the equations of motion with
+Levenberg-Marquardt. Often it started from a solution for a stronger
+force (1/r^3) and moved to gravity (1/r^2). A frozen verifier then
+integrated each orbit for one full period in double-double arithmetic. A
+score measured the distance between the orbit and the target outline.
+The baseline is a circle of N bodies.</p>
+<figure>
+<img src="../assets/star-choreography/newton-star.png"
+alt="Red closed curve with five small loops over a grey five-pointed star outline, with ten black dots for the bodies" />
+<figcaption aria-hidden="true">Red closed curve with five small loops
+over a grey five-pointed star outline, with ten black dots for the
+bodies</figcaption>
+</figure>
+<p>The numerically found 10-body orbit (red) and the target star (grey).
+The dots are the ten bodies at one instant.</p>
+<p>The best result is a numerically found choreography of 10 bodies on a
+curve with five small loops, near a five-pointed star. Its score is
+0.0272, and the circle scores 0.0645. A 12-body orbit near a square
+scores 0.0192 against 0.0336. A 10-body trefoil scores 0.0121 against
+0.0917.</p>
+<p>An independent audit used its own Gragg-Bulirsch-Stoer integrator,
+with no shared code. The published start of the star returns to itself
+after one period to 2.47e-23 of the orbit size. The square closes to
+4.99e-23 and the trefoil to 5.05e-19. Energy drift stays below 1e-31
+relative. A computer-assisted check for the star also passes in our own
+program, but nobody else has reviewed that program.</p>
+<p>These orbit types are known. The star and the square have the
+structure of resonant Lyapunov orbits of the rotating regular polygon
+(Calleja, Doedel and García-Azpeitia), and the topology of the
+Montaldi-Steckles classes D(6,5) and D(6,4). We did not find the 10-body
+and 12-body members in the published sources that we opened. We did not
+open every online catalogue.</p>
+<p>Each orbit is the best of one search pool of about 65 to 600 local
+solutions, with at most 16 bodies. Better matches can exist. All orbits
+are strongly unstable. From a 34-digit start, the star loses its shape
+after about 4 periods. A change of one part in a million breaks it in
+about one period. The model uses point masses in a plane with exactly
+equal masses.</p>
+<p><em>Code and data: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../ocr-readable-4x8-font/">← A searched 4x8 pixel font that Tesseract reads with under 1 % errors</a><a class="older" href="../stockfish-blind-mates/">A mate in 5 that Stockfish 19 does not find in a billion nodes (1 thread, 16 MB hash) →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

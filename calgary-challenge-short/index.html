@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A context-mixing entry falls 3,482 bytes short of the Calgary Challenge target</title>
+<meta name="description" content="The best verified entry is 582,652 bytes. The target was 579,170, so the 2010 record of 580,170 bytes stands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A context-mixing entry falls 3,482 bytes short of the Calgary Challenge target">
+<meta property="og:description" content="The best verified entry is 582,652 bytes. The target was 579,170, so the 2010 record of 580,170 bytes stands.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/calgary-challenge-short/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">縮</i>Note</span><span class="a-cat">NOTES — 20 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A context-mixing entry falls 3,482 bytes short of the Calgary Challenge target</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 19, 2026&nbsp;· Not audited&nbsp;· <a href="../?topic=code-golf">Code golf</a>&nbsp;· <a href="../?topic=compression">Compression</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>The Calgary Corpus Compression Challenge asks for the smallest
+self-extracting archive of 14 classic files. The size counts both the
+compressed data and the decompressor source. The record is 580,170
+bytes, set by Alexander Rhatushnyak in 2010. The original challenge
+closed in 2016. Matt Mahoney still keeps a list, and a new entry must
+beat the old one by at least 1,000 bytes. So our target was 579,170
+bytes or less.</p>
+<p>We wrote a bit-wise context-mixing compressor in one C++ file, based
+on Matt Mahoney’s lpaq1. It has about 130 hashed contexts for text,
+separate context sets for the geo and object files, and a small image
+model for <code>pic</code>. It also has 16 mixers, 7 APM stages and a
+352-cell LSTM that follows the lstm-compress design by Byron Knoll. The
+LSTM must give bit-identical results on macOS arm64 (encoder) and Linux
+x86-64 (decoder). So it uses only basic floating-point operations and no
+fused multiply-add.</p>
+<p>We did not reach the target. The best verified entry is 582,652 bytes
+under Mahoney’s count. That is 3,482 bytes (0.6 %) short of the target.
+Under the record’s own count it is 582,647 bytes, 2,477 bytes above the
+record. The entry is smaller than the record on 7 of the 14 files. Most
+of the gap is in the two books (+9,210 bytes). The record codes line
+breaks in a separate stream, and we did not.</p>
+<p>Each kept change was checked with a full decode. All 14 SHA-1 hashes
+matched on a Steam Deck in a container with no network, and on a Mac.
+The decode takes 6,377 s of the 2-hour limit that we set ourselves, so
+the LSTM cannot grow further.</p>
+<p>An independent audit of an earlier version found two real defects.
+The decoder read uninitialised memory, and a clang build used fused
+multiply-add and failed in <code>book1</code>. Both are fixed and
+re-tested. The audit did not check the final entry. A 32-bit build and
+an independent PPMd unpack of the source were not tested. No new method
+is claimed.</p>
+<p><em>Code available on request. The data is third-party and is not
+redistributed.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../kpk-in-1084-bytes/">← A 1,084-byte learned decision tree solves king and pawn against king exactly</a><a class="older" href="../optimal-league-venue-tours/">Optimal tours of every NFL, MLB and NBA venue under a real-flight model →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

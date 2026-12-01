@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A counterexample to Gao and Gu&#x27;s 2-adic conjecture for weighted Morse link numbers</title>
+<meta name="description" content="Gao and Gu&#x27;s Conjecture 4.12 on the 2-adic valuations of weighted Morse link numbers is false for k = 2, and Lean checks it; the failure comes from n = 3, and the version for n ≥ 4 stays open.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A counterexample to Gao and Gu&#x27;s 2-adic conjecture for weighted Morse link numbers">
+<meta property="og:description" content="Gao and Gu&#x27;s Conjecture 4.12 on the 2-adic valuations of weighted Morse link numbers is false for k = 2, and Lean checks it; the failure comes from n = 3, and the version for n ≥ 4 stays open.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/morse-link-2adic-conjecture/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">証</i>Paper</span><span class="a-cat">PAPERS — 07 / 24</span></div>
+<h1 class="a-title rise" style="--d:60ms">A counterexample to Gao and Gu&#x27;s 2-adic conjecture for weighted Morse link numbers</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 26, 2026&nbsp;· Published&nbsp;· Proved in Lean&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24579593">DOI 10.5281/zenodo.24579593</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>A <a href="https://en.wikipedia.org/wiki/Dyck_language">Dyck path</a>
+is a walk of up and down steps that starts and ends at height 0 and
+never goes below 0. Give each up step a weight that depends on the
+height where it starts, and add up the products of the weights over all
+Dyck paths with 2n steps. The result is a <em>weighted Catalan
+number</em>. With the weight b(x) = (2x+1)², these numbers count the
+combinatorial types of Morse links, and Postnikov found a pattern in the
+power of 2 that divides L_n − C_n, where C_n is the ordinary <a
+href="https://en.wikipedia.org/wiki/Catalan_number">Catalan number</a>.
+Gao and Gu (<a
+href="https://arxiv.org/abs/1908.03914">arXiv:1908.03914</a>, Conjecture
+4.12) conjectured that the same kind of pattern holds for every weight
+b(x) = (2x+1)^(2k):</p>
+<blockquote>
+<p>ξ₂(L^(k)_n − C_n) = s₂(n) + ξ₂(n − α_k) + c_k for all n ≥ 2,</p>
+</blockquote>
+<p>for some 2-adic integer α_k and some integer c_k ≥ 0. Here ξ₂ is the
+exponent of 2 and s₂(n) is the number of 1s in the binary form of n.</p>
+<p><strong>Result.</strong> The conjecture is false for k = 2, that is,
+b(x) = (2x+1)⁴. Three exact values are enough:</p>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>L^(2)_n − C_n</th>
+<th>ξ₂</th>
+<th>s₂(n)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>80 = 2⁴ · 5</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>57344 = 2¹³ · 7</td>
+<td>13</td>
+<td>2</td>
+</tr>
+<tr>
+<td>19</td>
+<td>2¹¹ · (an odd number with 87 digits)</td>
+<td>11</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>The value at n = 2 gives c₂ ≤ 3. Then 2^(8−c₂) must divide both 3 −
+α₂ and 19 − α₂, so it divides 16, but 8 − c₂ ≥ 5. The failure comes only
+from n = 3: if the range starts at n = 4, the data for k ≤ 24 and n ≤
+200 fit the conjecture, and that version remains open. Postnikov’s case
+k = 1 is not affected.</p>
+<p>Proved in Lean; not yet reviewed by experts.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/morse-link-2adic-conjecture/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Let L^(k)_n be the weighted Catalan number with weight b(x) =
+(2x+1)^(2k), and let C_n be the Catalan number. The case k = 1 counts
+the combinatorial types of Morse links. Gao and Gu conjectured that for
+every positive integer k there are a 2-adic integer α_k and an integer
+c_k ≥ 0 such that ξ₂(L^(k)_n − C_n) = s₂(n) + ξ₂(n − α_k) + c_k for all
+n ≥ 2. This generalizes a conjecture of Postnikov for k = 1. We show
+that the conjecture is false for k = 2. The exact values ξ₂(L^(2)_n −
+C_n) = 4, 13 and 11 at n = 2, 3 and 19 are incompatible with every
+choice of α_2 and c_2. Lean 4 with Mathlib checks the theorem from the
+definition of weighted Catalan numbers by Dyck paths, with only the
+standard axioms. The failure comes from the index n = 3 alone. The
+version of the conjecture for n ≥ 4 remains open: it fits our data for k
+≤ 24 and n ≤ 200. In the same data, the version for n ≥ 2 fails exactly
+for k ≡ 2 (mod 4). These two statements are computed, not proved. This
+work has not yet been reviewed by experts. The computations, the proofs
+and the text were produced by AI models (from Anthropic and OpenAI),
+working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.10 or later (standard library
+only):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/certificate.py    <span class="co"># about 1 s: the exact values, the 2-adic test, a k = 1 control</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh                   <span class="co"># about 30 s: all Python checks, the survey for k &lt;= 24, n &lt;= 200, the numbers in the paper</span></span></code></pre></div>
+<p>The Lean proof, with <a
+href="https://github.com/leanprover/elan">elan</a> and a Lean project on
+Mathlib tag v4.36.0 (Lean v4.36.0):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> env lean lean/GaoGu412.lean</span></code></pre></div>
+<p>Run it from the root of the Lean project, with the path to this file.
+It takes about 3 minutes after Mathlib is built. It prints
+<code>'GaoGu.conjecture_4_12_false_k2' depends on axioms: [propext, Classical.choice, Quot.sound]</code>
+and the same line for <code>GaoGu.conjecture_4_12_false</code>. Times
+are for one core of an Apple M1 Pro. The <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/morse-link-2adic-conjecture/checks/README.md">checking guide</a> explains each check.</p>
+<h2 id="credits">Credits</h2>
+<p>Yibo Gao and Andrew Gu stated the conjecture and the definitions (<a
+href="https://arxiv.org/abs/1908.03914">arXiv:1908.03914</a>; J. Number
+Theory 226 (2021), <a
+href="https://doi.org/10.1016/j.jnt.2021.03.007">doi:10.1016/j.jnt.2021.03.007</a>).
+Alexander Postnikov stated the case k = 1 (<a
+href="https://math.mit.edu/~apost/papers/morse-brief.pdf">Counting Morse
+curves and links</a>). Ryota Inagaki and Dimana Pramatarova disproved a
+different conjecture of the same paper (<a
+href="https://arxiv.org/abs/2611.26953">arXiv:2611.26953</a>); their
+paper led us to this one. The Lean proof uses <a
+href="https://github.com/leanprover/lean4">Lean</a> and <a
+href="https://github.com/leanprover-community/mathlib4">Mathlib</a>.
+Apache-2.0 (see the repository’s LICENSE); <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/morse-link-2adic-conjecture/THIRD_PARTY.md">THIRD_PARTY.md</a> lists the third-party
+material.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuMorseLink2adic2026</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{A counterexample to Gao and Gu&#39;s 2-adic conjecture for weighted Morse link numbers}},</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/morse-link-2adic-conjecture}}</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24579593">doi:10.5281/zenodo.24579593</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/rich-words-five-letters/">← A rich word over five letters with critical exponent E*(u_9), and the bound RT(C_5) ≤ E*(u_9) ≈ 2.0592854</a><a class="older" href="../../papers/lunar-phase-us-precipitation/">The reported lunar-phase signal in US precipitation: a held-out test and a null that keeps spatial correlation →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

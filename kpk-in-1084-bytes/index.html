@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 1,084-byte learned decision tree solves king and pawn against king exactly</title>
+<meta name="description" content="A 1,084-byte C program (a learned tree plus a one-ply look-ahead) and a 489-byte retrograde solver both make 0 errors on 331,352 KPK positions.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A 1,084-byte learned decision tree solves king and pawn against king exactly">
+<meta property="og:description" content="A 1,084-byte C program (a learned tree plus a one-ply look-ahead) and a 489-byte retrograde solver both make 0 errors on 331,352 KPK positions.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/kpk-in-1084-bytes/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">棋</i>Note</span><span class="a-cat">NOTES — 21 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A 1,084-byte learned decision tree solves king and pawn against king exactly</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 23, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=chess">Chess</a>&nbsp;· <a href="../?topic=code-golf">Code golf</a>&nbsp;· <a href="../?topic=machine-learning">Machine learning</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>King and pawn against king (KPK) is the simplest chess ending that is
+not trivial. Engines store it as a table of a few kilobytes or build one
+at start-up. We asked how short a C program can be that gets every
+position right, as a win or a draw, with either side to move.</p>
+<p>The test set is 331,352 positions, under the standard engine
+convention (pawn on ranks 2 to 7, kings not adjacent, side not to move
+not in check). 776 of these cannot occur in a game. A retrograde
+generator gives the answer for each position, and it agrees with the
+Syzygy KPvK tablebase on all of them.</p>
+<p>Textbook rules are far from exact. The rule of the square alone is
+wrong in 51,854 positions (15.65 %). Our hand-written rules with
+exceptions still made 18,254 errors.</p>
+<p>The best program under an instruction budget that forbids building a
+table at start-up is <code>rules/t16.c</code>, 1,084 bytes. It is a
+machine-learned decision tree over 16 chess features. They include the
+rule of the square, king races to the stop square and the queening
+square, opposition parity, and offsets of each king from the pawn. The
+tree was learned from the complete solved table for White to move. For
+Black to move, the program tries each black king move and asks the tree,
+a one-ply look-ahead. It makes 0 errors.</p>
+<p>With no restriction, <code>any/a08.c</code> is 489 bytes. It solves
+the ending by retrograde analysis at start-up. It treats a promotion as
+a win unless the black king captures the new piece at once. That
+shortcut ignores stalemate and underpromotion, and it is still exact for
+KPK.</p>
+<p>Learned exact trees for KPK are not new. Shapiro and Niblett (1982),
+“Automatic Induction of Classification Rules for a Chess Endgame”,
+Advances in Computer Chess 3, already induced exact KPK trees. Our
+contribution is the byte count and the exhaustive check. For scale, the
+tree is about 7 times smaller than the 7,824-byte Syzygy KPvK file.</p>
+<p>An independent audit re-ran the evaluator. It got 1,084 bytes and 0
+errors for the tree, 489 bytes and 0 errors for the solver, and 0
+mismatches between our reference and Syzygy. The instruction budget was
+measured on one Apple M1 machine. The size limit on static data does not
+prove that no table hides in code constants.</p>
+<p><em>Code and data: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../tweet-length-nba-rating/">← A 184-character NBA player rating beats PER and ties BPM on a retrodiction test</a><a class="older" href="../calgary-challenge-short/">A context-mixing entry falls 3,482 bytes short of the Calgary Challenge target →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

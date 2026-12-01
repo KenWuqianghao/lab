@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 1,949-byte chess engine lost to micro-Max 4.8 by 73.7 Elo</title>
+<meta name="description" content="A 1,949-byte UCI engine scored 584-1002-414 against micro-Max 4.8 in 2,000 games (-73.7 ± 13.7 Elo). The target was +150 Elo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A 1,949-byte chess engine lost to micro-Max 4.8 by 73.7 Elo">
+<meta property="og:description" content="A 1,949-byte UCI engine scored 584-1002-414 against micro-Max 4.8 in 2,000 games (-73.7 ± 13.7 Elo). The target was +150 Elo.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/two-kilobyte-chess-engine/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">棋</i>Note</span><span class="a-cat">NOTES — 14 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A 1,949-byte chess engine lost to micro-Max 4.8 by 73.7 Elo</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 17, 2026&nbsp;· Not audited&nbsp;· <a href="../?topic=chess">Chess</a>&nbsp;· <a href="../?topic=code-golf">Code golf</a>&nbsp;· <a href="../?topic=games">Games</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>How strong a chess engine fits in 2 KB? We set four tracks, 2,048 and
+1,024 bytes, each as raw C source or as a compressed self-extracting
+shell script in the style of the TCEC 4k contest. Each engine must play
+full chess rules, speak a small subset of UCI, and pass 41 perft
+positions. All bytes count.</p>
+<p>We set a test before the start. A 2,048-byte build must beat
+micro-Max 4.8, a well-known small engine by H.G. Muller, by 150 Elo or
+more over at least 2,000 games. The test failed. The best 2,048-byte
+script (1,949 bytes) scored 584 wins, 1,002 losses and 414 draws against
+micro-Max, at 5 s + 0.05 s per game on a Steam Deck. That is -73.7 ±
+13.7 Elo.</p>
+<p>We also rated the engines in a pool with micro-Max pinned at 1853 and
+three node-limited Stockfish anchors. The 1,949-byte script rated 1791.
+The raw-C 2,048-byte engine rated 1732, the 1,024-byte script 1448, and
+the 1,024-byte raw-C engine 1029. The pool ratings do not agree well
+with the head-to-head result, so the head-to-head is the main
+number.</p>
+<p>Changes were accepted only by a sequential probability ratio test
+(SPRT) in self-play. Two more changes passed after the head-to-head
+match, reverse futility pruning (+51 Elo) and use of the clock increment
+(+25 Elo). They were not tested against micro-Max, because the test
+machine was given back.</p>
+<p>An independent audit checked the byte counts, the perft results, the
+SPRT setup and the pool arithmetic. It also found that matches which
+stopped early were saved as complete results. The harness was fixed and
+the affected matches were played again. The head-to-head result above
+comes from that new run, which the audit did not see. The audit also
+found that micro-Max does not use the 0.05 s increment, which gives it
+about 4 % less thinking time. This favours our engine, and we did not
+measure the effect on Elo. The Steam Deck was heavily loaded during the
+matches.</p>
+<p>This is a clean negative result. Self-play gains of +25 to +70 Elo
+per change did not close the gap in the time available. We did not
+survey other size-limited engines, so we make no claim about strength
+per byte.</p>
+<p><em>Code and data: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../tierra-small-replicators/">← A 17-instruction Tierra genome fills the soup, but only by social replication</a><a class="older" href="../neuralink-n1-lossless-floor/">Lossless compression of Neuralink N1 recordings reaches 3.563, near an estimated floor →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

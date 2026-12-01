@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A rich word over five letters with critical exponent E*(u_9), and the bound RT(C_5) ≤ E*(u_9) ≈ 2.0592854</title>
+<meta name="description" content="A morphism π from 9 letters to 5 letters makes π(u_9) rich with critical exponent E*(u_9) ≈ 2.0592854, so the repetition threshold of 5-ary rich words is at most E*(u_9).">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A rich word over five letters with critical exponent E*(u_9), and the bound RT(C_5) ≤ E*(u_9) ≈ 2.0592854">
+<meta property="og:description" content="A morphism π from 9 letters to 5 letters makes π(u_9) rich with critical exponent E*(u_9) ≈ 2.0592854, so the repetition threshold of 5-ary rich words is at most E*(u_9).">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/rich-words-five-letters/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 08 / 24</span></div>
+<h1 class="a-title rise" style="--d:60ms">A rich word over five letters with critical exponent E*(u_9), and the bound RT(C_5) ≤ E*(u_9) ≈ 2.0592854</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 26, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24580785">DOI 10.5281/zenodo.24580785</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>A word is <a
+href="https://en.wikipedia.org/wiki/Palindrome#Palindromic_richness">rich</a>
+if it has as many distinct palindromes as it can: a word of length n has
+at most n + 1 distinct palindromic factors (blocks of consecutive
+letters), counting the empty word, and a rich word has exactly n + 1. An
+infinite word is rich if all of its finite factors are rich. A
+repetition is a factor such as <code>0102010</code> that repeats a block
+with a fraction of the block at the end; its exponent is its length
+divided by the length of the block (here 7/4). The critical exponent E
+of an infinite word is the supremum of the exponents of its repetitions.
+The repetition threshold RT(C_d) asks how small this supremum can be for
+an infinite rich word over d letters.</p>
+<p>Let u_d be the fixed point of the morphism φ_d: i ↦ 0(i+1) for i &lt;
+d − 1 and d − 1 ↦ 0(d−1)(d−1). Ľubomíra Dvořáková and Edita Pelantová
+conjectured that RT(C_d) = E<em>(u_{2d−1}), where E</em> is the
+asymptotic critical exponent. The value is known for d = 2, 3 and, since
+November 2026, for d = 4. In <a
+href="https://arxiv.org/abs/2611.13676">An automated approach to
+structure theorems for minimally repetitive rich words</a> (Section 8,
+item 1), Dvořáková, Lucas Mol and Pelantová name the first step for d ≥
+5: find a morphism π from 2d − 1 letters to d letters such that
+π(u_{2d−1}) is rich and E(π(u_{2d−1})) = E*(u_{2d−1}).</p>
+<p>We do this step for d = 5. The morphism</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th>i</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>π(i)</td>
+<td><code>01</code></td>
+<td><code>011</code></td>
+<td><code>0</code></td>
+<td><code>02</code></td>
+<td><code>0232</code></td>
+<td><code>023432</code></td>
+<td><code>02343223432</code></td>
+<td><code>0234344343343443432</code></td>
+<td><code>023434434334344343234344343343443432</code></td>
+</tr>
+</tbody>
+</table>
+<p>makes z = π(u₉) a rich word over five letters with E(z) = E<em>(u₉) =
+1 + 1/(3 − Λ) ≈ 2.0592854490, where Λ is the root of t⁵ − 2t⁴ − 1 in (2,
+3). So RT(C₅) ≤ E</em>(u₉). The lower bound RT(C₅) ≥ E*(u₉) remains
+open.</p>
+<p>The proof uses a theorem of Dolce, Dvořáková and Pelantová: the
+critical exponent of such a word is 1 plus the supremum of |v|/|r| over
+bispecial factors v and their return words r. All bispecial factors of z
+come from 7 exceptional bispecial factors of u₉ and 16 infinite chains.
+A program compares each ratio with 1/(3 − Λ) in exact arithmetic and
+bounds the tail of each chain with a closed form. The figure shows a
+separate check from the definitions only: the largest exponent in the
+first 9.7 million letters of z rises towards E*(u₉) from below.</p>
+<p><img src="data/exponents.svg" width="650" alt="Largest exponent of a repetition in the first 9 727 357 letters of z for each band of periods from 1 to 2^21. The values rise from 2 to 2.0592852 and stay below the dashed line at E*(u_9) = 2.0592854."></p>
+<p>Computer-assisted; not yet reviewed by experts.</p>
+<p>The computations, the proofs and the text were produced by AI models
+(from Anthropic and OpenAI), working under the author’s direction.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/rich-words-five-letters/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>A finite word of length n is rich if it has n + 1 distinct
+palindromic factors, counting the empty word. The repetition threshold
+RT(C_d) is the infimum of the critical exponents of the infinite rich
+words over d letters. Let u_d be the fixed point of φ_d: i ↦ 0(i+1) for
+i &lt; d − 1, d − 1 ↦ 0(d−1)(d−1). Dvořáková and Pelantová conjectured
+that RT(C_d) = E*(u_{2d−1}), where E* is the asymptotic critical
+exponent. The conjecture is known for d = 2, 3, 4. Dvořáková, Mol and
+Pelantová (2026) named a first step for d ≥ 5: find a morphism π:
+Σ*<em>{2d−1} → Σ*<em>d such that π(u</em>{2d−1}) is rich and has
+critical exponent E*(u</em>{2d−1}). We give such a morphism for d = 5.
+The letter images have lengths 2, 3, 1, 2, 4, 6, 11, 19, 36. So RT(C_5)
+≤ E*(u_9) = 1 + 1/(3 − Λ) ≈ 2.0592854490, where Λ is the root of t^5 −
+2t^4 − 1 in (2, 3). The proof reduces the critical exponent to bispecial
+factors and their return words, by a theorem of Dolce, Dvořáková and
+Pelantová. We describe all bispecial factors of π(u_9) from seven
+exceptional bispecial factors of u_9 and sixteen infinite chains. A
+program compares each ratio with 1/(3 − Λ) in exact arithmetic, and
+bounds the tail of each chain with a closed form. Two programs written
+separately confirm the result, and a brute-force search on long prefixes
+agrees with it. The lower bound RT(C_5) ≥ E*(u_9) remains open. This
+work has not yet been reviewed by experts. The computations, the proofs
+and the text were produced by AI models (from Anthropic and OpenAI),
+working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.13 and a C compiler:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> pip install <span class="at">-r</span> checks/requirements.txt   <span class="co"># sympy, mpmath, numpy (pinned)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> checks/verify.py A           <span class="co"># about 30 s; last line: RESULT: ALL CHECKS PASSED</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> checks/crosscheck.py A       <span class="co"># about 15 s, after verify.py A; RESULT: CROSS-CHECK PASSED</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> checks/independent_check.py A   <span class="co"># about 25 s; RESULT: ALL OWN CHECKS PASSED</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cc</span> <span class="at">-O2</span> <span class="at">-o</span> prefix_check checks/prefix_check.c</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">./prefix_check</span> 01 011 0 02 0232 023432 02343223432 0234344343343443432 023434434334344343234344343343443432 3000000   <span class="co"># about 2 s</span></span></code></pre></div>
+<p><code>bash checks/ci.sh</code> runs all of these, also for the
+candidates B and C, and compares every output with
+<code>checks/expected/</code>. Times are CPU times on an Apple M1 Pro.
+<a href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/rich-words-five-letters/checks/README.md">The checks</a> explain what each program
+does.</p>
+<h2 id="what-the-proof-assumes">What the proof assumes</h2>
+<ul>
+<li>Theorem 3 of Dolce, Dvořáková and Pelantová (critical exponent from
+bispecial factors and return words).</li>
+<li>Theorem 4 of Dvořáková and Pelantová, <em>The limit of repetition
+thresholds of rich sequences</em> (richness from bilateral orders).</li>
+<li>From Dvořáková, Klouda and Pelantová: the language of u_d is closed
+under reversal, and E*(u_d) = 1 + 1/(3 − Λ_d).</li>
+<li>The tail bound of each infinite chain uses 60-digit floating point,
+not interval arithmetic. The margins are large (paper, Section 6).</li>
+</ul>
+<h2 id="credits">Credits</h2>
+<p>Ľubomíra Dvořáková, Lucas Mol and Edita Pelantová’s <a
+href="https://arxiv.org/abs/2611.13676">An automated approach to
+structure theorems for minimally repetitive rich words</a> states the
+question, the definitions and the method that we follow for d = 4.
+Dvořáková and Pelantová’s <a href="https://doi.org/10.37236/14600">The
+limit of repetition thresholds of rich sequences</a> states the
+conjecture, the richness criterion, the class P_ret and the length
+condition that guided the search. Dvořáková, Karel Klouda and
+Pelantová’s <a href="https://doi.org/10.1016/j.ejc.2025.104124">The
+asymptotic repetition threshold of sequences rich in palindromes</a>
+gives E*(u_d). Francesco Dolce, Dvořáková and Pelantová’s <a
+href="https://doi.org/10.1016/j.tcs.2022.10.014">On balanced sequences
+and their critical exponent</a> gives the formula for the critical
+exponent. James D. Currie, Mol, Narad Rampersad and Jarkko Peltomäki
+found RT(C₂) and RT(C₃) (<a
+href="https://doi.org/10.23638/DMTCS-22-1-6">binary</a>, <a
+href="https://doi.org/10.37236/13499">ternary</a>).</p>
+<p>The programs use <a href="https://www.python.org/">Python</a>, <a
+href="https://www.sympy.org/">SymPy</a>, <a
+href="https://mpmath.org/">mpmath</a> and <a
+href="https://numpy.org/">NumPy</a>; the paper uses LaTeX and <a
+href="https://matplotlib.org/">Matplotlib</a> for the figure. See <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/rich-words-five-letters/THIRD_PARTY.md">THIRD_PARTY.md</a>.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuRichWordsFiveLetters2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>  = {{A rich word over five letters with critical exponent $E^*(u_9)$, and the bound $<span class="ch">\mathrm</span>{RT}(C_5)<span class="ch">\le</span> E^*(u_9)<span class="ch">\approx</span> 2.0592854$}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/rich-words-five-letters}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24580785">doi:10.5281/zenodo.24580785</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/rationality-ngram-random-placebo/">← Random words with the same fiction skew show the 1980 &quot;rationality reversal&quot; in Google Books</a><a class="older" href="../../papers/morse-link-2adic-conjecture/">A counterexample to Gao and Gu&#x27;s 2-adic conjecture for weighted Morse link numbers →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Odd Sum conjecture for Roller Coaster permutations fails at n = 17</title>
+<meta name="description" content="The Odd Sum conjecture of Ahmed and Snevily fails at n = 17: no permutation of {1,…,17} with odd mirror sums reaches tmax(17) = 798783, by an exact search with two programs, and Lean checks the value of the witness and the logical step.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The Odd Sum conjecture for Roller Coaster permutations fails at n = 17">
+<meta property="og:description" content="The Odd Sum conjecture of Ahmed and Snevily fails at n = 17: no permutation of {1,…,17} with odd mirror sums reaches tmax(17) = 798783, by an exact search with two programs, and Lean checks the value of the witness and the logical step.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/roller-coaster-odd-sum/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 23 / 24</span></div>
+<h1 class="a-title rise" style="--d:60ms">The Odd Sum conjecture for Roller Coaster permutations fails at n = 17</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 28, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24691229">DOI 10.5281/zenodo.24691229</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Write a permutation of 1, 2, …, n as a sequence, for example 2 1 4 3.
+Take every subsequence with at least three entries, and count how many
+times it changes between going up and going down. More exactly, count
+its maximal increasing runs and maximal decreasing runs. The sum of
+these counts over all subsequences is t(π). A <em>Roller Coaster
+permutation</em> is a permutation with the largest t. These permutations
+go up and down as often as possible, in the whole sequence and in its
+parts.</p>
+<p>Tanbir Ahmed and Hunter Snevily (<a
+href="https://tanbir.github.io/files/preprints/ahmed_snevily_roller_coaster_permutations.pdf">2013</a>)
+computed all Roller Coaster permutations for n ≤ 13 and stated several
+conjectures. The <a
+href="http://www.openproblemgarden.org/op/roller_coaster_permutations">Open
+Problem Garden</a> lists them. One is the <em>Odd Sum conjecture</em>
+(their Conjecture 2.4): for odd n = 2k + 1, in every Roller Coaster
+permutation the entries at mirror positions j and n + 1 − j have an odd
+sum, for j = 1, …, k.</p>
+<p><strong>Result.</strong> The conjecture is false for n = 17. The
+permutation</p>
+<pre><code>8 14 3 15 6 10 2 17 7 12 1 16 5 11 4 13 9</code></pre>
+<p>has t = 798783, and its mirror sums at j = 4 and j = 6 are both 26.
+Botler and Netto found this permutation with an integer linear program.
+An exact search shows that every permutation of 1, …, 17 with odd mirror
+sums has t ≤ 798775. So no permutation with the Odd Sum property is a
+Roller Coaster permutation. A second exact search finds all 128 Roller
+Coaster permutations of length 17. Each one has even mirror sums at
+exactly j = 4 and j = 6. For every n ≤ 16 the conjecture holds, so n =
+17 is the smallest counterexample.</p>
+<p><img src="data/witness.svg" width="650" alt="The permutation drawn as points joined in order, going up and down at every step. Below it, eight nested arcs join the mirror positions j and 18 − j and show their sums 17, 27, 7, 26, 11, 26, 3, 29; the two even sums, 26 at j = 4 and j = 6, are in orange."></p>
+<p>Computer-assisted; not yet reviewed by experts. Lean checks the value
+t = 798783 from the definition and the step from the search result to
+the failure of the conjecture. The search result itself is checked by
+two separately written programs, not by Lean.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/roller-coaster-odd-sum/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>For a permutation π of {1,…,n}, let t(π) be the total number of
+maximal increasing and maximal decreasing runs, summed over all
+subsequences of π with at least three entries. A Roller Coaster
+permutation is a permutation with the largest value of t. Ahmed and
+Snevily (2013) conjectured that every Roller Coaster permutation of odd
+length n = 2k+1 has the Odd Sum property: π_j + π_{n−j+1} is odd for 1 ≤
+j ≤ k. We show that this conjecture is false for n = 17. The permutation
+8, 14, 3, 15, 6, 10, 2, 17, 7, 12, 1, 16, 5, 11, 4, 13, 9, found by
+Botler and Netto with integer linear programming, has t = 798783, and
+two of its eight mirror sums are even. An exact exhaustive search shows
+that every permutation of {1,…,17} with the Odd Sum property has t ≤
+798775. A second exact search gives tmax(17) = 798783 and shows that the
+Roller Coaster permutations of length 17 are 128 permutations, none with
+the Odd Sum property. Netto’s 2022 thesis already reports tmax(17) =
+798783 with this permutation, from a floating-point solver; we found no
+source that notes the failure of the conjecture. Lean 4 with Mathlib
+proves the value t = 798783 from the definition, and it proves that the
+bound for Odd Sum permutations implies the failure. The bound itself is
+a computation outside Lean; two separately written programs give the
+same result. We also show that the conjecture holds for n ≤ 16. This
+work has not yet been reviewed by experts. The computations, the proofs
+and the text were produced by AI models (from Anthropic and OpenAI),
+working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>Run the commands from this folder. You need Python 3.10 or later and
+a C compiler (<code>cc</code>, <code>gcc</code> or
+<code>clang</code>).</p>
+<p>The fast checks (a few seconds, standard library only):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/t_definition.py        <span class="co"># t = 798783 from the definition (all 2^17 subsequences)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check_lists.py         <span class="co"># RC(17), the best Odd Sum permutations, n &lt;= 14; ends &quot;check_lists: ALL PASS&quot;</span></span></code></pre></div>
+<p>The search for the main bound (fact (ii)) with both programs, 13
+processes:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/run_n17.py             <span class="co"># ends &quot;run_n17: ALL PASS&quot;</span></span></code></pre></div>
+<p>On a Steam Deck (AMD Zen 2), the first program takes 4 processes of
+about 1000 s each. In the <code>ci.sh</code> run below, the 9 processes
+of the second program took 4084 s in total (8 processes shared 4 cores).
+<code>--only obb</code> runs only the first program. Everything except
+Lean, with a new virtual environment for NumPy:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh                        <span class="co"># ends &quot;ci.sh: all checks passed&quot;; 1595 s (27 min) on 4 cores of a Steam Deck</span></span></code></pre></div>
+<p>The Lean proof, from the root of a Lean project on Mathlib tag
+v4.36.0 (Lean v4.36.0):</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> env lean <span class="op">&lt;</span>this folder<span class="op">&gt;</span>/lean/Solution.lean</span></code></pre></div>
+<p>It takes about 6 to 8 minutes after Mathlib is built and needs up to
+6 GB of memory. It prints
+<code>'fact_i' depends on axioms: [propext, Classical.choice, Quot.sound]</code>
+and the same line for <code>not_oddSumConjecture_17</code>. The <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/roller-coaster-odd-sum/checks/README.md">checking guide</a> explains each check, the
+unrestricted searches for n = 16 and n = 17, and the run times.</p>
+<h2 id="credits">Credits</h2>
+<p>Tanbir Ahmed and Hunter Snevily defined Roller Coaster permutations,
+stated the Odd Sum conjecture and computed the cases n ≤ 13 (<a
+href="https://tanbir.github.io/files/preprints/ahmed_snevily_roller_coaster_permutations.pdf">preprint</a>,
+Bull. Inst. Combin. Appl. 2013). Fábio Botler and Bruno L. Netto found
+the counterexample permutation with integer linear programming (<a
+href="https://doi.org/10.5753/etc.2021.16378">ETC 2021</a>, Table 1).
+Bruno L. Netto’s <a
+href="https://pesc.coppe.ufrj.br/uploadfile/publicacao/3043.pdf">master’s
+thesis</a> (2022, Section 2.2.1) reports tmax(17) = 798783 as optimal
+with the same permutation; this work confirms that value exactly.
+William Adamczak studied the structure of these permutations (<a
+href="https://arxiv.org/abs/1605.02415">arXiv:1605.02415</a>, <a
+href="https://arxiv.org/abs/1703.08735v2">arXiv:1703.08735</a>). The
+turn formula that both search programs use is the formula of Botler and
+Netto for t. The Lean proof uses <a
+href="https://github.com/leanprover/lean4">Lean</a> and <a
+href="https://github.com/leanprover-community/mathlib4">Mathlib</a>.
+Apache-2.0 (see the repository’s LICENSE); <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/roller-coaster-odd-sum/THIRD_PARTY.md">THIRD_PARTY.md</a> lists the third-party
+material.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuRollerCoasterOddSum2026</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{The Odd Sum conjecture for Roller Coaster permutations fails at n = 17}},</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/roller-coaster-odd-sum}}</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24691229">doi:10.5281/zenodo.24691229</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/j0159-periodic-quasar-forecast/">← The published 741-day light-curve formula of the quasar SDSS J0159+0105 fails on held-out ZTF data; post hoc, a weaker persistent 741-day signal is not excluded</a><a class="older" href="../../papers/mlb-birth-month-cutoff-change/">The August excess of US-born major leaguers is not seen in the cohorts born after the 2006 youth-baseball cutoff change: a pre-registered test →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

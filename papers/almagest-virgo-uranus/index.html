@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is Almagest Virgo 17 Uranus seen by Hipparchus? A pre-registered position test</title>
+<meta name="description" content="A pre-registered position test of Hertzog&#x27;s proposal that Almagest Virgo 17 is Uranus seen by Hipparchus is inconclusive: Uranus fits at an ordinary catalogue error (56th percentile) and the usual star 76 Vir at a large but not exceptional one (88th percentile).">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Is Almagest Virgo 17 Uranus seen by Hipparchus? A pre-registered position test">
+<meta property="og:description" content="A pre-registered position test of Hertzog&#x27;s proposal that Almagest Virgo 17 is Uranus seen by Hipparchus is inconclusive: Uranus fits at an ordinary catalogue error (56th percentile) and the usual star 76 Vir at a large but not exceptional one (88th percentile).">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/almagest-virgo-uranus/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">観</i>Paper</span><span class="a-cat">PAPERS — 20 / 24</span></div>
+<h1 class="a-title rise" style="--d:60ms">Is Almagest Virgo 17 Uranus seen by Hipparchus? A pre-registered position test</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 28, 2026&nbsp;· Published&nbsp;· Public data&nbsp;· <a href="../../?topic=astronomy">Astronomy</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24691086">DOI 10.5281/zenodo.24691086</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Uranus is just bright enough to see with the unaided eye on a dark
+night. It was recognised as a planet only in 1781. In 1988 K. P. Hertzog
+proposed that one faint “star” in Ptolemy’s star catalogue, the 17th
+star of Virgo, is really Uranus, seen by Hipparchus in about 128 BC. The
+usual identification of this entry is the star 76 Virginis. In 2020 N.
+M. Swerdlow wrote that he does not know how to decide the question.</p>
+<p>We tested the proposal by position only. Ptolemy’s catalogue has
+errors of about half a degree for faint stars. So the question is not
+“which object is closest” but “which distance is normal for this
+catalogue”. We wrote down the test and its decision rule in git before
+we computed any distance. Then we measured the distance from the entry
+to Uranus and to the nearest real star, and compared both with the
+errors that the catalogue makes for 103 faint stars with secure
+identifications.</p>
+<p>Uranus passes 36.6 arcminutes from the entry. That is an ordinary
+error for the catalogue (56th percentile). The star 76 Vir is 63.7
+arcminutes away. That is a large error (88th percentile), but not beyond
+the 95th percentile. The pre-registered rule needed the star beyond the
+95th percentile to support Hertzog, so the result is
+<strong>inconclusive</strong>. In a placebo, about one in five real
+catalogue stars that lie on the Uranus track match it as well. Uranus
+also passes equally close in Ptolemy’s own time. Position alone does not
+decide the question.</p>
+<figure>
+<img src="paper/fig_virgo17.png"
+alt="Left: the sky near Virgo 17 in the frame of Hipparchus, with the Uranus track and 76 Vir. Right: the distribution of catalogue errors for 103 faint stars, with the Uranus distance (56th percentile) and the 76 Vir distance (88th percentile)." />
+<figcaption aria-hidden="true">Left: the sky near Virgo 17 in the frame
+of Hipparchus, with the Uranus track and 76 Vir. Right: the distribution
+of catalogue errors for 103 faint stars, with the Uranus distance (56th
+percentile) and the 76 Vir distance (88th percentile).</figcaption>
+</figure>
+<p>Public data; not yet reviewed by experts.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/almagest-virgo-uranus/paper/paper.tex">LaTeX source</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/almagest-virgo-uranus/PROTOCOL.md">Pre-registered protocol</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/almagest-virgo-uranus/NUMBERS.md">Numbers and their sources</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>K. P. Hertzog (1988) proposed that the 17th star of Virgo in
+Ptolemy’s star catalogue (Baily no. 513; longitude Virgo 27 1/4°,
+latitude +0 1/6°, magnitude 6), usually identified with 76 Virginis, is
+the planet Uranus, observed by Hipparchus near 25 March -127. N. M.
+Swerdlow (2020) wrote that he does not know how to decide the question.
+We tested the identification by position only, with a protocol that we
+committed to git before we computed any distance. We moved the entry
+into the frame of Hipparchus with the median offset of 266 securely
+identified zodiacal entries. We then compared two distances with the
+errors of the catalogue itself: the distance from the entry to the
+nearest real star with V ≤ 6.0, and the smallest distance from the entry
+to Uranus on the nights of 149-127 BC with solar elongation of at least
+120°. The reference errors are those of 103 faint identified entries
+(median 32.1’, 95th percentile 88.5’). The nearest star is 76 Vir at
+63.7’, at the 88.3rd percentile. Uranus passes 36.6’ from the entry on
+128 BC April 7, at the 56.3rd percentile. Support for Hertzog required
+the star above the 95th percentile and Uranus at or below the 50th.
+Neither the support rule nor the refutation rule is met, so the
+registered result is inconclusive. In a registered placebo, 6 of 108
+identified entries near the ecliptic come as close to the Uranus track;
+6 of the 31 entries inside the longitude range of the track do. Uranus
+passes equally close (37.7’) in Ptolemy’s own time, so position alone
+also does not separate a Hipparchan from a Ptolemaic origin. An
+independent recomputation with another precession model gives the same
+verdict.</p>
+<p>This work has not yet been reviewed by experts. The analysis, the
+code and the text were produced by AI models (from Anthropic and
+OpenAI), working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>Run all commands in this section from this folder
+(<code>cd results/almagest-virgo-uranus</code> from the repository
+root). You need Python 3.13, <code>curl</code>, and network access to
+<code>vizier.cfa.harvard.edu</code> and
+<code>ssd.jpl.nasa.gov</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh</span></code></pre></div>
+<p>The script installs the pinned packages of
+<code>checks/requirements.txt</code> and runs
+<code>checks/rerun.py</code>. That script downloads the Ptolemy
+catalogue, the Hipparcos stars with V &lt; 6.6 and two Uranus ephemeris
+files again (about 2.5 MB), reruns the registered test, the exploratory
+numbers and the post hoc limits, and compares 120 values with
+<code>data/expected.json</code>. It ends with
+<code>120/120 values match</code> and
+<code>ci: all checks passed</code>. Run time on a Steam Deck (one core,
+fresh virtual environment): 26 to 35 s wall time in two runs, including
+the package installation. <a href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/almagest-virgo-uranus/checks/README.md">More
+detail</a>.</p>
+<h2 id="credits">Credits</h2>
+<p>Ptolemy’s catalogue with modern identifications: F. Verbunt and R. H.
+van Gent (2012), through VizieR (CDS, Strasbourg). Star positions: the
+Hipparcos catalogue (ESA 1997). Ephemeris: JPL Horizons, DE441. The open
+question: N. M. Swerdlow (2020), open access. <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/almagest-virgo-uranus/THIRD_PARTY.md">Data sources and licences</a>. Apache-2.0 (see the
+repository’s LICENSE), except the third-party material listed in <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/almagest-virgo-uranus/THIRD_PARTY.md">THIRD_PARTY.md</a>.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuAlmagestVirgoUranus2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{Is Almagest Virgo 17 Uranus seen by Hipparchus? A pre-registered position test}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/almagest-virgo-uranus}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24691086">doi:10.5281/zenodo.24691086</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/round-number-300-hitters/">← The .300 hitter after 2008: a pre-registered held-out test of the round-number claims of Pope and Simonsohn</a><a class="older" href="../../papers/ivar-1901-harvard-plates/">Candidate images of the near-Earth asteroid (1627) Ivar on Harvard plates of 1901, 28 years before its discovery →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

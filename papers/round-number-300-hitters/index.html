@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The .300 hitter after 2008: a pre-registered held-out test of the round-number claims of Pope and Simonsohn</title>
+<meta name="description" content="On MLB 2009-2025, 47 batter-seasons end at .300 and 20 at .299 (one-sided p = 0.00065, but a placebo threshold fails the pre-registered rule); the no-walk and hit claims for .299 hitters in their last plate appearance do not replicate, while pinch-hit substitution at .300 is present (30.0% vs 5.7%, post hoc).">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The .300 hitter after 2008: a pre-registered held-out test of the round-number claims of Pope and Simonsohn">
+<meta property="og:description" content="On MLB 2009-2025, 47 batter-seasons end at .300 and 20 at .299 (one-sided p = 0.00065, but a placebo threshold fails the pre-registered rule); the no-walk and hit claims for .299 hitters in their last plate appearance do not replicate, while pinch-hit substitution at .300 is present (30.0% vs 5.7%, post hoc).">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/round-number-300-hitters/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">観</i>Paper</span><span class="a-cat">PAPERS — 21 / 24</span></div>
+<h1 class="a-title rise" style="--d:60ms">The .300 hitter after 2008: a pre-registered held-out test of the round-number claims of Pope and Simonsohn</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 28, 2026&nbsp;· Published&nbsp;· Public data&nbsp;· <a href="../../?topic=sports">Sports</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24691352">DOI 10.5281/zenodo.24691352</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>In baseball, a batting average of .300 is a famous mark of a good
+hitter. In 2011, Devin Pope and Uri Simonsohn showed that Major League
+batters of 1975–2008 were nearly 4 times as likely to end a season at
+exactly .300 as at .299. They also looked at the last plate appearance
+of the season. Batters at .299 never walked (0 of 61), and got more
+hits. Batters at .300 were often replaced by a pinch hitter, so that
+their average could not drop. The claim is often quoted as an example of
+round numbers as goals.</p>
+<p>We re-tested the claims on the seasons 2009–2025, which were not in
+the original sample. We wrote down the tests before we computed any
+outcome. The data are the free Retrosheet play-by-play files.</p>
+<ul>
+<li><strong>Season-end excess (a re-test).</strong> It persists, but it
+is smaller: 47 seasons end at .300 and 20 at .299 (ratio 2.35, one-sided
+p = 0.00065). An earlier study already found a smaller ratio for
+2005–2018. Our pre-registered rule also asked that .300 beat 10 other
+thresholds; .330 gave a larger ratio (8 vs 3), so the claim is not
+supported under that rule.</li>
+<li><strong>No walks at .299.</strong> Not seen again: 3 of 23 last
+plate appearances at .299 were walks.</li>
+<li><strong>More hits at .299.</strong> Same direction, not significant:
+.421 against .200 (p = 0.125).</li>
+<li><strong>Pinch hitters at .300 (post hoc, exploratory).</strong>
+Present: a pinch hitter took 30.0% of the last scheduled plate
+appearances at .300, against 5.7% at the other values from .280 to
+.320.</li>
+</ul>
+<p>The post hoc substitution result and the descriptive exit check agree
+better with batters who stop at .300 than with batters who hit better
+below it.</p>
+<figure>
+<img src="paper/figures/fig1.png"
+alt="Season-end counts at each threshold, and the last scheduled plate appearance at .298/.299 and .300/.301" />
+<figcaption aria-hidden="true">Season-end counts at each threshold, and
+the last scheduled plate appearance at .298/.299 and
+.300/.301</figcaption>
+</figure>
+<p><em>Left: batter-seasons that end at .xx9 (blue) and .xx0 (orange),
+MLB 2009–2025; the number is the ratio. Right: outcome of the last
+scheduled plate appearance (post hoc), with the 1975–2008 shares of the
+original paper (diamonds).</em></p>
+<p>Public data; computer-assisted; not yet reviewed by experts.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/round-number-300-hitters/paper/paper.tex">LaTeX source</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/round-number-300-hitters/PROTOCOL.md">Pre-registered protocol</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Pope and Simonsohn (2011) reported that Major League Baseball batters
+of 1975–2008 were nearly 4 times as likely to end a season at a .300
+batting average as at .299. They also reported that in the last
+scheduled plate appearance of the season, batters at .299 never walked
+(0 of 61), got more hits, and were rarely replaced by a pinch hitter,
+while batters at .300 were often replaced. We re-tested these statements
+on the seasons 2009–2025, which were not in the original sample, with a
+protocol that we committed before we computed any outcome. The data are
+the public Retrosheet event files. Our parsed season totals agree with
+the MLB Stats API for 5,446 of 5,447 batter-seasons with at least 200
+at-bats. The season-end excess at .300 is a re-test: three earlier
+studies re-tested it, and one already reports a smaller ratio for
+2005–2018. The excess persists: 47 batter-seasons end at .300 and 20 at
+.299 (ratio 2.35, 95% CI 1.37–4.19; one-sided binomial p = 0.00065). The
+pre-registered rule also required the .300 ratio to exceed the ratio at
+10 placebo thresholds, and it did not (.330: 8 vs 3). So this claim is
+not supported under the registered rule. The final-plate-appearance
+statements had no held-out test before. The zero count of walks at .299
+does not persist (3 walks in 23 plate appearances), and we find no walk
+suppression (p = 0.89). The hit advantage at .299 has the paper’s
+direction but is not significant (.421 vs .200, p = 0.125). In a post
+hoc, exploratory analysis with the paper’s own definitions, the
+substitution pattern is present: a pinch hitter took 30.0% of the last
+scheduled plate appearances at .300 and 5.7% at the other values from
+.280 to .320 (Holm-adjusted p = 0.0002). The post hoc substitution
+result and the descriptive exit check agree better with batters who stop
+at .300 than with batters who hit better below it. This work has not yet
+been reviewed by experts. The computations and the text were produced by
+AI models (from Anthropic and OpenAI), working under the author’s
+direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>With Python 3.10 or later and an internet connection, from this
+folder:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh</span></code></pre></div>
+<p>The script installs scipy 1.18.1 with pip, downloads about 133 MB of
+raw files (17 Retrosheet event files, 17 MLB Stats API season files, the
+Chadwick register, two Lahman files), recomputes every number of the
+paper, and compares all of them with <code>data/expected.json</code>. It
+prints the numbers as JSON, then <code>MATCH expected.json</code>, and
+exits 0. On a Steam Deck (1 thread, fresh virtual environment, all
+downloads) the run took 125 s on 2026-11-28; expect about 2 to 5
+minutes. See <a href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/round-number-300-hitters/checks/README.md">checks/README.md</a> for the
+details and for the independent recounts.</p>
+<p>MLB can correct its records. A later download of the MLB Stats API
+can change the validation count, and the script then prints
+<code>MISMATCH expected.json</code>.</p>
+<h2 id="credits">Credits</h2>
+<p>Devin G. Pope and Uri Simonsohn published the claims. Paul Scott and
+Phil Birnbaum proposed the selection control. Kuninori Nakamura, Reio
+Tanji and Herm Krabbenhoft re-tested the season-end excess. Steve
+Lombardi noted Prince Fielder’s 2011 walk at .299. Retrosheet supplied
+the play-by-play data. MLB Advanced Media publishes the Stats API. The
+Chadwick Baseball Bureau maintains the register and the Baseball
+Databank. Data sources and terms are in <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/round-number-300-hitters/THIRD_PARTY.md">THIRD_PARTY.md</a>.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuRoundNumber300Hitters2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>  = {{The .300 hitter after 2008: a pre-registered held-out test of the round-number claims of Pope and Simonsohn}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/round-number-300-hitters}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24691352">doi:10.5281/zenodo.24691352</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/mlb-birth-month-cutoff-change/">← The August excess of US-born major leaguers is not seen in the cohorts born after the 2006 youth-baseball cutoff change: a pre-registered test</a><a class="older" href="../../papers/almagest-virgo-uranus/">Is Almagest Virgo 17 Uranus seen by Hipparchus? A pre-registered position test →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

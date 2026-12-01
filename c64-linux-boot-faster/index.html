@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux boots on an emulated Commodore 64 in 5.2x fewer cycles than the 2023 build</title>
+<meta name="description" content="The same Linux image reaches the login prompt in 24,619,127,030 6502 cycles, against the 127,396,453,645 published in 2023.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Linux boots on an emulated Commodore 64 in 5.2x fewer cycles than the 2023 build">
+<meta property="og:description" content="The same Linux image reaches the login prompt in 24,619,127,030 6502 cycles, against the 127,396,453,645 published in 2023.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/c64-linux-boot-faster/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">機</i>Note</span><span class="a-cat">NOTES — 34 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">Linux boots on an emulated Commodore 64 in 5.2x fewer cycles than the 2023 build</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 24, 2026&nbsp;· Checked&nbsp;· <a href="../?topic=code-golf">Code golf</a>&nbsp;· <a href="../?topic=optimization">Optimization</a>&nbsp;· <a href="../?topic=software">Software</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>semu-c64 is a small RISC-V emulator, published on GitHub as
+onnokort/semu-c64. It is compiled for the 6502 with llvm-mos and boots
+Linux on a Commodore 64 with a 16 MB RAM Expansion Unit (REU). In 2023
+the author published the boot time to the <code>buildroot login</code>
+prompt. It was 127,396,453,645 6502 cycles. The author wrote that a gain
+of about 10x might be realistic. We found no faster fork as of 17
+November 2026.</p>
+<h2 id="what-we-found">What we found</h2>
+<p>We kept the guest work fixed, with the same v0.0.2 kernel and root
+file system. The best build boots in 24,619,127,030 cycles. That is
+5.175x fewer than the published number and 5.202x fewer than the v0.0.2
+release binary in our harness (128,063,766,010).</p>
+<p>Most of the gain came from a hand-written 6502 fast path for the
+common RISC-V instructions. A 64-entry TLB and 23 measured assembly
+changes gave the rest. Every attempt, kept or reverted, has a row in a
+decision log.</p>
+<h2 id="how-it-was-checked">How it was checked</h2>
+<p>Before any change we froze a harness. It is the author’s
+cycle-counting <code>kernalemu</code>, plus 1 cycle per byte of REU DMA.
+A change passes only under these conditions:</p>
+<ul>
+<li>The console log is byte-identical.</li>
+<li>The guest runs the same 94,801,292 RISC-V instructions.</li>
+<li>The final 16 MB guest state has the same hash as a native reference
+build.</li>
+<li>A second kernel image that we did not tune on boots (v0.0.1,
+35,590,639,418 cycles).</li>
+<li>62 of 62 RISC-V tests pass.</li>
+</ul>
+<p>An independent audit of the harness, before the optimisation, found
+four defects. We fixed them before the climb.</p>
+<p>As a second check, the same binary ran in the VICE <code>x64sc</code>
+3.10 emulator, which also counts video bad lines, interrupts and KERNAL
+time. It reached the login prompt at 26,431,944,230 clock cycles, 7.45 h
+at 985,248 Hz. The final guest state was the same.</p>
+<h2 id="limits">Limits</h2>
+<p>We did not run it on a real C64, so the times are for emulators only.
+The 2023 boot on real hardware took about 150 G cycles, more than the
+published emulated count. No audit covered the final build. The headline
+is for one kernel image. The code is MIT, as upstream. The kernel and
+root file system images are the upstream author’s releases.</p>
+<p><em>Code and data: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../all-stations-plans/">← Timetable plans that visit every metro station, checked leg by leg</a><a class="older" href="../pluto-metcalf-clock/">Corrected Metcalf plate times put Pluto candidates on plates from 1908 and 1909 →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

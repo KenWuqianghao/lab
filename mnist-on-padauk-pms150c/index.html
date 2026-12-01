@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 2-bit network on a Padauk PMS150C classifies 94.68 % of MNIST digits in simulation</title>
+<meta name="description" content="A hand-written assembly engine fits a 64-32-16-10 network in 907 ROM words and scores 94.68 % on 8x8 MNIST in the ucsim_pdk simulator.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A 2-bit network on a Padauk PMS150C classifies 94.68 % of MNIST digits in simulation">
+<meta property="og:description" content="A hand-written assembly engine fits a 64-32-16-10 network in 907 ROM words and scores 94.68 % on 8x8 MNIST in the ucsim_pdk simulator.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/mnist-on-padauk-pms150c/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">学</i>Note</span><span class="a-cat">NOTES — 16 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">A 2-bit network on a Padauk PMS150C classifies 94.68 % of MNIST digits in simulation</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 17, 2026&nbsp;· Not audited&nbsp;· <a href="../?topic=code-golf">Code golf</a>&nbsp;· <a href="../?topic=machine-learning">Machine learning</a>&nbsp;· <a href="../?topic=optimization">Optimization</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>The Padauk PMS150C is a very small 8-bit microcontroller. It has 1014
+usable words of program memory, 64 bytes of RAM and no multiply
+instruction. In 2024, cpldcpu published BitNetPDK, a digit classifier
+for this chip, based on the BitNetMCU project. Its README states 90.1 %
+test accuracy on MNIST images scaled to 8x8 pixels. We asked how much
+accuracy fits in the same limits.</p>
+<p>We built a test harness in the ucsim_pdk 0.9.9 simulator. It runs a
+program on all 10,000 MNIST test images and checks the ROM size, the RAM
+use and the allowed instructions. It uses the BitNetPDK 8x8
+preprocessing without change.</p>
+<p>We wrote an assembly engine and trained a 64-32-16-10 network with
+2-bit weights from the set {-2, -1, 1, 2}. Training uses the exact
+integer arithmetic of the chip. The final program uses 907 of 1014 ROM
+words and 58 of 64 bytes of RAM, including 8 stack bytes. It needs
+93,024 cycles per image on average. It classifies 9,468 of 10,000 test
+images correctly (94.68 %).</p>
+<p>The simulator and a bit-exact Python model agree on all 10,000
+predictions. We used the test set once, after we chose the model on a
+separate validation split. About 50 other configurations that fit the
+ROM gave 93.8 % to 95.0 % on validation. Seed noise is about 0.4 points,
+so we stopped.</p>
+<p>All results come from the simulator. We did not run the program on a
+real chip. Some tricks in the engine depend on hardware details that the
+simulator does not model, such as the high byte of <code>idxm</code> and
+a return-address trick with <code>pushaf</code>. The RAM count of 58
+bytes is from the design. The harness checks the engine’s RAM only
+through a guard fill above address 0x3F. No independent review was
+done.</p>
+<p><em>Code and data: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../accidental-pilish-in-c4/">← The longest accidental Pilish passage in the C4 web corpus has 11 digits</a><a class="older" href="../tierra-small-replicators/">A 17-instruction Tierra genome fills the soup, but only by social replication →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

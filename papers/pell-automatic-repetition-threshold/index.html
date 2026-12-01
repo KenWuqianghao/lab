@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The repetition threshold for binary Pell-automatic sequences is 7/3</title>
+<meta name="description" content="The repetition threshold of the binary Pell-automatic sequences is 7/3; this settles the Pell case of a remark of Allouche, Rampersad and Shallit, with a 4-state squarefree Pell automaton that Walnut and a second decision procedure check.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The repetition threshold for binary Pell-automatic sequences is 7/3">
+<meta property="og:description" content="The repetition threshold of the binary Pell-automatic sequences is 7/3; this settles the Pell case of a remark of Allouche, Rampersad and Shallit, with a 4-state squarefree Pell automaton that Walnut and a second decision procedure check.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/pell-automatic-repetition-threshold/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 17 / 24</span></div>
+<h1 class="a-title rise" style="--d:60ms">The repetition threshold for binary Pell-automatic sequences is 7/3</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 27, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24580907">DOI 10.5281/zenodo.24580907</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>A word has <em>period</em> p if each letter equals the letter p
+places later. The <em>exponent</em> of a word is its length divided by
+its least period: <code>1001001</code> has period 3 and exponent 7/3.
+The <em>critical exponent</em> of an infinite word is the supremum of
+the exponents of its finite factors. For a set of infinite words, the
+<em>repetition threshold</em> is the smallest critical exponent that a
+word of the set can have (an infimum).</p>
+<p>A sequence is <em>Pell-automatic</em> if a finite automaton computes
+its n-th term from n written in the Pell numeration system. That system
+writes n with the weights 1, 2, 5, 12, 29, 70, … (each weight is twice
+the previous one plus the one before), with digits 0, 1 and 2.</p>
+<p>Allouche, Rampersad and Shallit (<a
+href="https://arxiv.org/abs/2406.06513">arXiv:2406.06513</a>) proved
+that the repetition threshold is 7/3 for binary k-automatic sequences
+when k is not a power of 2, and also for binary Fibonacci-automatic and
+Tribonacci-automatic sequences. In their last section they wrote: “It
+seems likely that 7/3 is the critical exponent for many other binary
+generalized automatic sequences, such as the Pell-automatic sequences
+[3], but a general theorem seems hard to prove.”</p>
+<p><strong>Result.</strong> The repetition threshold of the binary
+Pell-automatic sequences is 7/3, and one binary Pell-automatic sequence
+has critical exponent exactly 7/3.</p>
+<p>The construction is a 4-state Pell automaton. Its output word over 4
+letters starts</p>
+<pre><code>s = 010230131012010231202301023130102301310120231301310120102301...</code></pre>
+<p>and has no square (no factor of the form uu). A 21-uniform morphism
+of Karhumäki and Shallit turns s into a binary Pell-automatic word with
+critical exponent exactly 7/3. The lower bound follows the argument of
+Allouche, Rampersad and Shallit, with Durand’s theorem for
+substitutions. The paper gives the non-erasing substitution that this
+argument needs for the Pell system. The method is the method of the
+source, applied to one more numeration system. The general question for
+other numeration systems remains open.</p>
+<table>
+<thead>
+<tr>
+<th>state</th>
+<th>δ(q,0)</th>
+<th>δ(q,1)</th>
+<th>δ(q,2)</th>
+<th>output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (initial)</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Computer-assisted; not yet reviewed by experts.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/pell-automatic-repetition-threshold/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>The critical exponent of an infinite word is the supremum of the
+exponents of its finite factors. The repetition threshold of a set of
+infinite words is the infimum of their critical exponents. Allouche,
+Rampersad and Shallit proved that the repetition threshold of the binary
+Fibonacci-automatic sequences and of the binary Tribonacci-automatic
+sequences is 7/3. They wrote that 7/3 is likely the critical exponent
+for many other binary generalized automatic sequences, such as the
+Pell-automatic sequences. We prove that the repetition threshold of the
+binary Pell-automatic sequences is 7/3, and that one Pell-automatic
+sequence attains it. The upper bound uses a 4-state Pell automaton whose
+output word <strong>s</strong> over 4 letters is squarefree. The theorem
+prover Walnut proves that <strong>s</strong> is squarefree, and a
+separate decision procedure that does not use Walnut confirms it. A
+21-uniform morphism of Karhumäki and Shallit then gives a binary
+Pell-automatic sequence with critical exponent exactly 7/3. The lower
+bound follows the argument of Allouche, Rampersad and Shallit, with
+Durand’s theorem for substitutions. We give the non-erasing substitution
+that this argument needs for the Pell numeration system. The proof is
+computer-assisted and uses published lemmas that we do not prove again.
+The method is the method of Allouche, Rampersad and Shallit, applied to
+one more numeration system; the general question for other numeration
+systems remains open. This work has not yet been reviewed by experts.
+The computations, the proofs and the text were produced by AI models
+(from Anthropic and OpenAI), working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.10 or later and <code>numpy</code>
+(<code>pip install -r checks/requirements.txt</code>):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/prefix.py data/PSQ.txt      <span class="co"># about 40 s: finite checks of s and h(s), two constructions of s</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/controls.py data/PSQ.txt    <span class="co"># about 20 s: the decision procedure finds a square in 32 changed automata</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/decide.py data/PSQ.txt square   <span class="co"># about 6 min: proves that the infinite word s has no square</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh                             <span class="co"># all three, and a check of the numbers in the paper (about 7 min)</span></span></code></pre></div>
+<p>The last line of <code>decide.py</code> must be
+<code>RESULT square : no (i,n) with n&gt;=1 and all matches. reachable top states: 442377</code>.</p>
+<p>The Walnut proofs, with git and a JDK 17 or later (about 3 GB of Java
+heap):</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/walnut/run_walnut.sh              <span class="co"># builds Walnut c61231a from source, then about 4 min</span></span></code></pre></div>
+<p>It prints <code>TRUE</code> four times and
+<code>run_walnut.sh: all Walnut results TRUE</code>. Times are for one
+core of a Steam Deck (AMD Custom APU 0932). The <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/pell-automatic-repetition-threshold/checks/README.md">checking guide</a> explains each check.</p>
+<h2 id="credits">Credits</h2>
+<p>J.-P. Allouche, N. Rampersad and J. Shallit posed the question and
+gave the method, the definitions and the lemmas that the proof uses (<a
+href="https://arxiv.org/abs/2406.06513">arXiv:2406.06513</a>). The
+morphism h and its lemma are from J. Karhumäki and J. Shallit (J.
+Combin. Theory Ser. A 105, 2004). The structure theorem for 7/3-free
+words is from N. Rampersad, J. Shallit and A. M. Shur (EPTCS 63, 2011).
+The Cobham-type theorem is from F. Durand (J. Eur. Math. Soc. 13, 2011).
+The Pell numeration system in Walnut is from A. R. Baranwal and J.
+Shallit (WORDS 2019). The proofs use <a
+href="https://github.com/Walnut-Theorem-Prover/Walnut">Walnut</a> (H.
+Mousavi and others). Apache-2.0 (see the repository’s LICENSE); <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/pell-automatic-repetition-threshold/THIRD_PARTY.md">THIRD_PARTY.md</a> lists the third-party
+tools.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuPellRepetitionThreshold_2026</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{The repetition threshold for binary Pell-automatic sequences is 7/3}},</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/pell-automatic-repetition-threshold}}</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24580907">doi:10.5281/zenodo.24580907</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/j0252-periodic-quasar-forecast/">← A forward test of the circumbinary-accretion model of the periodic quasar SDSS J025214.67-002813.7 on ZTF data from 2020 to 2025</a><a class="older" href="../../papers/half-integral-configuration-lp/">The configuration LP of restricted assignment need not have a half-integral point at the LP makespan →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

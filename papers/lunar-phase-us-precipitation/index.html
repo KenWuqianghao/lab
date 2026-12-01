@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The reported lunar-phase signal in US precipitation: a held-out test and a null that keeps spatial correlation</title>
+<meta name="description" content="A reported lunar-phase signal in US daily precipitation (Cerveny et al. 2010) does not replicate in held-out 2009-2026 data; in 1895-2008 its national statistic is not significant under a null that keeps the correlation between stations, and its station rate is at the 0.05 boundary.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The reported lunar-phase signal in US precipitation: a held-out test and a null that keeps spatial correlation">
+<meta property="og:description" content="A reported lunar-phase signal in US daily precipitation (Cerveny et al. 2010) does not replicate in held-out 2009-2026 data; in 1895-2008 its national statistic is not significant under a null that keeps the correlation between stations, and its station rate is at the 0.05 boundary.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/lunar-phase-us-precipitation/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">観</i>Paper</span><span class="a-cat">PAPERS — 06 / 24</span></div>
+<h1 class="a-title rise" style="--d:60ms">The reported lunar-phase signal in US precipitation: a held-out test and a null that keeps spatial correlation</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 25, 2026&nbsp;· Published&nbsp;· Public data&nbsp;· <a href="../../?topic=earth-physics">Earth &amp; physics</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24580728">DOI 10.5281/zenodo.24580728</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>In 2010, Cerveny, Svoma and Vose reported that US daily precipitation
+follows the phase of the Moon. At 1218 weather stations in 1895–2008,
+rain was a little more frequent in the week after new moon and in the
+week after full moon. They also reported that 23.1% of the stations show
+this pattern at the 0.05 significance level.</p>
+<p>We tested the claim in two ways. First, we used the years 2009–2026,
+which did not exist in 2010. Second, we used a null model that keeps the
+fact that nearby stations get the same storms. The test was written down
+and committed before we read any precipitation value.</p>
+<p>The claim does not replicate in 2009–2026, but these 18 years can
+reliably detect only an effect of about 10%, and the effect in 1895–2008
+is about 1% or less. In 1895–2008 we get the same national pattern as
+the paper, but it is not significant when the null keeps the correlation
+between stations. The 1895–2008 station rate is at the 0.05 boundary,
+and its p-value depends on the hour of day at which the lunar phase is
+computed.</p>
+<figure>
+<img src="paper/figures/fig1.png"
+alt="National class means and the station-rate scan" />
+<figcaption aria-hidden="true">National class means and the station-rate
+scan</figcaption>
+</figure>
+<p><em>Left: national mean precipitation in 10 lunar-phase classes,
+1895–2008 and 2009–2026, with the fitted second harmonic. Right: share
+of significant stations when the lunar phase is replaced by a cycle of
+fixed period; the stars are the true lunar phase.</em></p>
+<p>Public data; computer-assisted; not yet reviewed by experts.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/lunar-phase-us-precipitation/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Cerveny, Svoma and Vose (2010) reported that, at 1218 US Historical
+Climatology Network (HCN) stations in 1895–2008, the second harmonic of
+the lunar synodic month explains 0.4106 of the variance of national mean
+daily precipitation in 10 lunar-phase classes (p &lt; 0.03), and that
+23.1% of the stations have a significant second harmonic. We
+pre-registered a test of both statistics on held-out GHCN-Daily data for
+2009–2026. The null model rotates the lunar phase by a random amount in
+each calendar year, at all stations together, so it keeps the
+correlation between stations. In the held-out years neither statistic is
+significant (national R²_2 = 0.40, p = 0.41; station rate 5.2%, p =
+0.57). These 18 years detect a lunar modulation of precipitation of 10%
+with power 0.97 or more and one of 5% with power 0.36 to 0.52. They
+cannot detect one of about 1%. In 1895–2008 we reproduce the national
+statistic (R²_2 = 0.49, first maximum 4.5 days after new moon), but it
+is not significant under the same null (p = 0.12) or under an F test (p
+= 0.09). With the pre-registered station test, 8.05% of the stations are
+significant (null mean 5.5%, p = 0.10). A more liberal station test
+gives 23.4%, close to the published 23.1%, against a null mean of 17.8%.
+In exploratory analyses, the 1895–2008 station rate is at the 0.05
+boundary: its p-value goes from 0.02 to 0.14 with the hour of the phase
+computation, which the source does not state. With a null that keeps the
+correlation between stations, the data do not support the reported
+significance of the signal, and they cannot exclude an effect of about
+1%.</p>
+<p>This work has not yet been reviewed by experts. The computations, the
+proofs and the text were produced by AI models (from Anthropic and
+OpenAI), working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>With Python 3.13 and an internet connection, from this folder:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh</span></code></pre></div>
+<p>The script installs the pinned packages of
+<code>checks/requirements.txt</code>, downloads about 350 MB of public
+data (GHCN-Daily HCN archive and the JPL ephemeris DE440s), recomputes
+the study, and compares 252 numbers with
+<code>data/expected.json</code>. It prints <code>252/252 match</code>
+and exits 0. On an M1 Pro laptop with 2 threads the run took about 24
+minutes (1449 s wall time, including about 350 MB of downloads;
+2026-11-25). It needs about 3 GB of memory. See <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/lunar-phase-us-precipitation/checks/README.md">checks/README.md</a> for the parts of the
+computation.</p>
+<p>NCEI updates the archive every day and does not keep old versions. A
+later download can change some values a little. The comparison uses
+tolerances, and it prints each difference.</p>
+<h2 id="credits">Credits</h2>
+<p>Randall S. Cerveny, Bohumil M. Svoma and Russell S. Vose published
+the claim and described their method. NOAA NCEI publishes GHCN-Daily
+(Menne et al. 2012). NASA JPL publishes the DE440s ephemeris (Park et
+al. 2021). Brandon Rhodes maintains Skyfield. Glenn W. Brier, Donald A.
+Bradley, Iver A. Lund and Kirby Hanson and colleagues did the earlier
+work on lunar phase and US precipitation. Data sources and licenses are
+in <a href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/lunar-phase-us-precipitation/THIRD_PARTY.md">THIRD_PARTY.md</a>.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuLunarPhaseUSPrecipitation2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>  = {{The reported lunar-phase signal in US precipitation: a held-out test and a null that keeps spatial correlation}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/lunar-phase-us-precipitation}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24580728">doi:10.5281/zenodo.24580728</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/morse-link-2adic-conjecture/">← A counterexample to Gao and Gu&#x27;s 2-adic conjecture for weighted Morse link numbers</a><a class="older" href="../../papers/personal-best-quitting-lichess/">Do players quit after a new personal-best rating? A pre-registered, placebo-controlled test on Lichess →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

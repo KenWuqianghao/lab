@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimal tours of every NFL, MLB and NBA venue under a real-flight model</title>
+<meta name="description" content="Under a fixed flight model, the shortest NFL 2025 tour of all 32 home teams takes 72 d 20 h 31 min, 25 minutes less than the Guinness tour.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Optimal tours of every NFL, MLB and NBA venue under a real-flight model">
+<meta property="og:description" content="Under a fixed flight model, the shortest NFL 2025 tour of all 32 home teams takes 72 d 20 h 31 min, 25 minutes less than the Guinness tour.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/optimal-league-venue-tours/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">球</i>Note</span><span class="a-cat">NOTES — 19 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">Optimal tours of every NFL, MLB and NBA venue under a real-flight model</h1>
+<div class="a-meta rise" style="--d:120ms">Nov 18, 2026&nbsp;· Checked&nbsp;· data&nbsp;· <a href="../?topic=optimization">Optimization</a>&nbsp;· <a href="../?topic=sports">Sports</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Some fans attend a home game of every team in a league, and Guinness
+lists the fastest tours. How close did those tours come to the fastest
+tour that the real schedule allowed?</p>
+<p>We took the real schedules and the US Bureau of Transportation
+Statistics on-time data. A tour can use only flights that really
+operated, at their real times. Each leg has fixed buffers. These are 20
+minutes to leave the game, 60 minutes at the airport before departure,
+40 minutes for a connection, and 15 minutes from the car to the seat.
+The clock runs from the start of the first game to the actual end of the
+last one.</p>
+<p>A connection scan gives the earliest arrival from each game to every
+other venue. Then, for each one-day start window, an integer program
+(HiGHS) finds the shortest tour or proves that none is shorter.</p>
+<p>Under this model the optima are NFL 2025 in 72 d 20 h 31 min, MLB
+2025 in 23 d 17 h 14 min and NBA 2025-26 in 27 d 18 h 50 min. The NFL
+tour that Guinness lists for 2025 took 72 d 20 h 56 min, only 25 minutes
+more than the model optimum. The MLB tour that Guinness lists was 10 h
+31 min longer, first pitch to last out. A 2025-26 NBA tour reported in
+the press (not ratified) was 5 d 5 h 36 min longer by box-score
+times.</p>
+<p>An independent audit checked the schedule data and the time handling
+and found no time-zone or daylight-saving error. It also found two
+defects in the tour checker, and the project fixed them. The
+flight-model optima came after the audit. We re-ran the checker on the
+NFL and MLB tour files, and both are valid at the spans above.</p>
+<p>“Optimal” holds only under this model and these buffers. The buffers
+are strict, and under them two legs of the real MLB tour are not
+possible. With tighter buffers the optima are shorter (NFL 69 d 21 h 02
+min, MLB 20 d 19 h 12 min). The flight data has no Toronto flights, so
+the model reaches Toronto only by car. The human travellers had
+constraints that the model does not have. Nobody else re-ran the integer
+programs.</p>
+<p><em>Code available on request. The data is third-party and is not
+redistributed.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../calgary-challenge-short/">← A context-mixing entry falls 3,482 bytes short of the Calgary Challenge target</a><a class="older" href="../pentium-66-chess-2700/">An emulated Pentium 66 reaches 2700 on Carlini&#x27;s chess scale, as a point estimate →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
