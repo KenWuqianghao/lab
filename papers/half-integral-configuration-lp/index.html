@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The configuration LP of restricted assignment need not have a half-integral point at the LP makespan</title>
-<meta name="description" content="Conjecture 10 of Encz, Mastrolilli and Vercesi is false: a restricted assignment instance with 12 machines, 20 jobs and LP(P) = 3 has no half-integral point in CLP(P, LP(P)), by a count modulo 3; Lean checks the disproof from the definitions.">
+<title>Points of the configuration LP of restricted assignment can need arbitrarily large denominators and arbitrarily many machines per job</title>
+<meta name="description" content="For every d and every k there is a restricted assignment instance P for which no point of the configuration LP at the LP makespan has all entries in multiples of 1/d, and one for which every point uses more than k machines for some job; this refutes Conjecture 10 of Encz, Mastrolilli and Vercesi. Lean checks these statements.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ken Wu Lab">
-<meta property="og:title" content="The configuration LP of restricted assignment need not have a half-integral point at the LP makespan">
-<meta property="og:description" content="Conjecture 10 of Encz, Mastrolilli and Vercesi is false: a restricted assignment instance with 12 machines, 20 jobs and LP(P) = 3 has no half-integral point in CLP(P, LP(P)), by a count modulo 3; Lean checks the disproof from the definitions.">
+<meta property="og:title" content="Points of the configuration LP of restricted assignment can need arbitrarily large denominators and arbitrarily many machines per job">
+<meta property="og:description" content="For every d and every k there is a restricted assignment instance P for which no point of the configuration LP at the LP makespan has all entries in multiples of 1/d, and one for which every point uses more than k machines for some job; this refutes Conjecture 10 of Encz, Mastrolilli and Vercesi. Lean checks these statements.">
 <meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/half-integral-configuration-lp/">
 <meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
 <link rel="icon" href="../../icon.svg" type="image/svg+xml">
@@ -18,9 +18,9 @@
 </head><body>
 <nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
 <div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
-<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">証</i>Paper</span><span class="a-cat">PAPERS — 16 / 24</span></div>
-<h1 class="a-title rise" style="--d:60ms">The configuration LP of restricted assignment need not have a half-integral point at the LP makespan</h1>
-<div class="a-meta rise" style="--d:120ms">Nov 27, 2026&nbsp;· Published&nbsp;· Proved in Lean&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="../../?topic=optimization">Optimization</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24600794">DOI 10.5281/zenodo.24600794</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">証</i>Paper</span><span class="a-cat">PAPERS — 24 / 25</span></div>
+<h1 class="a-title rise" style="--d:60ms">Points of the configuration LP of restricted assignment can need arbitrarily large denominators and arbitrarily many machines per job</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 1, 2026&nbsp;· Published&nbsp;· Proved in Lean&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="../../?topic=optimization">Optimization</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24753325">DOI 10.5281/zenodo.24753325</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
 <div class="a-body rise" style="--d:180ms"><p>In the restricted assignment problem, each job has a size and a set
 of machines on which it can run, and the goal is to assign all jobs so
 that the most loaded machine has the smallest possible load (the
@@ -42,8 +42,19 @@ C ∈ 𝒞_i(P, LP(P)).</p>
 If the conjecture were true, the gap question would reduce to the graph
 balancing case (each job on at most two machines), where the bound 1.749
 of Jansen and Rohwedder is known.</p>
-<p><strong>Result.</strong> The conjecture is false. The counterexample
-has 12 machines and 20 jobs:</p>
+<p><strong>Result.</strong> The conjecture is false. For every integer q
+≥ 2 there is an instance P_q with LP(P_q) = q in which
+<strong>every</strong> point of CLP(P_q, q) processes each job of size 1
+on exactly q machines, with weight exactly 1/q on each. So:</p>
+<ul>
+<li>for every d there is an instance with no point in multiples of 1/d
+(Conjecture 10 is d = 2);</li>
+<li>for every k there is an instance in which every point uses more than
+k machines for some job. The reduction to graph balancing needs k =
+2.</li>
+</ul>
+<p>The instance P_q has q(q+1) machines (c,t), 0 ≤ c &lt; q, 0 ≤ t ≤
+q:</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -59,28 +70,42 @@ has 12 machines and 20 jobs:</p>
 </thead>
 <tbody>
 <tr>
-<td>12 point jobs P(c,k), c ∈ {0,1,2}, k ∈ {0,1,2,3}</td>
+<td>q(q+1) point jobs P(c,k), 0 ≤ c &lt; q, 0 ≤ k ≤ q</td>
 <td>1</td>
-<td>the 3 machines (c,t) with t ≠ k</td>
+<td>the q machines (c,t) with t ≠ k</td>
 </tr>
 <tr>
-<td>8 filler jobs F(f), f ∈ {0,…,7}</td>
-<td>3</td>
-<td>the 3 machines (0,⌊f/2⌋), (1,⌊f/2⌋), (2,⌊f/2⌋)</td>
+<td>(q+1)(q−1) filler jobs F(t,f), 0 ≤ t ≤ q, 0 ≤ f &lt; q−1</td>
+<td>q</td>
+<td>the q machines (c,t), 0 ≤ c &lt; q</td>
 </tr>
 </tbody>
 </table>
-<p>The total size is 36 = 12 · 3, and LP(P) = 3. Because the total size
-fills every machine exactly, every configuration that a feasible point
-uses has load exactly 3. Such a configuration is one filler or three
-point jobs of one copy. So it holds 0 or 3 of the 4 point jobs of copy
-0. In a half-integral point, count the coverings of these 4 jobs in
-units of 1/2. Each job is covered by 2 units, so the total is 8. Each
-unit of a configuration adds 0 or 3 to the total. But 8 is not a
-multiple of 3. A second counterexample, with 5 machines and 14 jobs, was
-found by computer search.</p>
-<p>The counterexample does not change the known bounds on the
-integrality gap: this instance has gap 4/3.</p>
+<p>The total size is q²(q+1), which fills all machines exactly at T = q.
+So every configuration that a feasible point uses has load exactly q. It
+is one filler or all q point jobs of the machine. Let a_t be the weight
+of the point jobs on machine (c,t). Job P(c,k) is covered once, so the
+sum of a_t over t ≠ k is 1 for every k. All a_t are then equal, and each
+is 1/q.</p>
+<p>P_3 has 12 machines and 20 jobs. The paper also gives a short proof
+modulo 3 for it, and a second counterexample to Conjecture 10 with 5
+machines and 14 jobs, found by computer search.</p>
+<p>The instances do not change the known bounds on the integrality gap:
+P_q has gap (q+1)/q. What the paper shows about the limits of the
+result:</p>
+<ul>
+<li>The failure does not need a small gap. A disjoint union of scaled
+copies of P_q and of an instance Q of gap at least (q+1)/q keeps the gap
+of Q and still forces q machines for some job.</li>
+<li>Slack does not help much. For q = 3, points with at most two
+machines per job can need T ≥ (4/3)·LP, and 4/3 · 1.749 is larger than
+the known bound 11/6 (even 4/3 · 3/2 = 2 is).</li>
+<li>Deletion of jobs helps. For q ≥ 3, delete q−2 fillers of P_q: the
+gap does not change, and a half-integral point exists. So P_q does not
+exclude a reduction that first deletes jobs. A 10-job instance in the
+paper does: the deletion of jobs alone, or of allowed machines alone,
+cannot keep its gap. The deletion of both together is not excluded.</li>
+</ul>
 <p>Proved in Lean; not yet reviewed by experts.</p>
 <p><a href="paper.pdf">Read the paper</a> · <a
 href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/half-integral-configuration-lp/paper/paper.tex">LaTeX source</a></p>
@@ -89,18 +114,23 @@ href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/half-integral
 of the restricted assignment problem, the configuration LP CLP(P, LP(P))
 at the smallest feasible integer makespan LP(P) contains a half-integral
 point (their Conjecture 10). If it were true, the integrality gap of the
-configuration LP would reduce to the graph balancing case. We show that
-the conjecture is false. Our counterexample has 12 machines and 20 jobs
-with processing times 1 and 3, and LP(P) = 3. The total processing time
-is 36 = 12 · 3, so every configuration in the support of a feasible
-point has load exactly 3. Each such configuration contains 0 or 3 jobs
-of a fixed set of 4 jobs. In a half-integral point these 4 jobs are
-covered 8 times in total, with weights 1/2, and 8 is not a multiple of
-3. Lean 4 with Mathlib checks the disproof from the definitions, with
-only the standard axioms. We also give a second counterexample with 5
-machines and 14 jobs, found by a random search and checked by an
-exhaustive search. The counterexample does not change the known bounds
-on the integrality gap.</p>
+configuration LP would reduce to the graph balancing case, because a
+half-integral point uses at most two machines per job. We show that the
+conjecture is false. It stays false if 1/2 is replaced by 1/d for any
+fixed d, or if one only asks for a point with at most k machines per
+job, for any fixed k. For every integer q ≥ 2 we give an instance P_q
+with q(q+1) machines, processing times 1 and q, and LP(P_q) = q, in
+which every point of CLP(P_q, q) processes each job of size 1 on exactly
+q machines, with weight exactly 1/q on each. The case q=3 refutes
+Conjecture 10 with 12 machines and 20 jobs. Lean 4 with Mathlib checks,
+from the definitions and with only the standard axioms, the disproof and
+the statements for every d and every k. We also show limits. If some
+jobs of P_q, q ≥ 3, are deleted, the gap stays the same and a
+half-integral point exists, so the family does not refute a version of
+the conjecture that allows the deletion of jobs. A 10-job instance,
+checked by exact computation, refutes that version. A version that
+allows the deletion of jobs together with allowed machines is open. The
+instances do not change the known bounds on the integrality gap.</p>
 <p>This work has not yet been reviewed by experts. The computations, the
 proofs and the text were produced by AI models (from Anthropic and
 OpenAI), working under the author’s direction.</p>
@@ -110,17 +140,22 @@ href="https://github.com/leanprover/elan">elan</a> and a Lean project on
 Mathlib tag v4.36.0 (Lean v4.36.0). Run it from the root of the Lean
 project, with the path to the file:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> env lean lean/Solution.lean</span></code></pre></div>
-<p>It takes about 20 s after Mathlib is built (18 s measured). It prints
-<code>'HalfIntegralCLP.not_conjecture10' depends on axioms: [propext, Classical.choice, Quot.sound]</code>.
+<p>It takes about 15 s after Mathlib is built (14 and 17 s measured). It
+prints
+<code>depends on axioms: [propext, Classical.choice, Quot.sound]</code>
+for each of <code>not_conjecture10</code>,
+<code>no_fixed_denominator</code> and <code>no_bounded_support</code>.
 <code>lake comparator</code> with <code>lean/Challenge.lean</code> and
 <code>lean/comparator.json</code> checks that the proof proves exactly
-the stated theorem (about 90 s measured).</p>
+the stated theorems (90 to 115 s measured).</p>
 <p>The exact checks, from this folder, with Python 3.10 or later
 (standard library only):</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check_certificate.py checks/instance.json   <span class="co"># &lt; 0.1 s: each step of the proof</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/vcheck.py main checks/instance.json          <span class="co"># 0.4 s: exact simplex and exhaustive search</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/vcheck.py file checks/instance_small.json    <span class="co"># 1.6 s: the second counterexample</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh                                              <span class="co"># 6 s: all checks, and the numbers in the paper</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/family.py                                   <span class="co"># 8 s: the family P_q for q = 2..6</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/salvage.py                                  <span class="co"># 100 s: the limits, and the 10-job instance</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check_certificate.py checks/instance.json   <span class="co"># &lt; 0.1 s: the proof modulo 3 for P_3</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/vcheck.py main checks/instance.json          <span class="co"># 0.4 s: exact simplex and exhaustive search</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/vcheck.py file checks/instance_small.json    <span class="co"># 1.6 s: the 14-job counterexample</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh                                              <span class="co"># 2 min: all checks, and the numbers in the paper</span></span></code></pre></div>
 <p>Times are for one core of a Steam Deck (AMD Zen 2). The <a
 href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/half-integral-configuration-lp/checks/README.md">checking guide</a> explains each check. The Lean
 result does not depend on the Python checks.</p>
@@ -145,14 +180,14 @@ material.</p>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuHalfIntegralCLP2026</span>,</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{The configuration LP of restricted assignment need not have a half-integral point at the LP makespan}},</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{Points of the configuration LP of restricted assignment can need arbitrarily large denominators and arbitrarily many machines per job}},</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/half-integral-configuration-lp}}</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <p>Archived on Zenodo: <a
-href="https://doi.org/10.5281/zenodo.24600794">doi:10.5281/zenodo.24600794</a></p>
+href="https://doi.org/10.5281/zenodo.24753325">doi:10.5281/zenodo.24753325</a></p>
 </div>
-<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/pell-automatic-repetition-threshold/">← The repetition threshold for binary Pell-automatic sequences is 7/3</a><a class="older" href="../../papers/colt-hadamard-boosting-gap/">The Sylvester–Hadamard game matrix does not have the largest boosting gap: a counterexample to Conjecture 2 of Nie, Warmuth, Vishwanathan and Zhang →</a></nav>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/barron-predictive-consistency/">← The individual Kullback–Leibler risk of the Bayes predictive density need not converge to zero: an answer to a 1987 question of Barron</a><a class="older" href="../../papers/j0159-periodic-quasar-forecast/">The published 741-day light-curve formula of the quasar SDSS J0159+0105 fails on held-out ZTF data; post hoc, a weaker persistent 741-day signal is not excluded →</a></nav>
 
 <footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
 Corrections are welcome.<br>

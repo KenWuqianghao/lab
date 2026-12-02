@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The individual Kullback–Leibler risk of the Bayes predictive density need not converge to zero: an answer to a 1987 question of Barron</title>
+<meta name="description" content="The Bayes predictive density of a prior with the Kullback–Leibler property can have individual risk that does not converge to zero, so the answer to Barron&#x27;s 1987 question (Problem 3.20) is no; with a uniform lower bound on the density ratios the risk does converge to zero, at rate n^-1/2 when the true density has positive prior mass.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The individual Kullback–Leibler risk of the Bayes predictive density need not converge to zero: an answer to a 1987 question of Barron">
+<meta property="og:description" content="The Bayes predictive density of a prior with the Kullback–Leibler property can have individual risk that does not converge to zero, so the answer to Barron&#x27;s 1987 question (Problem 3.20) is no; with a uniform lower bound on the density ratios the risk does converge to zero, at rate n^-1/2 when the true density has positive prior mass.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/barron-predictive-consistency/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 25 / 25</span></div>
+<h1 class="a-title rise" style="--d:60ms">The individual Kullback–Leibler risk of the Bayes predictive density need not converge to zero: an answer to a 1987 question of Barron</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 1, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24753323">DOI 10.5281/zenodo.24753323</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>A Bayesian predicts the next observation with the posterior mean
+density. Suppose that the prior gives positive mass to every
+Kullback–Leibler neighbourhood of the true density p₀. It is known since
+1987 (Barron) that the prediction risk, <em>averaged over time</em>,
+goes to zero. Barron asked whether the risk at each single time goes to
+zero. The answer is <strong>no</strong>.</p>
+<p><strong>Result.</strong> There is a countable prior with the
+Kullback–Leibler property, and sample sizes n₁ &lt; n₂ &lt; …, such that
+along them, almost surely, the total variation distance between p₀ and
+the predictive density goes to 1, and the Kullback–Leibler divergence
+goes to infinity. The same holds when each density is bounded above and
+bounded away from 0. The construction uses linear subspaces over the
+field with two elements, on blocks of binary digits.</p>
+<p>With a uniform lower bound p_θ ≥ ε p₀ (and the Kullback–Leibler
+property) the risk does go to zero, with the bound R_n ≤
+√(2D_{n+1}/(ε(n+1))). A second construction shows that the almost-sure
+version still fails there, and that the exponent 1/2 cannot be
+improved.</p>
+<p>A related question of Grünwald and Kotłowski (2011), for a true
+distribution that is an atom of the model, was answered by K. Kitamura
+on 7 November 2026 with the same mechanism, before this work; we make no
+claim on it and we cite it. The positive result and its limits answer no
+published question that we found.</p>
+<p>Computer-assisted; not yet reviewed by experts. (The proofs are by
+hand; the scripts check parts of them. Two AI verifiers read the proof
+text before the final wording repairs; the final text was not read again
+by a verifier.)</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/barron-predictive-consistency/paper/paper.tex">LaTeX source</a></p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.13
+(<code>pip install -r checks/requirements.txt</code>):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh        <span class="co"># all four scripts, and a comparison with data/expected_*.txt</span></span></code></pre></div>
+<p>The last line must be <code>ci.sh: all checks passed</code>. The run
+took 38 s on an Apple M1 Pro (Python 3.13.18, NumPy 2.5.5). <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/barron-predictive-consistency/checks/README.md">checks/README.md</a> says what each script
+checks.</p>
+<h2 id="credits">Credits</h2>
+<p>The question is from A. R. Barron (1987, Problem 3.20 in Cover and
+Gopinath, eds.; repeated in <em>Bayesian Statistics</em> 6, 1998). The
+mechanism is the same as in K. Kitamura’s <a
+href="https://github.com/KitaKen1/bayes-no-polynomial-rate-lean">Lean
+proof</a> for the related question of P. D. Grünwald and W. Kotłowski
+(COLT 2011), and the first steps of the proof of Theorem 4(b) adapt it.
+Other sources are listed in the paper. Apache-2.0 (see the repository’s
+LICENSE).</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuBarronPredictive_2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{The individual Kullback--Leibler risk of the Bayes predictive density need not converge to zero: an answer to a 1987 question of Barron}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/barron-predictive-consistency}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24753323">doi:10.5281/zenodo.24753323</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a class="older" href="../../papers/half-integral-configuration-lp/">Points of the configuration LP of restricted assignment can need arbitrarily large denominators and arbitrarily many machines per job →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
