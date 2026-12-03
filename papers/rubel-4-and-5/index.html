@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explicit solutions of Rubel(4) and Rubel(5)</title>
+<meta name="description" content="The polynomials x(x-1)(x-2)(x-4) and x(x^2-4)(x^2-25) have distinct rational roots, and no non-zero shift p - t splits over the rationals; this answers the challenge of Crane and Kopp (2021) to solve Rubel(4) and Rubel(5), from Rubel&#x27;s Problem 4.27 in Hayman&#x27;s list.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Explicit solutions of Rubel(4) and Rubel(5)">
+<meta property="og:description" content="The polynomials x(x-1)(x-2)(x-4) and x(x^2-4)(x^2-25) have distinct rational roots, and no non-zero shift p - t splits over the rationals; this answers the challenge of Crane and Kopp (2021) to solve Rubel(4) and Rubel(5), from Rubel&#x27;s Problem 4.27 in Hayman&#x27;s list.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/rubel-4-and-5/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 26 / 26</span></div>
+<h1 class="a-title rise" style="--d:60ms">Explicit solutions of Rubel(4) and Rubel(5)</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 2, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24802122">DOI 10.5281/zenodo.24802122</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Problem 4.27 of Hayman’s list (L. A. Rubel) asks: if a real
+polynomial p of degree n has n distinct rational roots, is there always
+a non-zero t such that p − t also has n distinct rational roots? E.
+Crane and G. S. Kopp (LMS Newsletter 492, 2021) answered
+<strong>no</strong> for even n ≥ 8 and gave explicit examples of degrees
+6 and 7. They asked for explicit examples of degrees 4 and 5: “A
+challenge: Can you solve Rubel(4) or Rubel(5)?”</p>
+<p><strong>Result.</strong> For real t, the polynomial</p>
+<ul>
+<li>x(x − 1)(x − 2)(x − 4) − t (degree 4), and</li>
+<li>x(x² − 4)(x² − 25) − t (degree 5)</li>
+</ul>
+<p>splits into linear factors over the rationals only when t = 0. So
+these two polynomials solve Rubel(4) and Rubel(5). For degree 4, a
+counterexample would give six points of almost equal height on an
+elliptic curve of rank 2; a height argument, a 2-descent by hand and a
+finite search exclude them. For degree 5, the discriminant of p − t
+gives a point on an elliptic curve of rank 0; this is the degree-5
+analogue of the argument of Crane and Kopp for degree 7.</p>
+<p>Computer-assisted; not yet reviewed by experts. (The proofs are by
+hand, with finite computations for C1 to C3 and for the local conditions
+of the descent. Two AI verifiers checked both proofs. After their
+reports, the wording of the degree-5 descent step was changed, and that
+text was not read again by a verifier.)</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/rubel-4-and-5/paper/paper.tex">LaTeX source</a></p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.13
+(<code>pip install -r checks/requirements.txt</code>):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh        <span class="co"># three scripts, and a comparison with data/expected_*.txt</span></span></code></pre></div>
+<p>The last line must be <code>ci.sh: all checks passed</code>. The
+three scripts took less than 5 s on an Apple M1 Pro (Python 3.13.18,
+SymPy 1.14.0). <a href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/rubel-4-and-5/checks/README.md">checks/README.md</a> says what
+each script checks.</p>
+<h2 id="credits">Credits</h2>
+<p>The question is from L. A. Rubel, Problem 4.27 in W. K. Hayman and E.
+F. Lingham, <em>Research Problems in Function Theory</em> (<a
+href="https://arxiv.org/abs/1809.07200">arXiv:1809.07200</a>). The
+problem Rubel(n) and the challenge are from E. Crane and G. S. Kopp, <a
+href="https://www.lms.ac.uk/sites/lms.ac.uk/files/files/NLMS_492_for_web.pdf"><em>Rubel’s
+problem: from Hayman’s list to the Chabauty method</em></a>, LMS
+Newsletter 492 (2021); the proof for degree 5 follows their argument for
+degree 7. Apache-2.0 (see the repository’s LICENSE).</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuRubel45_2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{Explicit solutions of Rubel(4) and Rubel(5)}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/rubel-4-and-5}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24802122">doi:10.5281/zenodo.24802122</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a class="older" href="../../papers/barron-predictive-consistency/">The individual Kullback–Leibler risk of the Bayes predictive density need not converge to zero: an answer to a 1987 question of Barron →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
