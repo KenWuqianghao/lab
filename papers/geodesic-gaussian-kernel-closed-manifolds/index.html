@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth</title>
+<meta name="description" content="For every closed Riemannian manifold of dimension at least 1 and every lambda &gt; 0, the Gaussian kernel exp(-lambda d^2) of the geodesic distance is not positive definite; this extends known cases (circle, spheres, spaces with an isometric circle, non-simply-connected closed manifolds, compact symmetric spaces) to all closed manifolds, via a fact on locally isometric curves that also covers closed triangle meshes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth">
+<meta property="og:description" content="For every closed Riemannian manifold of dimension at least 1 and every lambda &gt; 0, the Gaussian kernel exp(-lambda d^2) of the geodesic distance is not positive definite; this extends known cases (circle, spheres, spaces with an isometric circle, non-simply-connected closed manifolds, compact symmetric spaces) to all closed manifolds, via a fact on locally isometric curves that also covers closed triangle meshes.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/geodesic-gaussian-kernel-closed-manifolds/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 28 / 28</span></div>
+<h1 class="a-title rise" style="--d:60ms">The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 5, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.24853700">DOI 10.5281/zenodo.24853700</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Kernel methods compare data points with a kernel, and the kernel must
+be <em>positive definite</em>: every matrix of kernel values on finitely
+many points must have no negative eigenvalue. On ordinary space the
+Gaussian kernel exp(−λ|x−y|²) has this property for every bandwidth λ.
+For data on a curved surface or manifold, a natural choice replaces
+|x−y| by the geodesic distance d(x,y), the length of the shortest path
+on the surface. It is known since 2015 that this geodesic Gaussian
+kernel cannot be positive definite for <em>all</em> λ unless the space
+is flat. For a single λ, it was known to fail on these closed
+manifolds:</p>
+<ul>
+<li>the circle (Wood 1995; Gneiting 2013, Theorem 8(d));</li>
+<li>every sphere (Gneiting 2013, Example 1);</li>
+<li>every space that contains a round circle isometrically (Da Costa,
+Mostajeran and Ortega 2023);</li>
+<li>every closed manifold that is not simply connected (S. Li
+2024);</li>
+<li>every compact symmetric space (Da Costa, Mostajeran, Ortega and Said
+2025).</li>
+</ul>
+<p>No result that we found covers the other closed manifolds, for
+example a sphere with a generic metric.</p>
+<p><strong>Result.</strong> On every closed Riemannian manifold of
+dimension at least 1, and for every λ &gt; 0, the geodesic Gaussian
+kernel is not positive definite. The same holds on every closed triangle
+mesh with its intrinsic distance.</p>
+<p>The key step is a general fact. Take any set with a symmetric
+distance-like function d ≥ 0. If exp(−λd²) is positive definite for one
+λ, then every curve that measures distance correctly near each of its
+points (|s−t| for nearby parameters) measures it correctly everywhere.
+On a closed manifold, a geodesic that runs forever would then reach
+points at unbounded distance, which is impossible in a compact space.
+For the circle, the result follows from Gneiting’s Theorem 8(d) (2013),
+which rests on Devinatz (1959); here the argument works for curves in
+any space.</p>
+<p>On a complete connected manifold, the same fact shows that one
+admissible λ forces every geodesic to be minimizing forever, so the
+manifold must be diffeomorphic to ℝⁿ.</p>
+<p>What this adds: the closed manifolds that are simply connected, are
+not symmetric spaces, and contain no known isometric circle; the general
+fact about curves; and the results for complete manifolds and for
+triangle meshes. We did not find these statements in the sources we
+searched. The paper lists the sources that we did not check (MathSciNet,
+Google Scholar, some paywalled papers, two books). The proof is short,
+and the result may be known to experts. For the noncompact hyperbolic
+plane, see the preprint of Z. He (Zenodo, 2026); this result makes no
+claim about noncompact spaces.</p>
+<p>Computer-assisted; not yet reviewed by experts. (The proofs are by
+hand; the scripts check the conclusion on explicit finite samples and
+one identity of the proof. Three AI verifiers read the proof text before
+the final wording corrections. One AI referee read the final text on 5
+December 2026 and found no fatal issue; the corrections from that read
+were applied afterwards.)</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/geodesic-gaussian-kernel-closed-manifolds/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Let (M,g) be a closed Riemannian manifold of dimension at least 1,
+with geodesic distance d. We show that for every λ &gt; 0 the Gaussian
+kernel exp(−λ d(x,y)²) is not positive definite on M. Special cases were
+known: the circle (Wood 1995; Gneiting 2013), every sphere (Gneiting
+2013), every space that contains an isometric copy of the circle (Da
+Costa, Mostajeran and Ortega 2023), every closed manifold that is not
+simply connected (S. Li 2024), and every compact symmetric space (Da
+Costa, Mostajeran, Ortega and Said 2025). The closed manifolds that
+these results do not cover are the simply connected ones that are not
+symmetric spaces and contain no known isometric circle, for example S²
+with a generic metric. The proof uses one fact about an arbitrary set X
+with a symmetric function d ≥ 0: if exp(−λd²) is positive definite on X
+for one λ &gt; 0, then each curve c: I → X that is isometric near each
+of its points is isometric on the whole interval I. For the circle, the
+result follows from Gneiting’s Theorem 8(d) on analytic functions, which
+rests on Devinatz (1959); here a feature map gives the analyticity
+argument for curves in X. The same fact gives the result for each closed
+polyhedral surface (a closed triangle mesh with its intrinsic distance)
+and for each bounded space that contains a locally isometric line. On a
+complete connected Riemannian manifold with one admissible λ, each
+geodesic minimizes length between any two of its points, and each
+exponential map is a diffeomorphism. We did not find the general
+statements in the sources we searched; the proof is short, and the
+result may be known to experts. This work has not yet been reviewed by
+experts. The computations, the proofs and the text were produced by AI
+models (from Anthropic and OpenAI), working under the author’s
+direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.13
+(<code>pip install -r checks/requirements.txt</code>):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh        <span class="co"># both scripts, and a comparison with data/expected_*.txt</span></span></code></pre></div>
+<p>The last line must be <code>ci.sh: all checks passed</code>. The run
+took 24 s (with the install of mpmath) on a Steam Deck (AMD Custom APU
+0932, Python 3.13.18, mpmath 1.3.0). <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/geodesic-gaussian-kernel-closed-manifolds/checks/README.md">checks/README.md</a> says what each script
+checks.</p>
+<h2 id="credits">Credits</h2>
+<p>The question comes from N. Da Costa, C. Mostajeran and J.-P. Ortega
+(GSI 2023, arXiv:2302.10623) and S. Li (Bull. LMS 56 (2024) 263–273),
+after the work of A. Feragen, F. Lauze and S. Hauberg (CVPR 2015) and
+the COLT 2016 open problem of A. Feragen and S. Hauberg. Known special
+cases: A. T. A. Wood (Statist. Probab. Lett. 24 (1995) 157–164; not
+read, cited after Gneiting), T. Gneiting (Bernoulli 19 (2013) 1327–1349,
+Theorem 8(d) and Example 1), C. Huang, H. Zhang and S. M. Robeson (Math.
+Geosci. 43 (2011) 721–733; not read, cited after Gneiting), Da Costa,
+Mostajeran and Ortega (Theorem 3, Corollary 3), S. Li (Main Theorem),
+and N. Da Costa, C. Mostajeran, J.-P. Ortega and S. Said (SIAM J. Math.
+Data Sci. 7 (2025) 752–776, Proposition 5.1). Other sources are listed
+in the paper. Code: Apache-2.0 (see the repository’s LICENSE). Paper: CC
+BY 4.0.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuGeodesicGaussianKernel_2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/geodesic-gaussian-kernel-closed-manifolds}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.24853700">doi:10.5281/zenodo.24853700</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a class="older" href="../../papers/magnetic-billiards-polynomial-integrals/">Magnetic billiards with a polynomial integral: every field strength →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
