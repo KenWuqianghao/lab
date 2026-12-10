@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An aperiodic sequence with reflection complexity ratio 2/3</title>
+<meta name="description" content="The 0/1 sequence of the triangular numbers (OEIS A010054) has C(n) = ⌊(n+1)²/4⌋ + 2 and r(n) = n²/6 + O(n), so r(n)/C(n) tends to 2/3, against Conjecture 35 of Blažek, Dvořáková and Pelantová.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="An aperiodic sequence with reflection complexity ratio 2/3">
+<meta property="og:description" content="The 0/1 sequence of the triangular numbers (OEIS A010054) has C(n) = ⌊(n+1)²/4⌋ + 2 and r(n) = n²/6 + O(n), so r(n)/C(n) tends to 2/3, against Conjecture 35 of Blažek, Dvořáková and Pelantová.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/reflection-complexity-ratio/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 40 / 50</span></div>
+<h1 class="a-title rise" style="--d:60ms">An aperiodic sequence with reflection complexity ratio 2/3</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 10, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=maths">Maths</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>C(n) counts the distinct blocks of length n in an infinite sequence.
+r(n) counts them again when a block and its reversal count as one. A.
+Blažek, L. Dvořáková and E. Pelantová, “Generalized reflection
+complexity”, arXiv:2610.14637 (2026), Section 6.3, state:</p>
+<blockquote>
+<p>Conjecture 35. If u is an aperiodic sequence such that L := lim
+r(n)/C(n) exists, then L = 1/2 or L = 1.</p>
+</blockquote>
+<p>It is the aperiodic case of Conjecture 29 of J.-P. Allouche, J. M.
+Campbell, S. Li, J. Shallit and M. Stipulanti, “The reflection
+complexity of sequences over finite alphabets”, arXiv:2406.09302 (2024),
+Theory Comput. Syst. 69 (2025).</p>
+<p>Let x_i = 1 if i = k(k+1)/2 for some k ≥ 0, else 0. So x =
+1101001000100001⋯. The gaps between the 1s are 0, 1, 2, 3, …, so x is
+not eventually periodic. We prove:</p>
+<ul>
+<li>C(n) = ⌊(n+1)²/4⌋ + 2 for n ≥ 2.</li>
+<li>r(n) = C(n) − (1 + n + M(n) − P(n))/2 for n ≥ 4. M(n) counts pairs
+(a, b) of non-negative integers with 2a + b ≤ n − 3 and a + 2b ≤ n − 3.
+P(n) = 1 + (n mod 2) + ⌊n/3⌋.</li>
+</ul>
+<p>M(n) counts lattice points in a quadrilateral of area (n−3)²/6. So
+r(n) = n²/6 + O(n), C(n) = n²/4 + O(n), and the ratio tends to 2/3. The
+key fact: each gap length occurs once, so a block with three or more 1s
+has gaps k, k+1 in order, and its reversal is never a block. Sample
+values: C(2000) = 1,001,002 and r(2000) = 667,335.</p>
+<p>The full proof of the two formulas is not in this note. A script
+compares both formulas with a brute-force count for 2 ≤ n ≤ 300. Two
+independent AI verifiers, one Opus and one Fable model run, checked each
+step of the proof, re-ran the counts with their own code up to n = 400
+and at n = 2000, and agreed.</p>
+<p>x is not recurrent: the block 11 occurs once. The conjecture is
+proved for primitive morphic sequences and for reversal-closed
+languages. A recurrent counterexample is still open for us.</p>
+<p>Prior art. The literal Conjecture 29 also covers eventually periodic
+sequences. The lean4human repository ReflectionComplexityRatioLimit (PR
+#2, merged 2026-12-08) disproved that form with (011)^ω, the example of
+Remark 40 of the 2024 paper. For the aperiodic form we searched arXiv,
+Semantic Scholar citations, GitHub, MathOverflow, Math StackExchange,
+Zenodo and the web, and found nothing. We did not check Google Scholar,
+zbMATH or the journal text.</p>
+<p><em>Code: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../rank-3-transversal-half-plane/">← An explicit rank-3 transversal matroid without the half-plane property</a><a class="older" href="../apn-subspace-open-problem-1/">An APN function on F_256 that maps a 5-flat onto a 5-flat →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

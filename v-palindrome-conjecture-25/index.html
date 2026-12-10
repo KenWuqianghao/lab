@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The number 4999999999999999 refutes Conjecture 25 on v-palindromes</title>
+<meta name="description" content="n = 4999999999999999 reverses to 2 · 4999999999999997, and 4999999999999997 is prime, so v(rev(n)) = 2 + 4999999999999997 = n, against Conjecture 25, which says only 49 does this.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The number 4999999999999999 refutes Conjecture 25 on v-palindromes">
+<meta property="og:description" content="n = 4999999999999999 reverses to 2 · 4999999999999997, and 4999999999999997 is prime, so v(rev(n)) = 2 + 4999999999999997 = n, against Conjecture 25, which says only 49 does this.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/v-palindrome-conjecture-25/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 48 / 50</span></div>
+<h1 class="a-title rise" style="--d:60ms">The number 4999999999999999 refutes Conjecture 25 on v-palindromes</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 10, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=maths">Maths</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Write n as p₁^e₁ ⋯ p_s^e_s · q₁ ⋯ q_t with distinct primes and each
+e_i ≥ 2. Then v(n) is the sum of all p_i + e_i plus the sum of all q_j.
+r₁₀(n) reverses the decimal digits of n. C. Bispels, M. Boran, S. J.
+Miller, E. Sosis and D. Tsai, “v-Palindromes: An Analogy to the
+Palindromes”, arXiv:2405.05267 (2024), Section 6.1, state:</p>
+<blockquote>
+<p>Conjecture 25. The only positive integer n such that n ≠ r₁₀(n) and n
+= v(r(n)) is 49.</p>
+</blockquote>
+<p>The same text is Conjecture 6.3 in PUMP J. Undergrad. Res. 7
+(2024).</p>
+<p>The statement is false. Take n = 4999999999999999 = 5 · 10¹⁵ − 1.</p>
+<ul>
+<li>r₁₀(n) = 9999999999999994 = 2 · 4999999999999997.</li>
+<li>4999999999999997 is prime. Pratt certificate: 4999999999999997 − 1 =
+2² · 1249999999999999 (witness 2), and 1249999999999999 − 1 = 2 · 3 ·
+13² · 29 · 1667 · 4999 · 5101 (witness 3).</li>
+<li>So v(r₁₀(n)) = 2 + 4999999999999997 = n, and n ≠ r₁₀(n).</li>
+</ul>
+<p>A computer-assisted argument, not published here, also indicates that
+all solutions are n = 5 · 10^k − 1 with k ≥ 1 and 5 · 10^k − 3 prime; k
+= 1 gives 49. Below 10³⁰⁰, k = 1, 15, 41, 64, 131, 138, 192, 287 (OEIS
+A103003). One step uses a finite carry automaton for all digit counts
+and has no hand proof. Readers cannot check this part from the note; the
+disproof does not depend on it.</p>
+<p>We proved primality by deterministic Miller-Rabin, Pratt certificates
+and trial division up to 70,710,678. Two independent AI verifiers, one
+Opus and one Fable model run, re-ran the check and the all-solutions
+argument with their own code and agreed. For k ≥ 41 the primality rests
+on ECPP certificates that are not published here and that no verifier
+re-checked. This list also does not affect the disproof.</p>
+<p>Prior art. Math StackExchange question 3640225 (2020) asks which x
+satisfy x = sopfr(reverse(x)). It lists 4999999999999999 and the family
+5 · 10^k − 1 with 5 · 10^k − 3 prime, for which sopfr and v agree. It
+does not mention Conjecture 25. arXiv:2307.00770 (Boran, Choi, Miller,
+Purice and Tsai), Theorem 1.2, uses the same identity v(r(p)) = p for
+primes p = 5 · 10^m − 1. Our n is composite (17737 · 281896600327), so
+that theorem does not cover it. We did not read Tsai’s 2018 Sūgaku
+Seminar note, the origin of the conjecture, or check Google Scholar or
+zbMATH.</p>
+<p><em>Code: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../xia-conjecture-5-5/">← Xia&#x27;s Conjecture 5.5 fails at r = 43, n = 5</a><a class="older" href="../minimum-rank-tree-powers/">The minimum rank of strict powers of a tree is not monotone →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

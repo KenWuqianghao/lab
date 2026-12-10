@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 3-design of perfect matchings of K16 answers a question of Bamberg and Klawuhn</title>
+<meta name="description" content="26 orbits of PSL(2,7) ≀ S2 give 135,135 perfect matchings of K16 that contain every set of 3 disjoint edges exactly 63 times, a non-trivial (5,1,1,1)-factorisation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A 3-design of perfect matchings of K16 answers a question of Bamberg and Klawuhn">
+<meta property="og:description" content="26 orbits of PSL(2,7) ≀ S2 give 135,135 perfect matchings of K16 that contain every set of 3 disjoint edges exactly 63 times, a non-trivial (5,1,1,1)-factorisation.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/perfect-matching-3-designs/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 36 / 50</span></div>
+<h1 class="a-title rise" style="--d:60ms">A 3-design of perfect matchings of K16 answers a question of Bamberg and Klawuhn</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 10, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=maths">Maths</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>J. Bamberg and L. Klawuhn, “On the association scheme of perfect
+matchings and their designs”, arXiv:2507.00813 (2025), Algebraic
+Combinatorics 9(3) (2026) 789-809, list open questions in Section 6.
+Question (3) is:</p>
+<blockquote>
+<p>“(3) Can we construct any non-trivial (n − 3, 1, 1,
+1)-factorisation?”</p>
+</blockquote>
+<p>By their Definition 4.1, a set D of perfect matchings of K2n is such
+a factorisation if every set of 3 pairwise disjoint edges lies in the
+same number c &gt; 0 of members of D. So D is a 3-design of perfect
+matchings. The paper does not define “non-trivial”. We read it as “D is
+not the set of all perfect matchings”, as in Klawuhn’s thesis (Paderborn
+2026). Kiermaier and Klawuhn (arXiv:2608.14437, Section 7) write: “No
+constructions of nontrivial t-designs with t ≥ 3 are currently
+known.”</p>
+<h2 id="the-certificate">The certificate</h2>
+<p>The points are 0 to 15. G = PSL(2,7) ≀ S2 has order 56,448. Three
+generators act on {0..7} as x → x+1, x → −1/x and x → 4x on GF(7) ∪ {∞ =
+7}. The fourth swaps i and i+8. As image lists of 0..15:</p>
+<pre><code>1 2 3 4 5 6 0 7 8 9 10 11 12 13 14 15
+7 6 3 2 5 4 1 0 8 9 10 11 12 13 14 15
+0 4 1 5 2 6 3 7 8 9 10 11 12 13 14 15
+8 9 10 11 12 13 14 15 0 1 2 3 4 5 6 7</code></pre>
+<p>D is the union of the G-orbits of these 26 perfect matchings:</p>
+<pre><code>0-1 2-3 4-5 6-7 8-9 10-11 12-14 13-15   0-1 2-3 4-5 6-7 8-9 10-12 11-13 14-15
+0-1 2-3 4-5 6-7 8-9 10-13 11-12 14-15   0-1 2-3 4-6 5-7 8-9 10-11 12-14 13-15
+0-1 2-3 4-6 5-7 8-9 10-12 11-14 13-15   0-1 2-3 4-6 5-7 8-9 10-13 11-15 12-14
+0-1 2-3 4-8 5-9 6-10 7-15 11-12 13-14   0-1 2-3 4-8 5-9 6-10 7-15 11-13 12-14
+0-1 2-4 3-5 6-7 8-9 10-12 11-14 13-15   0-1 2-4 3-5 6-7 8-9 10-13 11-12 14-15
+0-1 2-4 3-5 6-7 8-9 10-13 11-15 12-14   0-1 2-4 3-6 5-7 8-9 10-13 11-12 14-15
+0-1 2-4 3-8 5-9 6-10 7-12 11-14 13-15   0-1 2-4 3-8 5-9 6-10 7-13 11-14 12-15
+0-1 2-4 3-8 5-9 6-10 7-13 11-15 12-14   0-1 2-5 3-4 6-7 8-9 10-13 11-15 12-14
+0-1 2-5 3-8 4-9 6-11 7-15 10-14 12-13   0-1 2-6 3-8 4-9 5-11 7-12 10-13 14-15
+0-1 2-6 3-8 4-9 5-11 7-12 10-14 13-15   0-1 2-8 3-9 4-10 5-11 6-12 7-15 13-14
+0-1 2-8 3-9 4-11 5-10 6-15 7-12 13-14   0-1 2-8 3-9 4-11 5-12 6-10 7-14 13-15
+0-8 1-9 2-10 3-11 4-12 5-13 6-14 7-15   0-8 1-9 2-10 3-11 4-12 5-13 6-15 7-14
+0-8 1-9 2-10 3-11 4-13 5-15 6-12 7-14   0-8 1-9 2-11 3-10 4-15 5-14 6-13 7-12</code></pre>
+<p>|D| = 135,135, which is 1/15 of the 2,027,025 perfect matchings of
+K16. Each of the 120,120 sets of 3 disjoint edges lies in exactly 63
+members of D. A second example uses 2^4:A7 (order 40,320) acting on
+F2^4. It has 9 orbits, |D| = 154,440 and index 72.</p>
+<h2 id="how-it-was-checked">How it was checked</h2>
+<p>A Kramer-Mesner search with CP-SAT found D. Exact counting confirms
+both designs. Two independent AI verifiers, one Opus and one Fable model
+run, expanded D from the generators with their own code. Both counted
+all 120,120 triples, got 63 and 72 everywhere, and confirmed the group
+orders.</p>
+<h2 id="limits-and-prior-art">Limits and prior art</h2>
+<p>The answer depends on the reading of “non-trivial”. The index-1 case
+(|D| = 2,145 at n = 8) is still open. Searches of arXiv, GitHub and
+local indexes of AI-generated results found no earlier t ≥ 3 design.
+Alspach and Heinrich (1990) note that designs with repeated matchings
+exist, but Definition 4.1 needs a set. We did not check Google Scholar,
+MathSciNet, zbMATH, three citing works in full, or unpublished
+Kramer-Mesner work at Bayreuth.</p>
+<p><em>Code: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../emst-ratio-bipartite-colouring/">← A bipartite colouring is not a 1.5-approximation of the maximum EMST ratio</a><a class="older" href="../all-stations-plans/">Timetable plans that visit every metro station, checked leg by leg →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

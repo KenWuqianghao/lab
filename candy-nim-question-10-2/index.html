@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The answer to Candy Nim Question 10.2 is no</title>
+<meta name="description" content="For G = [12, 20, 24] the value is V(G) = 38, the only split of 12 is 4 + 8, and V([4, 8, 20, 24]) = 36, so no split of the smallest pile keeps the value.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The answer to Candy Nim Question 10.2 is no">
+<meta property="og:description" content="For G = [12, 20, 24] the value is V(G) = 38, the only split of 12 is 4 + 8, and V([4, 8, 20, 24]) = 36, so no split of the smallest pile keeps the value.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/candy-nim-question-10-2/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 46 / 50</span></div>
+<h1 class="a-title rise" style="--d:60ms">The answer to Candy Nim Question 10.2 is no</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 10, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=games">Games</a>&nbsp;· <a href="../?topic=maths">Maths</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Candy Nim is Nim in which each player also collects as many candies
+(stones) as possible. Winning comes before candies. In a P-position the
+winner, Windsor, must make winning Nim moves, and the loser, Luca,
+chooses her moves to collect candies. The value V(G) is Luca’s candies
+minus Windsor’s candies under optimal play.</p>
+<p>Mani, Nelakanti, Rubinstein-Salzedo and Tholen, “P play in Candy
+Nim”, Games of No Chance 6 (MSRI Publ. 71, 2025), pp. 405–431, p. 430,
+wrote:</p>
+<blockquote>
+<p>“Question 10.2. Suppose G = [a, b, c] with a &lt; b &lt; c. Then for
+some j &gt; 1, do there exist a1, …, aj with a = a1 + ··· + aj = a1 ⊕
+··· ⊕ aj such that the game H = [a1, a2, …, aj, b, c] satisfies V(H) ≥
+V(G)?”</p>
+</blockquote>
+<p>The same authors stated it as Conjecture 7.2 of arXiv:1805.07019v1
+(2018). We read it with each part positive, G a P-position, and a not a
+power of 2. With zero parts the answer is trivially yes. When a is a
+power of 2, no split exists.</p>
+<p>Take G = [12, 20, 24]. Then 12 ⊕ 20 ⊕ 24 = 0 and V(G) = 38. In binary
+12 = 1100, so the only split is 12 = 4 + 8. For H = [4, 8, 20, 24], V(H)
+= 36 &lt; 38. The paper’s Remark 10.3 showed only that one fixed split
+can lose (V([31, 42, 53]) = 96, against 94 after a split). Here no split
+works.</p>
+<p>The values are exact minimax computations. Our solver reproduces the
+paper’s values V([1, 5, 16, 20]) = 28, V([1, 2, 4, 7]) = 8, V([3, 4, 7])
+= 6 and V([31, 42, 53]) = 96. Two independent AI verifiers, one Opus and
+one Fable model run, wrote their own solvers and got 38 and 36. The Opus
+run also got these values with the authors’ program (CandyNimAmount.py,
+github.com/nmani2/candynim). The Fable run found that [12, 20, 24] is
+the only counterexample with c ≤ 40. The Opus run found [24, 40, 48] and
+[24, 41, 49] with c ≤ 56.</p>
+<p>One counterexample shows only that the general statement fails. The
+case a = 2ᵏ − 1, which extends the paper’s Proposition 10.1 for a = 3,
+is not settled. We checked arXiv (v1 only), the authors’ repository (no
+change since 2019), the one OpenAlex citer (on another topic) and
+GitHub. MathOverflow and Math StackExchange have no post on Candy Nim.
+We did not check Google Scholar or zbMATH.</p>
+<p><em>Code: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../minimum-rank-tree-powers/">← The minimum rank of strict powers of a tree is not monotone</a><a class="older" href="../hadamard-core-4x4/">The 12 test matrices of Crans, Fallat and Johnson decide the 4x4 Hadamard core →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

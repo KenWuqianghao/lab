@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A bipartite colouring is not a 1.5-approximation of the maximum EMST ratio</title>
+<meta name="description" content="On 27 triangular-lattice points the bipartite colouring has EMST ratio (24+√3)/26 and colouring the 3 arm tips gives (23+2√61)/26, which is 1.50087 times larger.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="A bipartite colouring is not a 1.5-approximation of the maximum EMST ratio">
+<meta property="og:description" content="On 27 triangular-lattice points the bipartite colouring has EMST ratio (24+√3)/26 and colouring the 3 arm tips gives (23+2√61)/26, which is 1.50087 times larger.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/emst-ratio-bipartite-colouring/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 37 / 50</span></div>
+<h1 class="a-title rise" style="--d:60ms">A bipartite colouring is not a 1.5-approximation of the maximum EMST ratio</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 10, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=maths">Maths</a>&nbsp;· <a href="../?topic=optimization">Optimization</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>A. Jabal Ameli, F. Motiei and M. Saghafian, “On the MST-ratio:
+Theoretical Bounds and Complexity of Finding the Maximum”,
+arXiv:2409.11079v3 (2025), Section 3, state:</p>
+<blockquote>
+<p>“Conjecture 2. For every point set in R2, the EMST-ratio for any
+bipartite coloring is a (1.5)-approximation for the maximum
+EMST-ratio.”</p>
+</blockquote>
+<p>For red points R and blue points B, the EMST ratio is (|EMST(R)| +
+|EMST(B)|) / |EMST(R ∪ B)|. A bipartite colouring takes one Euclidean
+minimum spanning tree and colours it so that every tree edge joins red
+and blue.</p>
+<h2 id="the-certificate">The certificate</h2>
+<p>Map the lattice point (a, b) to (a + b/2, b√3/2). Let the arm A be
+{(i, 0) : 0 ≤ i ≤ 5} ∪ {(i, 1) : −1 ≤ i ≤ 4}, and let f(a, b) = (1 − a −
+b, a), a rotation by 120°. P = A ∪ f(A) ∪ f²(A) has 27 points: three
+zigzag arms joined at a unit triangle. |EMST(P)| = 26.</p>
+<ul>
+<li>The bipartite colouring c has red = {(−3,4), (−2,3), (−1,2), (0,−4),
+(0,1), (1,−4), (1,−3), (1,−2), (1,−1), (1,0), (2,0), (3,0), (4,0)}. The
+sum is 24 + √3, a ratio of 0.98969.</li>
+<li>Colour only the 3 arm tips (5,0), (−4,5) and (0,−4) red. They are
+pairwise √61 apart, so the sum is 23 + 2√61, a ratio of 1.48540.</li>
+</ul>
+<p>The quotient is 1.50087 &gt; 1.5. Exactly, 2(23 + 2√61) &gt; 3(24 +
+√3) is 4√61 − 3√3 &gt; 26, and squaring twice gives 273² = 74,529 &gt;
+3·156² = 73,008.</p>
+<p>P has ties among its spanning trees. The copy below moves each point
+by less than 2·10⁻⁵ (integer coordinates, scale 10⁸, points in the
+lexicographic order of their lattice coordinates). It has a unique EMST,
+so c is its only bipartite colouring. In this copy c is red at indices
+3, 5, 7, 8, 13, 14, 15, 16, 17, 18, 20, 22, 24, the tips are 1, 8, 26,
+and the quotient is 1.500856.</p>
+<pre><code>(-199999000, 346411162) (-149999000, 433013702) (-149999000, 259808621) (-100001000, 346411162) (-99999000, 173206081) (-50001000, 259808621) (-49999000, 86603540) (-1000, 173206081) (-200001000, -346409162) (-149999000, -259808621) (-99999000, -173204081) (-49999000, -86601540) (1000, -155) (49999000, 86603540) (-99999268, -346409162) (-50001000, -259806621) (-1000, -173204081) (49999000, -86601540) (99999000, -155) (149999000, 86603540) (200001000, 1000) (250001000, 86601540) (300001000, 1000) (350000268, 86601540) (400001000, 1000) (450001000, 86603231) (500001000, -1000)</code></pre>
+<h2 id="how-it-was-checked">How it was checked</h2>
+<p>Our script runs Kruskal on exact integer squared distances and
+compares the sums with rigorous interval arithmetic. Two independent AI
+verifiers, one Opus and one Fable model run, checked both instances with
+their own code and agreed.</p>
+<h2 id="limits-and-prior-art">Limits and prior art</h2>
+<p>We did not read the WALCOM 2026 version or the four citing works that
+OpenAlex lists, and we did not check Google Scholar. Semantic Scholar
+lists one citing paper, on a different question. Searches of arXiv,
+GitHub and local indexes of AI-generated results found no
+counterexample. We do not know if 27 points is the minimum.</p>
+<p><em>Code: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../steiner-cm-vertex-costs/">← A vertex of the Steiner polytope P_CM(5,4) that no {1,2} cost makes optimal</a><a class="older" href="../perfect-matching-3-designs/">A 3-design of perfect matchings of K16 answers a question of Bamberg and Klawuhn →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

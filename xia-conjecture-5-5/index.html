@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xia&#x27;s Conjecture 5.5 fails at r = 43, n = 5</title>
+<meta name="description" content="In F_43[T]/(m) with m = T¹⁰+2T⁹+36T⁸+36T⁷+41T⁶+39T⁵+5T⁴+37T³+19T²+7T+41, the element y = 42T⁹+3T⁸+36T⁷+21T⁶+35T⁵+26T⁴+18T³+37T²+39T+19 solves the system of Conjecture 5.5, but 43 does not divide 5.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Xia&#x27;s Conjecture 5.5 fails at r = 43, n = 5">
+<meta property="og:description" content="In F_43[T]/(m) with m = T¹⁰+2T⁹+36T⁸+36T⁷+41T⁶+39T⁵+5T⁴+37T³+19T²+7T+41, the element y = 42T⁹+3T⁸+36T⁷+21T⁶+35T⁵+26T⁴+18T³+37T²+39T+19 solves the system of Conjecture 5.5, but 43 does not divide 5.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/xia-conjecture-5-5/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 49 / 50</span></div>
+<h1 class="a-title rise" style="--d:60ms">Xia&#x27;s Conjecture 5.5 fails at r = 43, n = 5</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 10, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=maths">Maths</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>B. Xia, “New necessary conditions for the existence of finite
+non-Desarguesian flag-transitive projective planes”, arXiv:1707.05486v7
+(2023), Section 5, also Eur. J. Combin. 110 (2023) 103687, states:</p>
+<blockquote>
+<p>Conjecture 5.5. For an odd prime r and integer n ⩾ 2, the system of
+equations <code>y^(1+r^n) − 2n = 0</code>,
+<code>Σ_{t=0}^{2n−1} y^((1+r^s)·r^t) = 0</code>, s = 0, 1, …, n − 1 has
+a solution y ∈ F_{r^{2n}} if and only r divides n.</p>
+</blockquote>
+<p>The sum over t is the trace of <code>y^(1+r^s)</code> to F_r. If r
+divides n, then 2n = 0 in F_r and y = 0 works. The other direction is
+false.</p>
+<p>Take r = 43 and n = 5. Build F_{43¹⁰} as F_43[T]/(m) with</p>
+<ul>
+<li>m = T¹⁰ + 2T⁹ + 36T⁸ + 36T⁷ + 41T⁶ + 39T⁵ + 5T⁴ + 37T³ + 19T² + 7T +
+41, irreducible over F_43;</li>
+<li>y = 42T⁹ + 3T⁸ + 36T⁷ + 21T⁶ + 35T⁵ + 26T⁴ + 18T³ + 37T² + 39T +
+19.</li>
+</ul>
+<p>Then <code>y^(1+43^5) = 10 = 2n</code>, and the five trace sums for s
+= 0, …, 4 are 0. Our search found 40 solutions in this field, closed
+under y ↦ y⁴³ and y ↦ −y.</p>
+<p>All arithmetic is exact. Our checker uses a Rabin irreducibility test
+and the literal integer exponents. The <code>galois</code> library
+confirmed these 40 solutions. Two independent AI verifiers, one Opus and
+one Fable model run, re-ran the check with their own code (Berlekamp and
+gcd tests, a Frobenius matrix for the traces) and agreed.</p>
+<p>If r does not divide n, a solution needs n odd and r ≡ 3 (mod 4). Our
+search found no solution for the 63 open pairs with r^n &lt; 43⁵, and
+for n = 5 and r ≤ 131 only r = 43 works. The verifiers checked only the
+certificate, not this search.</p>
+<p>We searched arXiv versions v1 to v7 (the conjecture is new in v7),
+citing works, Zenodo, GitHub and the web. The one citing paper,
+arXiv:2511.13613, does not mention the conjecture. Two Zenodo records by
+D. Goel (2026-11-23) treat Xia’s Conjectures 5.2 and 5.4 only. We did
+not read the journal text, so the label there is not confirmed. We did
+not check Google Scholar, MathSciNet or zbMATH.</p>
+<p><em>Code: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../sweeping-leaves-ratio/">← sweepingLeaves is not a 1.5-approximation for tree inspection</a><a class="older" href="../v-palindrome-conjecture-25/">The number 4999999999999999 refutes Conjecture 25 on v-palindromes →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 12 test matrices of Crans, Fallat and Johnson decide the 4x4 Hadamard core</title>
+<meta name="description" content="A computer-assisted proof of Conjecture 6.1 of Crans, Fallat and Johnson (2001): 168 of the 170 coefficients of det(A∘B) have exact nonnegative decompositions, and the other 2 equal one expression with 19 positive terms.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="The 12 test matrices of Crans, Fallat and Johnson decide the 4x4 Hadamard core">
+<meta property="og:description" content="A computer-assisted proof of Conjecture 6.1 of Crans, Fallat and Johnson (2001): 168 of the 170 coefficients of det(A∘B) have exact nonnegative decompositions, and the other 2 equal one expression with 19 positive terms.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/hadamard-core-4x4/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 45 / 50</span></div>
+<h1 class="a-title rise" style="--d:60ms">The 12 test matrices of Crans, Fallat and Johnson decide the 4x4 Hadamard core</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 10, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=maths">Maths</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>A matrix is totally nonnegative (TN) if all its minors are at least
+0. The Hadamard core is the set of TN matrices A such that the entrywise
+product A∘B is TN for every TN matrix B. Crans, Fallat and Johnson, “The
+Hadamard core of the totally nonnegative matrices”, Linear Algebra Appl.
+328 (2001) 203–222, p. 221, wrote:</p>
+<blockquote>
+<p>“Conjecture 6.1. Let A be a 4-by-4 totally nonnegative matrix. Then A
+is in the Hadamard core if and only if A ∘ Vi, A ∘ ViT, are totally
+nonnegative matrices, for i = 1, 2, …, 6.”</p>
+</blockquote>
+<p>The rows of the test matrices are V1 = [1100; 1111; 1111; 1111], V2 =
+[1110; 1111; 1111; 1111], V3 = [1110; 1110; 1111; 1111], V4 = [1100;
+1110; 1111; 1111], V5 = [1100; 1111; 1111; 0011] and V6 = [1100; 1100;
+1111; 1111]. Fallat and Johnson’s book (2011, p. 176–177) says that no
+characterization of the 4x4 Hadamard core is known. We find that the
+conjecture is true.</p>
+<p>“Only if” holds because each Vi is TN. For “if”, let A be TN and pass
+the 12 tests.</p>
+<ol type="1">
+<li>Each 3x3 condition of the paper’s Theorem 3.4 is a submatrix of a
+test product. So only det(A∘B) is left.</li>
+<li>Each of the 2,011 TN 0/1 matrices S of size 4 is a test, the
+all-ones matrix, has a zero p-by-q block with p + q ≥ 5 (1851 matrices,
+det(A∘S) = 0), or is block triangular (147 matrices, a product of two
+smaller minors). So det(A∘S) ≥ 0.</li>
+<li>Write a totally positive B as L·D·U with 12 positive bidiagonal
+weights in L and U. Here L = E₄₃E₃₂E₂₁E₄₃E₃₂E₄₃, where E_ij is the
+identity plus one weight in position (i, j), and U uses the transposed
+factors in the reverse order. D factors out of the determinant. Then
+det(A∘(LU)) has 170 monomials in these weights.</li>
+<li>168 coefficients are exact nonnegative combinations of the det(A∘S)
+and of products of two smaller minors. The other 2 both equal c* = det A
++ det A[12|12]·det A[34|34] − det A[12|34]·det A[34|12], which has 19
+terms, all positive, in the Whitney weights of A. Density of totally
+positive matrices completes the proof.</li>
+</ol>
+<p>The 168 decompositions are in a certificate file. There is no
+human-readable write-up of these identities yet.</p>
+<p>All steps use exact arithmetic. Two independent AI verifiers, one
+Opus and one Fable model run, re-ran the proof with their own code and
+agreed. Each checked the 168 decompositions as polynomial identities in
+the 16 entries of A.</p>
+<p>Dwelle’s Purdue PhD thesis (2007) proved the case where A has a zero
+on the tridiagonal part. We read only its abstract. We did not read
+Johnson, Smith and Tsatsomeros, “Matrix Positivity” (2020), which cites
+the paper, or MathSciNet. We searched the citers on OpenCitations and
+Semantic Scholar, arXiv, the web, GitHub and MathOverflow.</p>
+<p><em>Code: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../candy-nim-question-10-2/">← The answer to Candy Nim Question 10.2 is no</a><a class="older" href="../first-fit-twice-ratio/">First Fit run twice can use 7/5 of the optimal number of bins →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

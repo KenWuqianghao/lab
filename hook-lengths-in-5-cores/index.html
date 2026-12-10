@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Both inequalities of a 2026 conjecture on hook lengths in 5-cores fail</title>
+<meta name="description" content="The 5-cores of 93 have 382 hooks of length 1 and 384 of length 3, and the 5-cores of 793 have 9,732 hooks of length 3 and 9,746 of length 6, so both inequalities of Conjecture 1.5 fail.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Both inequalities of a 2026 conjecture on hook lengths in 5-cores fail">
+<meta property="og:description" content="The 5-cores of 93 have 382 hooks of length 1 and 384 of length 3, and the 5-cores of 793 have 9,732 hooks of length 3 and 9,746 of length 6, so both inequalities of Conjecture 1.5 fail.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/hook-lengths-in-5-cores/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 42 / 50</span></div>
+<h1 class="a-title rise" style="--d:60ms">Both inequalities of a 2026 conjecture on hook lengths in 5-cores fail</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 10, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=maths">Maths</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>A partition is a 5-core if none of its hook lengths is divisible by
+5. N. D. Baruah, H. Das, P. J. Mahanta and M. P. Saikia, “Hook Length
+Biases in t-Core Partitions”, arXiv:2603.10140 (2026), Section 1, write:
+“Let <code>a_{t,k}(n)</code> count the hooks with length k in all the
+t-core partitions of n.” Then:</p>
+<blockquote>
+<p>Conjecture 1.5. For all n ≥ 0, we have
+<code>a_{5,1}(n) ≥ a_{5,3}(n) ≥ a_{5,6}(n)</code>.</p>
+</blockquote>
+<p>The text is the same in v1 and v2 (2026-03-12), the latest
+version.</p>
+<p>Both inequalities fail.</p>
+<ul>
+<li>n = 93 has 46 5-cores. Over them, <code>a_{5,1}(93) = 382</code> and
+<code>a_{5,3}(93) = 384</code>, so the left inequality fails.</li>
+<li>n = 793 has 396 5-cores. Over them,
+<code>a_{5,3}(793) = 9,732</code> and <code>a_{5,6}(793) = 9,746</code>,
+so the right inequality fails.</li>
+</ul>
+<p>The 5-cores of n depend only on n, so anyone can rebuild them. A hook
+length is arm + leg + 1. The number of 5-cores of n is the sum over d
+dividing n+1 of (d/5)·(n+1)/d, with (d/5) the Legendre symbol (Garvan,
+Kim and Stanton). This gives 46 and 396. To list them, use the bijection
+of the same paper: 5-cores of n correspond to integer vectors (m₀, …,
+m₄) with sum 0 and (5/2)·(m₀² + ⋯ + m₄²) + (0·m₀ + 1·m₁ + ⋯ + 4·m₄) =
+n. A short search over these vectors gives exactly 46 and 396
+solutions.</p>
+<p>We built the 5-cores from the 5-runner abacus. The count agrees with
+the formula and with the generating function
+<code>∏ (1−q^(5j))^5 / (1−q^j)</code>. For n = 93, a brute force over
+all 82,010,177 partitions of 93 gave the same 46 partitions. All counts
+are exact. Two independent AI verifiers, one Opus and one Fable model
+run, re-ran both cases with their own code and agreed. They also
+reproduced four small values from the paper, so our reading of the
+definition is the paper’s.</p>
+<p>Up to n = 20,000 the left inequality fails at 162 values of n. The
+first are 93, 213 and 445. Up to n = 20,000 the right inequality fails
+at 11 values of n. We did not look for an infinite family.</p>
+<p>We searched arXiv, Semantic Scholar and OpenAlex citations (none),
+GitHub, MathOverflow, Math StackExchange, Zenodo and the web, and found
+no earlier report. We did not check Google Scholar, MathSciNet or
+zbMATH. Apart from n = 93, the brute-force comparison with the abacus
+method covered every n ≤ 48. For n = 793, completeness rests on the
+abacus, the formula and the generating function, which agree.</p>
+<p><em>Code: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../lmpst-conjecture-1-2-groups/">← Class-2 2-groups refute a conjecture on zeros of characters</a><a class="older" href="../rank-3-transversal-half-plane/">An explicit rank-3 transversal matroid without the half-plane property →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Fit run twice can use 7/5 of the optimal number of bins</title>
+<meta name="description" content="With bin size 18 and the list [1, 3, 5, 6, 4, 7, 10, 9] packed twice, k-times First Fit uses 7 bins where 5 are enough, so the conjectured ratio 1.375 fails for k = 2.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="First Fit run twice can use 7/5 of the optimal number of bins">
+<meta property="og:description" content="With bin size 18 and the list [1, 3, 5, 6, 4, 7, 10, 9] packed twice, k-times First Fit uses 7 bins where 5 are enough, so the conjectured ratio 1.375 fails for k = 2.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/first-fit-twice-ratio/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep note"><i aria-hidden="true">数</i>Note</span><span class="a-cat">NOTES — 44 / 50</span></div>
+<h1 class="a-title rise" style="--d:60ms">First Fit run twice can use 7/5 of the optimal number of bins</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 10, 2026&nbsp;· Audited&nbsp;· <a href="../?topic=maths">Maths</a>&nbsp;· <a href="../?topic=optimization">Optimization</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>In k-times bin packing, each item of a list D must go into k
+different bins. The algorithm FF_k runs First Fit over D, k times in a
+row. Each copy goes into the earliest bin where it fits and that holds
+no copy of the same item. Baghel, Ravsky and Segal-Halevi, “k-times bin
+packing and its application to fair electricity distribution”, SAGT 2024
+(full version arXiv:2311.16742), and arXiv:2605.12812 v1, Section 5.1,
+wrote:</p>
+<blockquote>
+<p>“Based on the example for which we have achieved a ratio of 1.375 and
+the simulation of the algorithm on different datasets, we conjecture
+that for k &gt; 1 the absolute approximation ratio for FFk is
+1.375.”</p>
+</blockquote>
+<p>It is an unlabelled “we conjecture”. Section 8.1 of arXiv:2605.12812
+tests it as FF_k ≤ 1.375·OPT.</p>
+<p>Take bin size 18, D = [1, 3, 5, 6, 4, 7, 10, 9] and k = 2. FF_2 makes
+7 bins:</p>
+<p>[1, 3, 5, 6], [4, 7, 1, 3], [10, 5], [9, 6], [4, 7], [10], [9]</p>
+<p>Five full bins hold both copies of each item, each copy in a
+different bin:</p>
+<p>{5, 4, 9}, {3, 6, 9}, {1, 7, 10}, {1, 7, 10}, {3, 5, 6, 4}</p>
+<p>The total size is 90 = 5 × 18, so OPT = 5, and 7/5 = 1.4 &gt; 1.375.
+In the second pass, the 1 and the 3 fill the bin that holds 4 and 7, so
+the second copies of 4 and 7 open a new bin.</p>
+<p>The check is exact. Two independent AI verifiers, one Opus and one
+Fable model run, wrote their own FF_k code. Each reproduced the paper’s
+1.375 example (11 bins against 8), then confirmed the certificate. They
+agreed.</p>
+<p>The case k ≥ 3 is open. Short searches found at most 4/3 for k = 3
+and 5/4 for k = 4. For large OPT we computed a family (bin size 1000,
+sizes 136, 355, 494, 506, 509, each t times, listed in this order: all
+items of size 136 first, then 355, 494, 506 and 509) with FF_2 &gt;
+1.375·OPT for each t from 5 to 120, and FF_2 = (79/56)·OPT when 14
+divides t. This is computed, not proved for all t. In 200,000 random
+lists that pack perfectly, like the paper’s simulations, the Fable run
+found no ratio above 1.375. Section 9 of arXiv:2605.12812 calls 1.375 a
+“conjectured lower bound”.</p>
+<p>We did not read the SAGT proceedings text. We checked the arXiv
+versions, the Semantic Scholar citers, the web and GitHub, but not
+Google Scholar. The follow-up arXiv:2607.10731 treats only First Fit
+Decreasing.</p>
+<p><em>Code: available on request.</em></p>
+</div>
+<nav class="a-nav"><a href="../#notes">All notes</a><a href="../hadamard-core-4x4/">← The 12 test matrices of Crans, Fallat and Johnson decide the 4x4 Hadamard core</a><a class="older" href="../lmpst-conjecture-1-2-groups/">Class-2 2-groups refute a conjecture on zeros of characters →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
