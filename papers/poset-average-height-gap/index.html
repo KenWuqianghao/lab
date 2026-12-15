@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posets in which all incomparable elements have average heights almost one apart</title>
+<meta name="description" content="A conjecture of Saks (1985), as stated in the survey of Chan and Pak, says that each finite poset that is not a chain has two incomparable elements whose average heights differ by at most 0.8656…. It is false: an 11-element poset with 750 linear extensions has minimum 653/750. A written proof shows that the supremum of the minimum is 1, so the constant γ of Brightwell, Felsner and Trotter (1995) does not exist.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Posets in which all incomparable elements have average heights almost one apart">
+<meta property="og:description" content="A conjecture of Saks (1985), as stated in the survey of Chan and Pak, says that each finite poset that is not a chain has two incomparable elements whose average heights differ by at most 0.8656…. It is false: an 11-element poset with 750 linear extensions has minimum 653/750. A written proof shows that the supremum of the minimum is 1, so the constant γ of Brightwell, Felsner and Trotter (1995) does not exist.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/poset-average-height-gap/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 30 / 30</span></div>
+<h1 class="a-title rise" style="--d:60ms">Posets in which all incomparable elements have average heights almost one apart</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 15, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.25221196">DOI 10.5281/zenodo.25221196</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>The <em>average height</em> h(x) of an element x of a finite poset P
+is its mean position in a uniform random linear extension. Let η(P) be
+the minimum of |h(x) − h(y)| over all incomparable pairs. Kahn and Saks
+(1984) proved that η(P) &lt; 1 if P is not a chain, and used this to
+prove that each finite poset that is not a chain has a pair x, y with
+3/11 ≤ Pr(x&lt;y) ≤ 8/11. The survey of Chan and Pak (<a
+href="https://arxiv.org/abs/2311.02743v2">arXiv:2311.02743v2</a>)
+attributes this statement to Saks (1985):</p>
+<blockquote>
+<p>Conjecture 13.5. For every poset P that is not a chain, we have η(P)
+≤ ϑ.</p>
+</blockquote>
+<p>Here ϑ = ¼·∏(1 − 2<sup>−k)</sup>−1 = 0.8656….</p>
+<p><strong>Result.</strong> The conjecture is false, and no constant
+below 1 is correct.</p>
+<ul>
+<li><strong>11 elements.</strong> Take 1, …, 11 with 1&lt;3, 1&lt;4,
+1&lt;6, 2&lt;5, 2&lt;6, 3&lt;5, 4&lt;7, 5&lt;7, 5&lt;8, 6&lt;10,
+6&lt;11, 7&lt;9, 7&lt;10, 8&lt;11, 9&lt;11. This poset has 750 linear
+extensions and η = 653/750 = 0.8707. By an exhaustive computation, no
+poset with at most 10 elements is a counterexample.</li>
+<li><strong>Two chains.</strong> A_1&lt;…&lt;A_M and B_1&lt;…&lt;B_M
+with B_1&lt;A_2&lt;B_8 and A_(M−7)&lt;B_(M−1)&lt;A_M give η → 335/374 =
+0.8957.</li>
+<li><strong>Main theorem.</strong> sup η(P) = 1, and the supremum is not
+attained. So the absolute constant γ that Brightwell, Felsner and
+Trotter (1995, p. 334) asked about does not exist.</li>
+</ul>
+<p><strong>What a computer checks.</strong> The 11-element poset, the
+limits of the two-chain family and of a three-chain family (0.9787), and
+single steps of the main proof. The main theorem has a written proof,
+and no program checks it. Its posets are too large for a computer. The
+largest gap that we computed for a finite poset is 0.9716 (three chains,
+900 elements).</p>
+<p>Not yet reviewed by experts. Saks (1985) and Kahn-Saks (1984) were
+not read; the statements come from the survey and from Brightwell,
+Felsner and Trotter.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/poset-average-height-gap/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Let h(x) be the mean position of x in a uniform random linear
+extension of a finite poset P, and let η(P) be the minimum of
+|h(x)−h(y)| over incomparable pairs. Kahn and Saks (1984) proved that
+η(P)&lt;1 if P is not a chain. The survey of Chan and Pak states a
+conjecture of Saks (1985): η(P) ≤ ϑ = 0.8656…. We show that this is
+false. A counterexample with 11 elements has 750 linear extensions and
+the value 653/750. By an exhaustive computation, no poset with at most
+10 elements is a counterexample. Two long chains with four relations
+between them give values that tend to 335/374, and, by a
+computer-assisted argument, three long chains with 16 relations give
+values that tend to 0.9787…. The main result is that sup η(P) = 1. So no
+constant below 1 can replace ϑ, and the absolute constant γ that
+Brightwell, Felsner and Trotter (1995) asked about does not exist. The
+proof of the main result is a written proof that uses no computation. It
+uses a union of long chains with different densities, and a small number
+of very sparse chains that adjust the means. The posets in this proof
+are too large for a computer; the largest gap that we computed for a
+finite poset is 0.9716. This work has not yet been reviewed by experts.
+The computations, the proofs and the text were produced by AI models
+(from Anthropic), working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.9 or later and no packages:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check.py     <span class="co"># about 4 seconds, exact integers and fractions</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh              <span class="co"># the same, compared with the expected output</span></span></code></pre></div>
+<p>The last line of <code>check.py</code> must be <code>PASS</code>. <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/poset-average-height-gap/checks/README.md">checks/README.md</a> explains each step and the
+optional large computations.</p>
+<h2 id="credits">Credits</h2>
+<p>Conjecture: M. Saks (<a
+href="https://doi.org/10.1007/BF00333138">doi:10.1007/BF00333138</a>),
+as stated by S. H. Chan and I. Pak (<a
+href="https://doi.org/10.4171/EMSS/97">doi:10.4171/EMSS/97</a>). The
+bound η &lt; 1: J. Kahn and M. Saks (<a
+href="https://doi.org/10.1007/BF00565647">doi:10.1007/BF00565647</a>).
+The question on γ: G. Brightwell, S. Felsner and W. T. Trotter (<a
+href="https://doi.org/10.1007/BF01110378">doi:10.1007/BF01110378</a>).
+Apache-2.0 for the code (see the repository’s LICENSE); <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/poset-average-height-gap/THIRD_PARTY.md">THIRD_PARTY.md</a> lists the third-party
+material.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuPosetAverageHeightGap2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{Posets in which all incomparable elements have average heights almost one apart}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/poset-average-height-gap}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.25221196">doi:10.5281/zenodo.25221196</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a class="older" href="../../papers/geodesic-gaussian-kernel-closed-manifolds/">The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
