@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partition pairs into distinct parts modulo powers of 2: a proof of a conjecture of Tang</title>
+<meta name="description" content="Tang (2025) conjectured that the number Q_2(n) of partition pairs of n into distinct parts satisfies a congruence modulo 16 for every prime p ≥ 5, p ≢ 1 (mod 12), and proved it for p ≤ 103. A proof for all primes: the congruence holds modulo 16, 64 or 1024 (p ≡ 5, 7, 11 mod 12) with the multiplier c_p ≡ −1/p. The proof is by hand; a program checks the identity for p ≤ 103.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Partition pairs into distinct parts modulo powers of 2: a proof of a conjecture of Tang">
+<meta property="og:description" content="Tang (2025) conjectured that the number Q_2(n) of partition pairs of n into distinct parts satisfies a congruence modulo 16 for every prime p ≥ 5, p ≢ 1 (mod 12), and proved it for p ≤ 103. A proof for all primes: the congruence holds modulo 16, 64 or 1024 (p ≡ 5, 7, 11 mod 12) with the multiplier c_p ≡ −1/p. The proof is by hand; a program checks the identity for p ≤ 103.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/tang-distinct-partition-pairs/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 30 / 31</span></div>
+<h1 class="a-title rise" style="--d:60ms">Partition pairs into distinct parts modulo powers of 2: a proof of a conjecture of Tang</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 15, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.25368013">DOI 10.5281/zenodo.25368013</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Let Q₂(n) be the number of pairs of partitions of n into distinct
+parts: ∑ Q₂(n) qⁿ = ∏ (1+qᵐ)². D. Tang (<a
+href="https://doi.org/10.55016/ojs/cdm.v20i2.77692">Contrib. Discrete
+Math. 20 (2) (2025)</a>) proved, for each prime 5 ≤ p ≤ 103 with a
+constant c_p and a modulus 2^m,</p>
+<p>∑ Q₂(pn + (p²−1)/12) qⁿ ≡ c_p ∑ Q₂(n) q^{pn} (mod 2^m),</p>
+<p>asked whether there is a formula for c_p, and stated (Section 5):</p>
+<blockquote>
+<p>Conjecture 5.2. Let p ≥ 5 be a prime number such that p ≢ 1 (mod 12).
+Then (5.3) ∑ Q₂(pn + (p²−1)/12) qⁿ ≡ c_p ∑ Q₂(n) q^{pn} (mod 16), where
+c_p is an odd positive integer depending on p.</p>
+</blockquote>
+<p><strong>Result.</strong></p>
+<ul>
+<li><strong>The conjecture is true.</strong> For every prime p ≥ 5 the
+congruence holds modulo 2^{p′−1}, where p′ is the residue of p modulo
+12, for each c_p with p·c_p ≡ −1. The modulus is 16, 64 or 1024 for p ≡
+5, 7 or 11 (mod 12).</li>
+<li><strong>The formula for c_p</strong> is c_p ≡ −1/p modulo
+2^{p′−1}.</li>
+<li><strong>The source is an exact identity.</strong> With g =
+η(2τ)²/η(τ)² and t = g¹², the operator p·a(pN) + a(N/p) on the
+coefficients of g gives g^{p′}·R(t), where R is a polynomial whose
+coefficient of tʲ is divisible by 2^{12j+p′−1}.</li>
+<li>As a consequence, Conjectures 6.1-6.3 of Baruah, Das, Saikia and
+Sarma (<a href="https://arxiv.org/abs/2609.37920">arXiv:2609.37920</a>)
+on the Andrews–Uncu function are true.</li>
+</ul>
+<p><strong>What was known.</strong> Tang’s Theorem 1.6 gives the 25
+primes p ≤ 103. Modulo 4 the result is due to C. Ray (<a
+href="https://doi.org/10.1142/S1793042123500288">doi:10.1142/S1793042123500288</a>).
+The method is that of Newman, Atkin, and Garvan and Morrow; we did not
+read Newman’s 1959 paper, which can contain the identity as a special
+case. We do not claim that 2^{p′−1} is the best modulus: for 10 primes p
+≤ 103 with p ≢ 1 (mod 12), Tang’s modulus is larger. For p ≡ 1 (mod 12)
+the modulus 2^{p′−1} is 1, so the statement gives no information
+there.</p>
+<p>Computer-assisted; not yet reviewed by experts. The proof is by hand
+and cites three standard facts (the eta transformation, the
+Gordon–Hughes–Newman theorem, and the constancy of modular functions of
+weight 0 without poles). A program checks the identity for p ≤ 103 and
+the congruences on 20000 coefficients.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/tang-distinct-partition-pairs/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Let Q_2(n) be the number of partition pairs of n into distinct parts.
+Tang (2025) proved that Σ Q_2(pn+(p²−1)/12) qⁿ ≡ c_p Σ Q_2(n) q^{pn}
+(mod 2^m) for 25 triples (p, c_p, m) with 5 ≤ p ≤ 103, asked for a
+formula for c_p, and conjectured the congruence modulo 16 for every
+prime p ≥ 5 with p ≢ 1 (mod 12). We prove this conjecture. More
+precisely, if p′ ∈ {1, 5, 7, 11} is the residue of p modulo 12, then the
+congruence holds modulo 2^{p′−1} for every integer c_p with p c_p ≡ −1
+(mod 2^{p′−1}). The proof is an exact identity: a Hecke-type operator
+applied to η(2τ)²/η(τ)² gives the p′-th power of this function times a
+polynomial in the Hauptmodul η(2τ)²⁴/η(τ)²⁴ of Γ₀(2), and the Fricke
+involution controls the powers of 2 in its coefficients. The method is
+that of Newman, Atkin, and Garvan and Morrow. As a consequence,
+Conjectures 6.1–6.3 of Baruah, Das, Saikia and Sarma (2026) on the
+Andrews–Uncu function EO_u(n) hold for all primes p ≡ 3 (mod 4), p &gt;
+3. This work has not been reviewed by experts. The proofs, the
+computations and the text were produced by AI models (from Anthropic),
+working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.8 or later and no packages:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check.py     <span class="co"># about 5 seconds, exact integer arithmetic</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh</span></code></pre></div>
+<p>The last line of <code>check.py</code> must be <code>PASS</code>. <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/tang-distinct-partition-pairs/checks/README.md">checks/README.md</a> explains each step.</p>
+<h2 id="credits">Credits</h2>
+<p>The conjecture, the question on c_p and the 25 primes p ≤ 103: D.
+Tang. The case modulo 4: C. Ray. Conjectures 6.1-6.3: N. D. Baruah, H.
+Das, M. P. Saikia and A. Sarma. The method: M. Newman, A. O. L. Atkin,
+F. G. Garvan and C. Morrow. Apache-2.0 (see the repository’s LICENSE);
+<a href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/tang-distinct-partition-pairs/THIRD_PARTY.md">THIRD_PARTY.md</a> lists the third-party
+material.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuTangDistinctPartitionPairs2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{Partition pairs into distinct parts modulo powers of 2: a proof of a conjecture of Tang}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/tang-distinct-partition-pairs}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.25368013">doi:10.5281/zenodo.25368013</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/poset-average-height-gap/">← Posets in which all incomparable elements have average heights almost one apart</a><a class="older" href="../../papers/geodesic-gaussian-kernel-closed-manifolds/">The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
