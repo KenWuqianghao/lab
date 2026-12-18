@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Critical exponents and the number of distinct eigenvalues of doubly nonnegative matrices</title>
+<meta name="description" content="Johnson, Lins and Walch (2011) suggested that a positive semidefinite matrix with nonnegative entries and k distinct eigenvalues has critical exponent at most k−2. This is false for every k ≥ 4. For matrices of order k+1 the supremum is exactly k−1. A 5×5 integer matrix A = M² with A^(5/2) = M⁵ shows the case k = 4.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Critical exponents and the number of distinct eigenvalues of doubly nonnegative matrices">
+<meta property="og:description" content="Johnson, Lins and Walch (2011) suggested that a positive semidefinite matrix with nonnegative entries and k distinct eigenvalues has critical exponent at most k−2. This is false for every k ≥ 4. For matrices of order k+1 the supremum is exactly k−1. A 5×5 integer matrix A = M² with A^(5/2) = M⁵ shows the case k = 4.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/doubly-nonnegative-critical-exponent/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 32 / 36</span></div>
+<h1 class="a-title rise" style="--d:60ms">Critical exponents and the number of distinct eigenvalues of doubly nonnegative matrices</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 15, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.25370169">DOI 10.5281/zenodo.25370169</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Let A be a symmetric positive semidefinite matrix with entries ≥ 0.
+Its powers A^t with integer t ≥ 1 have entries ≥ 0, but a power with
+non-integer t can have a negative entry. The critical exponent of A is
+the least m such that A^t has entries ≥ 0 for all t ≥ m. C. R. Johnson,
+B. Lins and O. Walch wrote in 2011 (<a
+href="https://arxiv.org/abs/1008.3568">arXiv:1008.3568</a>, Section 5,
+before Theorem 5.3):</p>
+<blockquote>
+<p>This suggests the following conjecture: for an n-by-n doubly
+nonnegative matrix with k distinct eigenvalues, the critical exponent
+may be at most k − 2.</p>
+</blockquote>
+<p>The statement has no number in the paper, and its wording is hedged.
+It is true for k = 3 (their Theorem 5.3) and for n = k (Guillot, Khare
+and Rajaratnam, 2013).</p>
+<p><strong>Result.</strong></p>
+<ul>
+<li><strong>The bound k−2 is false for all n &gt; k ≥ 4.</strong> For
+each t between k−2 and k−1 there is a positive definite example of order
+k+1.</li>
+<li><strong>For matrices of order k+1 with k distinct eigenvalues the
+supremum of the critical exponents is exactly k−1.</strong></li>
+</ul>
+<p><strong>The example for k = 4.</strong> Take A = M² with</p>
+<pre><code>M = [  2   1  12   2  -2 ]
+    [  1   2   2  12  -2 ]
+    [ 12   2  92  -8  42 ]
+    [  2  12  -8  92  42 ]
+    [ -2  -2  42  42 285 ]</code></pre>
+<p>M is positive semidefinite with the four distinct eigenvalues 0, 101
+and 186 ± √13281. All entries of A = M² are at least 12. But A^(5/2) =
+M⁵ has the entry −1436831 in position (1,2), and 5/2 &gt; k−2 = 2.</p>
+<p>We do not know whether the supremum over all orders n is larger than
+k−1. This question is open.</p>
+<p>Computer-assisted; not yet reviewed by experts. The proof is by hand;
+a program checks the examples with exact arithmetic.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/doubly-nonnegative-critical-exponent/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>A doubly nonnegative matrix is a symmetric positive semidefinite
+matrix with nonnegative entries. Johnson, Lins and Walch (2011) showed
+that for such a matrix A with at most three distinct eigenvalues, A^t is
+doubly nonnegative for all t ≥ 1. They suggested that for k distinct
+eigenvalues the critical exponent may be at most k−2. We show that this
+bound is false for every k ≥ 4: for every t with k−2 &lt; t &lt; k−1
+there is a positive definite matrix A of order k+1 with nonnegative
+entries and exactly k distinct eigenvalues such that A^t has a negative
+entry. With a theorem of Guillot, Khare and Rajaratnam it follows that
+the supremum of the critical exponents of the matrices of order k+1 with
+k distinct eigenvalues is exactly k−1 for k ≥ 4. For k = 4 we give a 5×5
+example that can be checked with integer arithmetic. This work has not
+yet been reviewed by experts. The computations, the proofs and the text
+were produced by AI models (from Anthropic), working under the author’s
+direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.9 or later and no packages:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check.py     <span class="co"># about 1 second, exact arithmetic</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh</span></code></pre></div>
+<p>The last line of <code>check.py</code> must be <code>PASS</code>. <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/doubly-nonnegative-critical-exponent/checks/README.md">checks/README.md</a> explains each step.</p>
+<h2 id="credits">Credits</h2>
+<p>The critical exponent, the suggested bound and the case k = 3: C. R.
+Johnson, B. Lins and O. Walch (<a
+href="https://doi.org/10.1016/j.laa.2010.08.046">doi:10.1016/j.laa.2010.08.046</a>).
+The critical exponent n−2 for order n: D. Guillot, A. Khare and B.
+Rajaratnam (<a
+href="https://doi.org/10.1016/j.laa.2013.06.031">doi:10.1016/j.laa.2013.06.031</a>).
+Apache-2.0 (see the repository’s LICENSE); <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/doubly-nonnegative-critical-exponent/THIRD_PARTY.md">THIRD_PARTY.md</a> lists the third-party
+material.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuDoublyNonnegativeCriticalExponent2026</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{Critical exponents and the number of distinct eigenvalues of doubly nonnegative matrices}},</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/doubly-nonnegative-critical-exponent}}</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.25370169">doi:10.5281/zenodo.25370169</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/oriented-spanners-line/">← One-page plane oriented spanners of points on a line</a><a class="older" href="../../papers/graph-deficiency-quadratic/">The deficiency of a graph can be quadratic in its order →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
