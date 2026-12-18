@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commuting pairs in finite nilpotent Lie algebras</title>
+<meta name="description" content="Mann&#x27;s Question L (1999) asks if the number of commuting pairs in a finite nilpotent Lie algebra L is always divisible by |L|. The answer is no for every characteristic p: there are examples of class p+2, the smallest with 7 dimensions over F_2 and 2368 = 18.5·128 pairs. For class at most p+1 the answer is yes, so the bound is sharp for every p.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="Commuting pairs in finite nilpotent Lie algebras">
+<meta property="og:description" content="Mann&#x27;s Question L (1999) asks if the number of commuting pairs in a finite nilpotent Lie algebra L is always divisible by |L|. The answer is no for every characteristic p: there are examples of class p+2, the smallest with 7 dimensions over F_2 and 2368 = 18.5·128 pairs. For class at most p+1 the answer is yes, so the bound is sharp for every p.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/nilpotent-lie-commuting-pairs/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 30 / 35</span></div>
+<h1 class="a-title rise" style="--d:60ms">Commuting pairs in finite nilpotent Lie algebras</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 14, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.25370132">DOI 10.5281/zenodo.25370132</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>In a finite group G, the number of ordered pairs (u, v) with uv = vu
+is k(G)·|G|, so it is a multiple of |G|. For a finite Lie algebra L, let
+cm(L) be the number of ordered pairs with [u, v] = 0. A. Mann asked in
+1999 (<a
+href="https://doi.org/10.1017/S1446788700002068">doi:10.1017/S1446788700002068</a>,
+p. 374):</p>
+<blockquote>
+<p>Question L. Is it true that in all finite nilpotent Lie algebras the
+above quotient [cm(L)/|L|] is an integer?</p>
+</blockquote>
+<p><strong>Result.</strong></p>
+<ul>
+<li><strong>No, in every characteristic p.</strong> For each power q of
+p there is an algebra over F_q of dimension 2p+3 and nilpotency class
+p+2 with cm(L)/|L| = q^(2p−1) + q³ + 2q² − 2q − 2 + 1/q.</li>
+<li><strong>Yes, if the class is at most p+1</strong>, for every finite
+nilpotent Lie ring of p-power order. So p+2 is the smallest possible
+class of a counterexample, for every p. Mann reports the case “class at
+most p” from the Master’s thesis of B. Szegedy.</li>
+</ul>
+<p><strong>The smallest example of the family.</strong> Basis e1, …, e7
+over F_2, with</p>
+<p>[e1,e2] = e4, [e1,e3] = e5, [e1,e6] = e7, [e2,e5] = e6, [e3,e4] = e6,
+[e4,e5] = e7,</p>
+<p>and all other brackets of basis elements 0. It has 2368 = 18.5·128
+commuting pairs. A complete enumeration shows that no nilpotent Lie
+algebra over F_2 of dimension 6 or less is a counterexample.</p>
+<p><strong>Why class p+1 is the border.</strong> The truncated
+exponentials E_x = Σ_(i&lt;p) (ad x)^i / i! are automorphisms of L if
+the class is at most p+1. With some central automorphisms they form a
+p-group that acts on the dual of L. The quotient cm(L)/|L| is the sum of
+|O|/|L : R_f| over the orbits O, where R_f is the radical of the form
+f([u,v]). Each orbit has at least |L : R_f| elements, and both numbers
+are powers of p, so each summand is an integer.</p>
+<p>Computer-assisted; not yet reviewed by experts. The proofs are by
+hand; a program checks the examples and tests the steps of the proof. We
+did not see Szegedy’s thesis, so we do not know if it contains more than
+Mann reports.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/nilpotent-lie-commuting-pairs/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Let cm(L) be the number of ordered commuting pairs in a finite Lie
+algebra L. A. Mann (1999, Question L) asked if cm(L)/|L| is an integer
+for every finite nilpotent Lie algebra L, as it is for finite groups. We
+show that the answer is no in every characteristic. For each power q of
+a prime p we give a nilpotent Lie algebra over F_q with dimension 2p+3
+and nilpotency class p+2 for which the quotient is 1/q modulo 1. For q =
+2 the algebra has dimension 7 and the quotient is 18.5. We also show
+that the quotient is an integer if the class is at most p+1, for all
+finite nilpotent Lie rings of p-power order. So the class p+2 of the
+examples is the smallest possible class for every p. Mann reports that
+B. Szegedy proved the positive answer for class at most p in his
+Master’s thesis, which we have not seen. This work has not yet been
+reviewed by experts. The computations, the proofs and the text were
+produced by AI models (from Anthropic), working under the author’s
+direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.9 or later and no packages:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check.py     <span class="co"># about 20 seconds, exact arithmetic</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh</span></code></pre></div>
+<p>The last line of <code>check.py</code> must be <code>PASS</code>. <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/nilpotent-lie-commuting-pairs/checks/README.md">checks/README.md</a> explains each step.</p>
+<h2 id="credits">Credits</h2>
+<p>Question L: A. Mann. The case of class at most p: B. Szegedy, as
+reported by Mann. The orbit method for p-groups and Lie rings of class
+less than p: see E. A. O’Brien and C. Voll (<a
+href="https://doi.org/10.1090/tran/6276">doi:10.1090/tran/6276</a>).
+Apache-2.0 (see the repository’s LICENSE); <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/nilpotent-lie-commuting-pairs/THIRD_PARTY.md">THIRD_PARTY.md</a> lists the third-party
+material.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuNilpotentLieCommutingPairs2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{Commuting pairs in finite nilpotent Lie algebras}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/nilpotent-lie-commuting-pairs}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.25370132">doi:10.5281/zenodo.25370132</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/graph-deficiency-quadratic/">← The deficiency of a graph can be quadratic in its order</a><a class="older" href="../../papers/geodesic-gaussian-kernel-closed-manifolds/">The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
