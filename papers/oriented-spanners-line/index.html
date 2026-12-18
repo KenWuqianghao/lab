@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-page plane oriented spanners of points on a line</title>
+<meta name="description" content="Buchin, Kalb, Li and Rehs (2024) conjectured that points on a line always have a one-page plane oriented spanner with dilation at most 1+Φ ≈ 2.618. Ten points refute this: the minimum dilation is 46/17 ≈ 2.706. The worst case is at least 3 and at most 3+Φ ≈ 4.618; the known range was 2.618 to 5.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ken Wu Lab">
+<meta property="og:title" content="One-page plane oriented spanners of points on a line">
+<meta property="og:description" content="Buchin, Kalb, Li and Rehs (2024) conjectured that points on a line always have a one-page plane oriented spanner with dilation at most 1+Φ ≈ 2.618. Ten points refute this: the minimum dilation is 46/17 ≈ 2.706. The worst case is at least 3 and at most 3+Φ ≈ 4.618; the known range was 2.618 to 5.">
+<meta property="og:url" content="https://kenwu.is-a.dev/lab/papers/oriented-spanners-line/">
+<meta property="og:image" content="https://kenwu.is-a.dev/lab/assets/card.png">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a><a href="../../"><b aria-hidden="true">研</b>LAB</a><a href="https://github.com/KenWuqianghao/kenwu-lab">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<main><div class="a-top rise"><span class="a-ep paper"><i aria-hidden="true">算</i>Paper</span><span class="a-cat">PAPERS — 30 / 32</span></div>
+<h1 class="a-title rise" style="--d:60ms">One-page plane oriented spanners of points on a line</h1>
+<div class="a-meta rise" style="--d:120ms">Dec 15, 2026&nbsp;· Published&nbsp;· Computer-assisted&nbsp;· <a href="../../?topic=maths">Maths</a>&nbsp;· <a href="https://doi.org/10.5281/zenodo.25368430">DOI 10.5281/zenodo.25368430</a>&nbsp;· <a href="paper.pdf">PDF</a><br>Small findings from AI-assisted research. Not reviewed by experts.</div>
+<div class="a-body rise" style="--d:180ms"><p>Take points on a line. Draw one-way edges as arcs above the line,
+with no crossings, and at most one direction for each pair. The oriented
+dilation compares, for each pair of points, the shortest closed walk
+through both points with the shortest triangle through both. Buchin,
+Kalb, Li and Rehs wrote in 2024 (<a
+href="https://cccg.ca/proceedings/2024/CCCG_2024_proceedings.pdf">CCCG
+2024 proceedings</a>, Section 4):</p>
+<blockquote>
+<p>Based on this, we conjecture that 1 + Φ is a general upper bound on
+the dilation of the minimum spanner.</p>
+</blockquote>
+<p>Here Φ = 1.618… is the golden ratio. The known bounds for the worst
+case were 1+Φ ≈ 2.618 and 5.</p>
+<p><strong>Result.</strong></p>
+<ul>
+<li><strong>The conjecture is false.</strong> For the ten points 0, 50,
+51, 138, 139, 239, 240, 327, 328, 378 each such graph has dilation at
+least 46/17 ≈ 2.706, and one graph attains it.</li>
+<li><strong>The worst case is at least 3.</strong> Take k intervals with
+the lengths sin(jπ/(k+1)), j = 1, …, k, and very small gaps between
+them. The dilation is then at least 1 + 2cos(π/(k+1)), up to an error
+that goes to 0 with the gaps.</li>
+<li><strong>The worst case is at most 3+Φ ≈ 4.618.</strong> A greedy
+algorithm with two correction rules gives such a graph for every set of
+points.</li>
+</ul>
+<p>The exact worst case is open. Our numerical searches found no set
+above 3.</p>
+<p><strong>Why ten points are enough.</strong> Let the points be a1 &lt;
+b1 &lt; a2 &lt; … &lt; b5. The proof shows that in each graph there is
+an index j for which all closed walks around a_j or around b_j must
+cover the intervals j−1, j and j+1. For the ten points above this costs
+at least 138/51, 239/88 or 276/101, and the smallest of these numbers is
+46/17.</p>
+<p>Computer-assisted; not yet reviewed by experts. The proofs are by
+hand; a program checks the example, the main lemma for small k, and the
+algorithm on random sets. A. Kalb’s thesis (2026) says that work on this
+gap is in progress, so parallel results are possible.</p>
+<p><a href="paper.pdf">Read the paper</a> · <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/oriented-spanners-line/paper/paper.tex">LaTeX source</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Let t* be the supremum, over all finite sets of points on a line, of
+the minimum oriented dilation of a one-page plane oriented graph on the
+set. Buchin, Kalb, Li and Rehs (CCCG 2024) proved t* ≥ 1+Φ ≈ 2.618,
+where Φ is the golden ratio, and conjectured equality. The known upper
+bound is 5. We show that the conjecture is false: for the ten points 0,
+50, 51, 138, 139, 239, 240, 327, 328, 378 the minimum dilation is 46/17
+≈ 2.706. We prove 3 ≤ t* ≤ 3+Φ ≈ 4.618. The lower bound uses intervals
+with the lengths sin(jπ/(k+1)), and the upper bound uses a greedy
+algorithm with two correction rules. This work has not yet been reviewed
+by experts. The computations, the proofs and the text were produced by
+AI models (from Anthropic), working under the author’s direction.</p>
+<h2 id="check-it">Check it</h2>
+<p>From this folder, with Python 3.9 or later and no packages:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> checks/check.py     <span class="co"># about 5 seconds, exact arithmetic</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> checks/ci.sh</span></code></pre></div>
+<p>The last line of <code>check.py</code> must be <code>PASS</code>. <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/oriented-spanners-line/checks/README.md">checks/README.md</a> explains each step.</p>
+<h2 id="credits">Credits</h2>
+<p>The conjecture and the lower bound 1+Φ: K. Buchin, A. Kalb, G. Li and
+C. Rehs. The definitions, the reduction to graphs with a baseline, and
+the greedy algorithm with the bound 5: K. Buchin, J. Gudmundsson, A.
+Kalb, A. Popov, C. Rehs, A. van Renssen and S. Wong (<a
+href="https://doi.org/10.1007/s00453-025-01342-8">doi:10.1007/s00453-025-01342-8</a>).
+Apache-2.0 (see the repository’s LICENSE); <a
+href="https://github.com/KenWuqianghao/kenwu-lab/blob/main/results/oriented-spanners-line/THIRD_PARTY.md">THIRD_PARTY.md</a> lists the third-party
+material.</p>
+<h2 id="cite">Cite</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">WuOrientedSpannersLine2026</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Wu, Qianghao},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{One-page plane oriented spanners of points on a line}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/oriented-spanners-line}}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Archived on Zenodo: <a
+href="https://doi.org/10.5281/zenodo.25368430">doi:10.5281/zenodo.25368430</a></p>
+</div>
+<nav class="a-nav"><a href="../../#papers">All papers</a><a href="../../papers/tang-distinct-partition-pairs/">← Partition pairs into distinct parts modulo powers of 2: a proof of a conjecture of Tang</a><a class="older" href="../../papers/geodesic-gaussian-kernel-closed-manifolds/">The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth →</a></nav>
+
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
